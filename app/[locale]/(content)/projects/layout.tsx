@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Explore all projects by Herman Riah. Discover web development, design, and open-source contributions.",
   icons: {
-    icon: "next.svg",
+    icon: "/riahcode-mark.svg",
   },
   keywords: [
     "Herman Riah",

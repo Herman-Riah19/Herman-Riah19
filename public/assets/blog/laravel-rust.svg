@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="100" y1="45" x2="1500" y2="865" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#201415"/>
+      <stop offset=".52" stop-color="#141114"/>
+      <stop offset="1" stop-color="#0A0B0E"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="915" y1="210" x2="1401" y2="666" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCA5A5"/>
+      <stop offset=".5" stop-color="#FB923C"/>
+      <stop offset="1" stop-color="#FDBA74"/>
+    </linearGradient>
+    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M46 0H0V46" stroke="#FDA4AF" stroke-opacity=".07"/>
+    </pattern>
+    <filter id="glow" x="799" y="106" width="673" height="694" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <circle cx="1135" cy="452" r="211" fill="#EA580C" fill-opacity=".24" filter="url(#glow)"/>
+  <path d="M1001 420h94m242 0h89" stroke="url(#warm)" stroke-width="5"/>
+  <path d="m1080 406 15 14-15 14m331-28 15 14-15 14" stroke="#FDBA74" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g>
+    <rect x="893" y="301" width="203" height="238" rx="26" fill="#1C1417" stroke="#9F3847" stroke-width="2"/>
+    <path d="M942 379c0-31 25-56 56-56s56 25 56 56v78c0 31-25 56-56 56s-56-25-56-56v-78Z" fill="#7F1D2D" fill-opacity=".4" stroke="#FB7185" stroke-width="5"/>
+    <path d="M971 381h54m-54 32h54m-54 32h54m-54 32h54" stroke="#FDA4AF" stroke-linecap="round" stroke-width="7"/>
+    <text x="994" y="581" fill="#FDA4AF" font-family="ui-monospace,monospace" font-size="18" text-anchor="middle">LARAVEL</text>
+    <rect x="1294" y="301" width="203" height="238" rx="26" fill="#1B1713" stroke="#A34A1A" stroke-width="2"/>
+    <circle cx="1395" cy="417" r="77" fill="#7C2D12" fill-opacity=".36" stroke="#FB923C" stroke-width="5"/>
+    <path d="M1355 441c22 8 54 8 80 0m-71-35c20-12 44-12 64 0m-45-39c14-7 29-7 43 0" stroke="#FDBA74" stroke-linecap="round" stroke-width="7"/>
+    <text x="1395" y="581" fill="#FDBA74" font-family="ui-monospace,monospace" font-size="18" text-anchor="middle">RUST</text>
+    <rect x="1106" y="363" width="180" height="112" rx="22" fill="#11151B" stroke="url(#warm)" stroke-width="2"/>
+    <text x="1196" y="405" fill="#FFF7ED" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">HTTP / QUEUE</text>
+    <path d="M1133 437h126" stroke="url(#warm)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="1152" cy="437" r="7" fill="#FB7185"/>
+    <circle cx="1196" cy="437" r="7" fill="#FDBA74"/>
+    <circle cx="1240" cy="437" r="7" fill="#FB7185"/>
+  </g>
+  <g>
+    <text x="144" y="242" fill="#FDBA74" font-family="ui-monospace,monospace" font-size="18" letter-spacing="5">FIELD NOTES / 06</text>
+    <text x="140" y="359" fill="#FFF7ED" font-family="Georgia,serif" font-size="75" font-weight="700">Laravel + Rust</text>
+    <text x="140" y="447" fill="#FFF7ED" font-family="Georgia,serif" font-size="67" font-weight="700">A pragmatic bridge</text>
+    <text x="144" y="512" fill="#A8A29E" font-family="ui-monospace,monospace" font-size="21">PRODUCTIVITY · PERFORMANCE · TRADE-OFFS</text>
+    <path d="M144 566h92" stroke="#FB923C" stroke-linecap="round" stroke-width="6"/>
+  </g>
+  <text x="144" y="810" fill="#78716C" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3">HERMAN RIAH / ENGINEERING JOURNAL</text>
+</svg>

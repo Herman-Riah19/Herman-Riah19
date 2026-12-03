@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="180" y1="70" x2="1390" y2="850" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#090B12"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="850" y1="170" x2="1320" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="925" y1="240" x2="1370" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#182438"/>
+      <stop offset="1" stop-color="#101521"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#94A3B8" stroke-opacity=".08"/>
+    </pattern>
+    <filter id="glow" x="805" y="115" width="638" height="690" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="44"/>
+    </filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <circle cx="1130" cy="450" r="205" fill="#2563EB" fill-opacity=".26" filter="url(#glow)"/>
+  <path d="M0 694c310-82 448 32 694-27 252-60 427-190 906-136v369H0V694Z" fill="#0B0D14" fill-opacity=".55"/>
+  <g opacity=".7">
+    <path d="M918 271h382v368H918z" fill="url(#panel)" stroke="#334155"/>
+    <path d="M918 271h382v52H918z" fill="#151D2B" stroke="#334155"/>
+    <circle cx="950" cy="297" r="7" fill="#38BDF8"/>
+    <circle cx="974" cy="297" r="7" fill="#64748B"/>
+    <circle cx="998" cy="297" r="7" fill="#64748B"/>
+    <path d="M950 359h113M950 391h171M950 423h135M950 455h200M950 487h105" stroke="#64748B" stroke-linecap="round" stroke-width="8"/>
+    <path d="m1103 526 40 33-40 33m73-66-40 66" stroke="url(#blue)" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  </g>
+  <g>
+    <rect x="1010" y="198" width="418" height="470" rx="26" fill="#101722" stroke="#475569" stroke-width="2"/>
+    <path d="M1010 224a26 26 0 0 1 26-26h366a26 26 0 0 1 26 26v43h-418v-43Z" fill="#172233"/>
+    <circle cx="1044" cy="246" r="8" fill="#38BDF8"/>
+    <circle cx="1071" cy="246" r="8" fill="#334155"/>
+    <circle cx="1098" cy="246" r="8" fill="#334155"/>
+    <rect x="1045" y="304" width="100" height="40" rx="12" fill="#1D4ED8" fill-opacity=".25" stroke="#60A5FA" stroke-opacity=".5"/>
+    <text x="1095" y="330" fill="#BAE6FD" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">app/</text>
+    <path d="M1095 344v32m0 0H1059m36 0h64m-100 0v34m100-34v34" stroke="#60A5FA" stroke-opacity=".7" stroke-width="3"/>
+    <rect x="1028" y="414" width="133" height="57" rx="12" fill="#172233" stroke="#334155"/>
+    <rect x="1178" y="414" width="133" height="57" rx="12" fill="#172233" stroke="#334155"/>
+    <rect x="1102" y="503" width="133" height="57" rx="12" fill="#172233" stroke="#334155"/>
+    <text x="1095" y="449" fill="#E2E8F0" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">page.tsx</text>
+    <text x="1245" y="449" fill="#E2E8F0" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">layout.tsx</text>
+    <text x="1168" y="538" fill="#7DD3FC" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">server</text>
+    <rect x="1038" y="593" width="340" height="42" rx="10" fill="#0B1220" stroke="#1E3A5F"/>
+    <circle cx="1061" cy="614" r="6" fill="#38BDF8"/>
+    <text x="1080" y="620" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="15">render → route → stream</text>
+  </g>
+  <g>
+    <text x="144" y="242" fill="#7DD3FC" font-family="ui-monospace,monospace" font-size="18" letter-spacing="5">FIELD NOTES / 04</text>
+    <text x="140" y="361" fill="#F8FAFC" font-family="Georgia,serif" font-size="76" font-weight="700">Building with</text>
+    <text x="140" y="451" fill="#F8FAFC" font-family="Georgia,serif" font-size="76" font-weight="700">Next.js</text>
+    <text x="144" y="512" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="22">APP ROUTER · SERVER COMPONENTS</text>
+    <path d="M144 566h92" stroke="#38BDF8" stroke-linecap="round" stroke-width="6"/>
+  </g>
+  <text x="144" y="810" fill="#64748B" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3">HERMAN RIAH / ENGINEERING JOURNAL</text>
+</svg>

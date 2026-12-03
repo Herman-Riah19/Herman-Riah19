@@ -3,11 +3,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 import { Globe } from "@/components/ui/globe";
 import { OrbitingCircles } from "@/components/magicui/orbiting-circles";
-import { CardProfile } from "@/components/card/card-profile";
 import { DotPattern } from "@/components/magicui/dot-pattern";
 import { cn } from "@/lib/utils";
 import { Safari } from "@/components/magicui/safari";
 import { Terminal } from "lucide-react";
+import Image from "next/image";
 
 const languages = [
   "typescript",
@@ -47,13 +47,21 @@ export const BentoGridInfo = () => {
   const features = [
     {
       name: `${t("Firstname")} ${t("Lastname")}`,
-      description: t("Slogan"),
+      description: t("Services"),
       href: `/${locale}/contact`,
       className: "col-span-3 lg:col-span-1 lg:row-span-2 h-[100vh] lg:h-full",
       cta: t("Email"),
       background: (
-        <div className="relative flex h-full w-full items-start justify-center overflow-hidden p-2">
-          <CardProfile />
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-background p-3">
+          <Image
+            src="/riahcode-mark.svg"
+            alt={t("ServiceSkillsAlt")}
+            fill
+            sizes="(max-width: 1024px) 100vw, 33vw"
+            className="object-contain p-3"
+            priority
+            unoptimized
+          />
         </div>
       ),
     },
@@ -168,10 +176,7 @@ export const BentoGridInfo = () => {
             <BentoCard key={idx} {...feature} />
           ))}
         </BentoGrid>
-        <div className="flex items-center justify-between pt-4 mt-4 border-t border-border text-[10px] text-muted-foreground uppercase tracking-widest">
-          <div>INDEX // 01-04</div>
-          <div>SYSTEM ACTIVE</div>
-        </div>
+
       </div>
     </section>
   );

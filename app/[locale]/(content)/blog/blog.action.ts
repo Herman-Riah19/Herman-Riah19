@@ -14,15 +14,26 @@ export function getAllBlogs() {
       const filePath = path.join(postsDirectory, file);
       const fileContent = fs.readFileSync(filePath, "utf-8");
       const { data } = matter(fileContent);
+      const displayOrder = Number(data.display_order);
 
       return {
+        displayOrder: Number.isInteger(displayOrder)
+          ? displayOrder
+          : Number.MAX_SAFE_INTEGER,
         fileName: file.replace(".mdx", ""),
         title: data.title || "",
         description: data.description || "",
         created_at: data.created_at || "",
         banner_url: data.banner_url || "",
       };
-    });
+    })
+    .sort(
+      (a, b) =>
+        a.displayOrder - b.displayOrder ||
+        b.created_at.localeCompare(a.created_at) ||
+        a.fileName.localeCompare(b.fileName),
+    )
+    .map(({ displayOrder, ...blog }) => blog);
 
   return blogs;
 }

@@ -91,33 +91,67 @@ export const TypingAnimation = ({
   );
 };
 
-interface TerminalProps {
+export interface TerminalProps {
   children: React.ReactNode;
   className?: string;
+  contentClassName?: string;
+  mode?: "terminal" | "window";
+  title?: string;
+  status?: string;
 }
 
-export const Terminal = ({ children, className }: TerminalProps) => {
+export const Terminal = ({
+  children,
+  className,
+  contentClassName,
+  mode = "terminal",
+  title,
+  status = "agentic-coding // opencode-env",
+}: TerminalProps) => {
   return (
     <div
       className={cn(
-        "z-0 h-full w-full rounded-xl border border-border bg-zinc-950 text-zinc-100 shadow-2xl overflow-hidden font-mono",
+        "relative z-0 flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-zinc-950 font-mono text-zinc-100 shadow-2xl",
         className,
       )}
     >
-      <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3 bg-zinc-900/80">
-        <div className="flex flex-row items-center gap-x-2">
+      <div className="flex min-w-0 items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-900/80 px-3 py-3 sm:px-4">
+        <div className="flex min-w-0 flex-row items-center gap-x-2">
           <div className="h-2.5 w-2.5 rounded-full bg-red-500/80"></div>
           <div className="h-2.5 w-2.5 rounded-full bg-yellow-500/80"></div>
           <div className="h-2.5 w-2.5 rounded-full bg-green-500/80"></div>
+          {title && (
+            <span className="ml-1 min-w-0 truncate text-[10px] uppercase tracking-widest text-zinc-400 sm:ml-2">
+              {title}
+            </span>
+          )}
         </div>
-        <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-zinc-400">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>agentic-coding // opencode-env</span>
-        </div>
+        {status && (
+          <div className="ml-1 flex min-w-0 max-w-[46%] shrink items-center gap-1.5 text-[9px] uppercase tracking-wider text-zinc-400 sm:ml-3 sm:text-[10px] sm:tracking-widest">
+            <span
+              className={cn(
+                "inline-block h-1.5 w-1.5 rounded-full bg-emerald-500",
+                mode === "terminal" && "animate-pulse"
+              )}
+            />
+            <span className="min-w-0 truncate">{status}</span>
+          </div>
+        )}
       </div>
-      <pre className="p-4 overflow-x-auto text-xs sm:text-sm leading-relaxed">
-        <code className="grid gap-y-1 text-zinc-200">{children}</code>
-      </pre>
+      {mode === "terminal" ? (
+        <pre
+          className={cn(
+            "min-h-0 flex-1 overflow-auto p-4 text-xs leading-relaxed sm:text-sm",
+            contentClassName
+          )}
+        >
+          <code className="grid gap-y-1 text-zinc-200">{children}</code>
+        </pre>
+      ) : (
+        <div className={cn("min-h-0 flex-1 overflow-auto", contentClassName)}>
+          {children}
+        </div>
+      )}
     </div>
   );
 };

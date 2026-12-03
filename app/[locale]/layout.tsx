@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description:
     "Showcasing the work and services of Herman Riah, a passionate web developer specializing in modern, responsive, and high-performance websites.",
   icons: {
-    icon: "next.svg",
+    icon: "/riahcode-mark.svg",
   },
   keywords: [
     "Herman Riah",

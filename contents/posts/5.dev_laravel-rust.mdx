@@ -1,0 +1,111 @@
+---
+title: "Laravel et Rust : réunir productivité et performance"
+description: "Comment Laravel et Rust peuvent se compléter dans une architecture, avec leurs avantages, leurs compromis et une approche progressive pour les faire collaborer."
+created_at: "2026-12-03"
+display_order: 6
+banner_url: "/assets/blog/laravel-rust.svg"
+---
+
+# Laravel et Rust : réunir productivité et performance
+
+Laravel et Rust sont deux technologies conçues avec des priorités différentes. **Laravel** permet de développer rapidement des applications web et des API en PHP grâce à son écosystème et à ses conventions. **Rust** met l'accent sur les performances et la sécurité mémoire, avec un typage strict et une gestion explicite de la concurrence.
+
+Il ne s'agit pas forcément de choisir l'un contre l'autre. Dans certains projets, Laravel peut porter l'application principale et Rust prendre en charge une partie isolée qui bénéficie réellement de ses caractéristiques. Cette combinaison apporte des possibilités, mais aussi des coûts qu'il faut évaluer.
+
+## Le rôle de Laravel
+
+Laravel convient bien à la logique d'application web : routes, authentification, validation des données, accès à la base de données, notifications, tâches en arrière-plan et intégrations avec d'autres services.
+
+Il offre une base productive pour construire des fonctionnalités métier. Les équipes PHP peuvent s'appuyer sur un écosystème mature, sur les conventions du framework et sur des outils connus pour maintenir l'application.
+
+## Le rôle de Rust
+
+Rust est pertinent pour des composants où les performances, le contrôle des ressources ou la concurrence sont des contraintes importantes. On peut par exemple l'envisager pour :
+
+- un traitement de données coûteux en CPU ;
+- un moteur de calcul ou une transformation de fichiers ;
+- un service à faible latence ;
+- un outil en ligne de commande ou un worker spécialisé.
+
+Rust ne rend pas automatiquement un système plus rapide. Il apporte surtout davantage de contrôle, en échange d'une courbe d'apprentissage et d'un développement souvent plus explicite.
+
+## Une architecture possible
+
+Une façon pragmatique de les faire collaborer est de conserver Laravel comme application principale et d'extraire un traitement précis dans un service Rust. Laravel gère la requête, les règles métier et les données persistantes ; il transmet ensuite au composant Rust uniquement le travail spécialisé.
+
+```text
+Navigateur
+    |
+    v
+Application Laravel
+    |-- Authentification et règles métier
+    |-- Base de données
+    |-- Mise en file des traitements longs
+    |
+    v
+Service ou worker Rust
+    |-- Calcul intensif / traitement spécialisé
+    |
+    v
+Résultat renvoyé à Laravel
+```
+
+La communication peut se faire par HTTP ou par une file de messages, selon les besoins. Une API HTTP est souvent plus simple pour commencer. Une file convient mieux à un travail asynchrone ou long qui ne doit pas bloquer la requête de l'utilisateur.
+
+Par exemple, une commande Laravel peut envoyer un travail à une queue, puis un worker Rust traiter les données et publier le résultat. Il faut alors définir clairement le format des messages, la gestion des erreurs, les tentatives et la manière de suivre l'état du traitement.
+
+## Les avantages de cette combinaison
+
+### Garder Laravel au centre du produit
+
+Il n'est pas nécessaire de réécrire toute une application pour introduire Rust. Laravel peut conserver les responsabilités qu'il gère déjà bien, tandis qu'un composant isolé est écrit dans un langage mieux adapté à un besoin précis.
+
+### Optimiser seulement les points coûteux
+
+Il est souvent plus raisonnable de mesurer d'abord l'application, puis d'extraire un goulot d'étranglement confirmé, plutôt que de réécrire préventivement des fonctionnalités entières. Cette approche limite le risque et permet de comparer les résultats.
+
+### Déployer les responsabilités séparément
+
+Un worker Rust peut être dimensionné et déployé indépendamment du serveur web Laravel. Cette séparation peut être utile si la charge CPU est différente de la charge des requêtes HTTP.
+
+## Les inconvénients à ne pas sous-estimer
+
+### Deux chaînes d'outils à maintenir
+
+L'équipe doit gérer l'environnement PHP et celui de Rust, les dépendances, les compilations, les images de conteneur et les pipelines de déploiement. Il faut aussi s'assurer que les développeurs savent diagnostiquer les deux côtés.
+
+### Une frontière de communication à concevoir
+
+Une communication entre deux services introduit des délais réseau, des erreurs et des contrats de données. Il faut décider des formats, des versions, des délais d'attente et des comportements en cas d'indisponibilité.
+
+### Une complexité opérationnelle supplémentaire
+
+Un service de plus signifie davantage de journaux, de métriques, de déploiements et de surveillance. Si le besoin de performance est faible, cette complexité peut coûter plus cher que le gain obtenu.
+
+### La sécurité et la validation restent nécessaires
+
+Le code Rust ne remplace pas la validation métier dans Laravel ni les contrôles d'accès. Il faut authentifier les échanges entre services, limiter les données transmises et gérer explicitement les erreurs.
+
+## Et l'extension native PHP ?
+
+Il est aussi possible d'intégrer une bibliothèque Rust plus directement à PHP, par exemple via une interface native ou FFI. Cela peut réduire certains coûts de communication, mais rend la compilation, la compatibilité des environnements et le débogage plus exigeants.
+
+Cette approche est à réserver aux cas où une frontière de service ne convient pas et où l'équipe peut maintenir cette intégration. Pour beaucoup de projets, commencer avec un worker ou un service indépendant est plus simple à comprendre et à faire évoluer.
+
+## Une démarche progressive
+
+Avant d'ajouter Rust à une application Laravel, je suivrais ces étapes :
+
+1. Mesurer l'application et identifier un traitement réellement coûteux.
+2. Définir précisément les entrées, les sorties et les erreurs attendues.
+3. Créer un composant Rust indépendant et le tester sans Laravel.
+4. Choisir une communication adaptée : HTTP pour un échange synchrone simple, ou une queue pour les traitements asynchrones.
+5. Mesurer le gain réel et le coût de maintenance après intégration.
+
+Cette démarche évite d'introduire un second langage uniquement par curiosité technologique. La meilleure architecture est celle qui résout un problème mesuré sans créer une complexité disproportionnée.
+
+## Conclusion
+
+Laravel et Rust peuvent former une combinaison efficace : Laravel apporte une grande productivité pour l'application web, tandis que Rust peut prendre en charge des composants spécialisés où ses propriétés sont utiles.
+
+Le compromis est clair : on gagne une option de performance et de contrôle, mais on ajoute un langage, une frontière d'intégration et du travail opérationnel. Je commencerais donc par Laravel, je mesurerais les besoins, puis j'introduirais Rust uniquement là où le bénéfice est concret.

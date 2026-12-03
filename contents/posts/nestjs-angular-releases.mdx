@@ -1,0 +1,87 @@
+---
+title: "NestJS 12 et Angular 22 : les nouveautés à connaître"
+description: "Tour d’horizon de NestJS 12.6.3 et Angular 22.3.2 : évolutions majeures, correctifs récents et précautions avant une mise à jour."
+created_at: "2026-12-03"
+display_order: 2
+banner_url: "/assets/blog/nestjs-angular-releases.svg"
+---
+
+NestJS et Angular continuent d'évoluer avec des versions qui renforcent la structure et la fiabilité des applications TypeScript. Au **3 décembre 2026**, les dernières versions stables publiées sont **NestJS 12.6.3** et **Angular 22.3.2**. Angular 22.4.0-next.0 est également disponible, mais il s'agit d'une préversion, pas d'une version stable.
+
+Voici les changements les plus intéressants et les points à vérifier avant de mettre à jour un projet.
+
+## NestJS 12 : des outils plus cohérents de bout en bout
+
+La version 12 de NestJS est une évolution majeure. Elle apporte des changements à l'écosystème, tout en laissant une voie de migration progressive aux applications existantes.
+
+### ESM et versions de Node.js
+
+Les packages principaux de NestJS sont désormais publiés en **ESM**. Une application CommonJS existante n'a pas besoin d'être réécrite immédiatement : les versions modernes de Node.js peuvent charger ces packages avec `require(esm)`. NestJS 12 demande toutefois **Node.js 20.19 ou plus récent, ou Node.js 22.12 ou plus récent**.
+
+Avant de mettre à niveau, vérifiez la version de Node utilisée localement, dans les conteneurs et dans l'intégration continue. Une application qui fonctionne sur le poste d'un développeur peut échouer au déploiement si son serveur utilise une version trop ancienne.
+
+### Validation avec Standard Schema
+
+Les décorateurs de paramètres comme `@Body()`, `@Query()` et `@Param()` peuvent utiliser des schémas compatibles avec **Standard Schema**. Cela permet de réutiliser les schémas de bibliothèques comme Zod, Valibot ou ArkType pour valider les entrées, sans imposer l'abandon de `class-validator`.
+
+NestJS propose aussi un intercepteur de sérialisation compatible avec ces schémas. La validation des entrées et la forme des réponses peuvent donc s'appuyer sur le même contrat lorsque le projet le justifie.
+
+### Observabilité et CLI
+
+Le SDK optionnel `@nestjs/observe` s'intègre au cycle de vie NestJS pour instrumenter les requêtes, les erreurs, les tâches et les traces. Cette approche donne des informations liées aux contrôleurs et aux providers, plutôt qu'uniquement aux requêtes HTTP.
+
+La CLI a également évolué : les nouveaux projets peuvent adopter des outils comme Rspack, Vitest ou oxlint. Il ne faut toutefois pas supposer qu'une mise à niveau transforme automatiquement un ancien dépôt. Les changements de bundler, de testeur ou de lint doivent être évalués séparément.
+
+### Ce qu'apporte NestJS 12.6.3
+
+La version **12.6.3**, publiée le 26 novembre, se concentre principalement sur la fiabilité :
+
+- les tests peuvent utiliser la même option d'instrumentation que l'application ;
+- la détection des routes en conflit suit mieux les règles de correspondance d'Express et de Fastify ;
+- les réponses 404 sont moins coûteuses à produire, car Nest évite de créer une trace de pile inutile.
+
+Ce sont des améliorations ciblées, mais elles rendent les tests, le routage et les chemins d'erreur plus cohérents en production.
+
+## Angular 22 : changements de détection et formulaires réactifs
+
+Angular 22 est une version majeure prise en charge activement. La version **22.3.2**, publiée le 1er décembre, est un correctif de la branche stable ; elle ne correspond pas à une nouvelle refonte majeure.
+
+### `OnPush` devient la stratégie par défaut
+
+Angular 22 utilise `OnPush` par défaut pour les composants. Cette stratégie limite les vérifications inutiles et encourage un flux de données plus explicite, notamment avec les signaux.
+
+Pour une application existante, relisez les composants qui reposent sur la mutation d'objets ou sur des mises à jour implicites. Les migrations peuvent ajouter explicitement `Eager` lorsqu'un composant doit conserver l'ancien comportement, mais il reste important de tester les interactions et les changements d'état après la mise à niveau.
+
+### Signal Forms passent dans l'API publique
+
+Les formulaires basés sur les signaux progressent vers une API publique stable. Angular 22 améliore notamment la validation asynchrone, avec des possibilités de temporisation pour éviter de lancer une validation à chaque frappe.
+
+Cela ouvre une voie intéressante pour construire des formulaires réactifs et limiter le code de synchronisation, mais les projets existants peuvent continuer à utiliser les formulaires réactifs classiques. Une migration n'est pas obligatoire.
+
+### Correctifs de la version 22.3.2
+
+Le correctif 22.3.2 apporte des ajustements au compilateur, aux animations et à l'hydratation. Il est donc pertinent de suivre les versions de patch même lorsqu'on ne migre pas immédiatement vers une nouvelle version majeure.
+
+La préversion **22.4.0-next.0** permet d'explorer les changements à venir. Pour une application en production, préférez la branche stable et traitez une préversion comme une cible de test.
+
+## Comment préparer une mise à jour
+
+1. Vérifiez la compatibilité des versions de Node.js, TypeScript et des bibliothèques tierces.
+2. Créez une branche dédiée et mettez à jour un framework à la fois.
+3. Pour NestJS, lancez d'abord la commande de migration en mode simulation et relisez les changements proposés.
+4. Pour Angular, suivez le guide de mise à jour officiel et vérifiez les composants concernés par `OnPush`.
+5. Lancez les tests, le build et les parcours principaux avant de déployer.
+
+## En résumé
+
+NestJS 12 modernise son support ESM, la validation par schémas et l'observabilité, tandis que ses derniers correctifs améliorent les tests et le routage. Angular 22 met l'accent sur `OnPush` par défaut et les Signal Forms, avec des correctifs réguliers dans la branche 22.3.
+
+Les nouvelles versions apportent de bonnes raisons de revoir un projet, mais une mise à jour réussie commence par la compatibilité et les tests — pas par le simple changement du numéro de version.
+
+## Sources officielles
+
+- [Notes de version NestJS 12.0.0](https://github.com/nestjs/nest/releases/tag/v12.0.0)
+- [Notes de version NestJS 12.6.3](https://github.com/nestjs/nest/releases/tag/v12.6.3)
+- [Notes de version Angular 22.0.0](https://github.com/angular/angular/releases/tag/v22.0.0)
+- [Notes de version Angular 22.3.2](https://github.com/angular/angular/releases/tag/v22.3.2)
+- [Versions, cycles de publication et support Angular](https://angular.dev/reference/releases)

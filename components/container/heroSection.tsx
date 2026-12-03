@@ -292,16 +292,6 @@ export const HeroSection = () => {
             </SlideInFromBottom>
           </div>
         </div>
-
-        {/* Bottom Footer : System Footnote */}
-        <div className="flex items-center justify-between pt-4 border-t border-border text-[10px] text-muted-foreground uppercase tracking-widest">
-          <div>EDITION // 2026.1</div>
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
-            <span>SYSTEM ACTIVE · AGENT CORE READY</span>
-          </div>
-          <div>SCROLL DOWN ↓</div>
-        </div>
       </div>
     </section>
   );

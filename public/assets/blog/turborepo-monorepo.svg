@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="110" y1="30" x2="1450" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#201811"/>
+      <stop offset=".5" stop-color="#14110F"/>
+      <stop offset="1" stop-color="#0B0B0D"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="888" y1="204" x2="1394" y2="683" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDE68A"/>
+      <stop offset=".45" stop-color="#FB923C"/>
+      <stop offset="1" stop-color="#EA580C"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" stroke="#FDBA74" stroke-opacity=".07"/>
+    </pattern>
+    <filter id="glow" x="803" y="110" width="669" height="692" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <circle cx="1140" cy="456" r="205" fill="#F97316" fill-opacity=".24" filter="url(#glow)"/>
+  <g stroke="url(#orange)" stroke-opacity=".75" stroke-width="4">
+    <path d="M1215 316v72m-176 0h352m-352 0v52m176-52v52m176-52v52"/>
+    <path d="M1039 506v62h176v-62m0 62h176v-62"/>
+  </g>
+  <g>
+    <rect x="1040" y="235" width="350" height="82" rx="18" fill="#211910" stroke="#C2410C"/>
+    <text x="1215" y="269" fill="#FDBA74" font-family="ui-monospace,monospace" font-size="15" text-anchor="middle">TASK GRAPH</text>
+    <text x="1215" y="297" fill="#FFF7ED" font-family="ui-monospace,monospace" font-size="20" text-anchor="middle">turbo run build</text>
+    <rect x="950" y="440" width="178" height="68" rx="14" fill="#1A1715" stroke="#9A3412"/>
+    <rect x="1126" y="440" width="178" height="68" rx="14" fill="#1A1715" stroke="#9A3412"/>
+    <rect x="1302" y="440" width="178" height="68" rx="14" fill="#1A1715" stroke="#9A3412"/>
+    <text x="1039" y="481" fill="#FFEDD5" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">apps/web</text>
+    <text x="1215" y="481" fill="#FFEDD5" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">packages/ui</text>
+    <text x="1391" y="481" fill="#FFEDD5" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">packages/db</text>
+    <rect x="1023" y="568" width="384" height="82" rx="17" fill="#1C1917" stroke="#7C2D12"/>
+    <path d="M1050 608h38" stroke="#FB923C" stroke-width="5" stroke-linecap="round"/>
+    <path d="m1078 597 12 11-12 11" stroke="#FB923C" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <text x="1110" y="614" fill="#FDBA74" font-family="ui-monospace,monospace" font-size="18">CACHE HIT</text>
+    <rect x="1039" y="675" width="352" height="12" rx="6" fill="#29211C"/>
+    <rect x="1039" y="675" width="270" height="12" rx="6" fill="url(#orange)"/>
+  </g>
+  <g>
+    <text x="144" y="242" fill="#FDBA74" font-family="ui-monospace,monospace" font-size="18" letter-spacing="5">FIELD NOTES / 03</text>
+    <text x="140" y="359" fill="#FFF7ED" font-family="Georgia,serif" font-size="76" font-weight="700">Turborepo</text>
+    <text x="140" y="447" fill="#FFF7ED" font-family="Georgia,serif" font-size="68" font-weight="700">Monorepo workflow</text>
+    <text x="144" y="512" fill="#A8A29E" font-family="ui-monospace,monospace" font-size="21">DEPENDENCY GRAPH · REMOTE CACHE</text>
+    <path d="M144 566h92" stroke="#FB923C" stroke-linecap="round" stroke-width="6"/>
+  </g>
+  <text x="144" y="810" fill="#78716C" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3">HERMAN RIAH / ENGINEERING JOURNAL</text>
+</svg>

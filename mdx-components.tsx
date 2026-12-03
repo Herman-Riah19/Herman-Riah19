@@ -1,4 +1,3 @@
-"use client"
 import type { MDXComponents } from 'mdx/types'
 import Image, { ImageProps } from 'next/image'
 import { Terminal } from './components/magicui/terminal';
@@ -46,8 +45,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     p: ({ children }) => (
       <p className='mt-4 text-lg font-regular text-justify'>{children}</p>
     ),
-    hr: ({ children }) => (
-      <hr className='m-4'>{children}</hr>
+    hr: () => (
+      <hr className='m-4' />
     ),
     img: (props) => (
       <Image

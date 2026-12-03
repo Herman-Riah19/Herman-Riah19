@@ -78,11 +78,12 @@ export const Projects = () => {
           <div className="flex flex-col space-y-3 max-w-3xl mb-10">
             <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest">
               <Terminal className="w-3.5 h-3.5" />
-              <span>03 // {t("Title")}</span>
+              <span>04 // {t("Title")}</span>
             </div>
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif tracking-tight leading-none text-foreground" data-testid="projects-checkout">
               {t("Checkout")}
             </h2>
+            <span className="block h-1 w-14 rounded-full bg-primary/80" />
             <p className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl" data-testid="projects-description">
               {t("Description")}
             </p>
@@ -138,11 +139,6 @@ export const Projects = () => {
           {path !== `/${local}/projects` && (
             <LinkButton link={`/${local}/projects`} title={t("OtherProject")} />
           )}
-        </div>
-
-        <div className="flex items-center justify-between pt-4 mt-4 border-t border-border text-[10px] text-muted-foreground uppercase tracking-widest">
-          <div>ARCHIVE // 03</div>
-          <div>SCROLL →</div>
         </div>
       </div>
 

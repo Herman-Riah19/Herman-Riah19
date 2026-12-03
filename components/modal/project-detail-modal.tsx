@@ -4,7 +4,12 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
-import { ExternalLink, Github, Calendar, Terminal } from "lucide-react";
+import {
+  ExternalLink,
+  Github,
+  Calendar,
+  Terminal as TerminalIcon,
+} from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -14,6 +19,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Terminal as TerminalWindow } from "@/components/magicui/terminal";
 import { Model } from "@/model/ProjectModel";
 
 interface ProjectDetailModalProps {
@@ -35,11 +41,17 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-2xl md:max-w-3xl max-h-[85vh] flex flex-col p-0 overflow-hidden rounded-none border border-border shadow-sm font-mono">
-        <div className="overflow-y-auto flex-1 w-full">
+      <DialogContent className="flex h-[min(90vh,900px)] max-h-[90vh] w-[calc(100vw-2rem)] max-w-5xl flex-col overflow-hidden rounded-2xl border-0 bg-transparent p-0 font-mono shadow-2xl md:max-w-5xl lg:max-w-5xl [&>button:last-child]:right-3 [&>button:last-child]:top-2 [&>button:last-child]:z-50 [&>button:last-child]:text-zinc-300 [&>button:last-child]:hover:bg-white/10 [&>button:last-child]:hover:text-white">
+        <TerminalWindow
+          mode="window"
+          title={isFr ? "FENÊTRE PROJET" : "PROJECT WINDOW"}
+          status=""
+          className="min-h-0 max-h-[90vh] rounded-2xl border-zinc-700 bg-zinc-950 shadow-2xl"
+          contentClassName="min-h-0 flex-1 overflow-y-auto bg-background text-foreground"
+        >
           {project.img && (
-            <div className="relative w-full bg-background p-2 border-b border-border">
-              <div className="relative w-full h-56 sm:h-72 overflow-hidden border border-border">
+            <div className="relative w-full border-b border-border bg-background p-2">
+              <div className="relative h-56 w-full overflow-hidden rounded-lg border border-border sm:h-72">
                 <Image
                   src={project.img}
                   alt={project.title}
@@ -48,7 +60,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   priority
                 />
               </div>
-              <div className="absolute top-4 left-4">
+              <div className="absolute left-4 top-4">
                 <Badge className="rounded-none bg-card text-card-foreground border border-border px-2 py-1 font-mono text-[10px] uppercase tracking-widest shadow-sm">
                   {project.type}
                 </Badge>
@@ -56,50 +68,50 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             </div>
           )}
 
-          <div className="p-6 space-y-6">
-            <DialogHeader className="space-y-2 text-left">
-              <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest">
-                <Terminal className="w-3.5 h-3.5" />
-                <span>Dossier // Projet</span>
+          <div className="space-y-6 p-5 sm:p-8">
+            <DialogHeader className="space-y-3 text-left">
+              <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
+                <TerminalIcon className="h-3.5 w-3.5" />
+                <span>{isFr ? "Dossier // Projet" : "Project // Details"}</span>
               </div>
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <DialogTitle className="font-serif text-3xl tracking-tight leading-none text-foreground">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <DialogTitle className="font-serif text-3xl leading-none tracking-tight text-foreground sm:text-4xl">
                   {project.title}
                 </DialogTitle>
                 {project.date && (
-                  <div className="flex items-center font-mono text-[10px] uppercase tracking-widest text-muted-foreground bg-card px-2 py-1 border border-border">
-                    <Calendar className="w-3.5 h-3.5 mr-1.5" />
+                  <div className="flex items-center border border-border bg-card px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                    <Calendar className="mr-1.5 h-3.5 w-3.5" />
                     {project.date}
                   </div>
                 )}
               </div>
-              <DialogDescription className="font-sans text-sm text-muted-foreground leading-relaxed">
+              <DialogDescription className="font-sans text-sm leading-relaxed text-muted-foreground">
                 {project.description}
               </DialogDescription>
             </DialogHeader>
 
             {project.longDescription && (
-              <div className="space-y-2 pt-4 border-t border-border">
+              <div className="space-y-3 border-t border-border pt-5">
                 <h4 className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
                   {isFr ? "Aperçu détaillé du projet" : "Detailed Overview"}
                 </h4>
-                <div className="prose dark:prose-invert max-w-none font-sans text-sm text-muted-foreground leading-relaxed bg-card p-4 border border-border rounded-none">
+                <div className="prose max-w-none rounded-lg border border-border bg-card p-4 font-sans text-sm leading-relaxed text-muted-foreground dark:prose-invert">
                   <Markdown>{project.longDescription}</Markdown>
                 </div>
               </div>
             )}
 
             {project.technology && project.technology.length > 0 && (
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <h4 className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
                   {isFr ? "Technologies & Outils" : "Technologies & Tools"}
                 </h4>
-                <div className="flex flex-wrap gap-px bg-border border border-border w-fit">
-                  {project.technology.map((tech, idx) => (
+                <div className="flex w-fit flex-wrap gap-2">
+                  {project.technology.map((tech) => (
                     <Badge
-                      key={idx}
-                      variant="default"
-                      className="rounded-none border-0"
+                      key={tech}
+                      variant="secondary"
+                      className="rounded-md border border-border/70 bg-muted font-mono text-[10px]"
                     >
                       {tech}
                     </Badge>
@@ -108,9 +120,9 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-border sticky bottom-0 bg-background py-2">
+            <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-border bg-background/95 py-4 backdrop-blur">
               {project.link && (
-                <Button variant="outline" asChild className="gap-2 rounded-none font-mono text-xs uppercase tracking-wider h-11 px-6">
+                <Button variant="outline" asChild className="h-11 gap-2 rounded-lg px-6 font-mono text-xs uppercase tracking-wider">
                   <Link
                     href={project.link}
                     target="_blank"
@@ -122,7 +134,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 </Button>
               )}
               {project.href && project.href !== "#" && (
-                <Button asChild className="gap-2 rounded-none font-mono text-xs uppercase tracking-wider h-11 px-6">
+                <Button asChild className="h-11 gap-2 rounded-lg px-6 font-mono text-xs uppercase tracking-wider">
                   <Link
                     href={project.href}
                     target="_blank"
@@ -135,7 +147,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
               )}
             </div>
           </div>
-        </div>
+        </TerminalWindow>
       </DialogContent>
     </Dialog>
   );

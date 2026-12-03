@@ -114,6 +114,7 @@ export const Skills = () => {
             <h2 className="font-serif text-5xl sm:text-6xl tracking-tight leading-[1.05] text-foreground" data-testid="tech-title">
               {isFr ? "Compétences" : "Skills"}
             </h2>
+            <span className="block h-1 w-14 rounded-full bg-primary/80" />
             <p className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
               {isFr
                 ? "Backend en premier, frontend ensuite. Spécialiste TypeScript, Python, Rust, et architectures scalables."
@@ -122,31 +123,8 @@ export const Skills = () => {
           </div>
         </BlurFade>
 
-        <div
-          className="relative flex w-full flex-col items-center justify-center overflow-hidden py-4 border-y border-border/60 bg-muted/5"
-          data-testid="tech-content"
-        >
-          <ScrollVelocityContainer className="w-full">
-            <ScrollVelocityRow baseVelocity={6} direction={1} className="py-3">
-              {STACK_ROW_A.map((tech, idx) => (
-                <TechCard key={`skill-a-${tech.name}-${idx}`} item={tech} />
-              ))}
-            </ScrollVelocityRow>
-            <ScrollVelocityRow baseVelocity={6} direction={-1} className="py-3">
-              {STACK_ROW_B.map((tech, idx) => (
-                <TechCard key={`skill-b-${tech.name}-${idx}`} item={tech} />
-              ))}
-            </ScrollVelocityRow>
-          </ScrollVelocityContainer>
+        <ScrollBasedVelocityImagesDemo />
 
-          <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-24 sm:w-1/4 bg-gradient-to-r to-transparent z-10" />
-          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-24 sm:w-1/4 bg-gradient-to-l to-transparent z-10" />
-        </div>
-
-        <div className="flex items-center justify-between pt-6 mt-8 border-t border-border text-[10px] text-muted-foreground uppercase tracking-widest">
-          <div>Stack // TS · PY · Rust · Next · Django</div>
-          <div>Approche // Sobre & efficace</div>
-        </div>
       </div>
     </section>
   );

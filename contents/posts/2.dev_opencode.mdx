@@ -1,0 +1,101 @@
+---
+title: "OpenCode et les agents IA : ma façon de coder avec eux"
+description: "Mon retour d'expérience sur OpenCode, le fonctionnement des agents de développement et une méthode concrète pour collaborer avec l'IA sans perdre la maîtrise du code."
+created_at: "2026-12-03"
+display_order: 1
+banner_url: "/assets/blog/opencode-agents.svg"
+---
+
+# OpenCode et les agents IA : ma façon de coder avec eux
+
+L'intelligence artificielle a changé ma manière d'aborder le développement. Je ne vois pas un agent comme un bouton qui produit une application parfaite à ma place. Je le vois plutôt comme un coéquipier technique : il peut explorer un dépôt, proposer une solution, modifier des fichiers et lancer des vérifications, mais c'est toujours à moi de définir le cap et de valider le résultat.
+
+Dans cet article, je partage ce que j'apprécie dans **OpenCode**, les bases de son fonctionnement et la méthode que j'applique pour obtenir des changements utiles, compréhensibles et vérifiables.
+
+## OpenCode, c'est quoi ?
+
+**OpenCode** est un agent de développement open source que l'on peut utiliser depuis le terminal. On choisit un fournisseur et un modèle compatibles, puis on lui donne accès au contexte du projet et aux outils nécessaires à la tâche. Selon les permissions configurées, l'agent peut notamment lire des fichiers, proposer ou appliquer des modifications et exécuter des commandes.
+
+Un agent de code repose généralement sur plusieurs éléments :
+
+- **Un modèle** qui interprète la demande et raisonne sur le contexte fourni.
+- **Des outils** pour consulter le dépôt, chercher du code, modifier des fichiers ou lancer des commandes.
+- **Des instructions de projet** qui indiquent les conventions et contraintes à respecter.
+- **Un développeur** qui précise l'objectif, arbitre les choix et vérifie le travail.
+
+L'agent ne connaît pas automatiquement toutes les décisions prises dans un projet. Il ne voit que le contexte disponible : les fichiers consultés, les instructions, la conversation et les résultats des outils. Plus la tâche est cadrée, plus il a de chances de produire une réponse pertinente.
+
+## Pourquoi ce projet m'enthousiasme
+
+Ce qui me plaît, ce n'est pas seulement de gagner quelques minutes en écrivant du code. C'est de pouvoir consacrer davantage de temps aux décisions qui comptent : comprendre le besoin, choisir une architecture simple, repérer les effets de bord et vérifier que l'expérience reste cohérente.
+
+OpenCode est particulièrement intéressant dans un dépôt existant, car le travail ne se limite pas à générer un nouveau fichier. L'agent peut d'abord chercher les conventions du projet et les réutiliser. Je peux ainsi lui demander d'ajouter une fonctionnalité tout en gardant les patterns, le formatage et le comportement déjà en place.
+
+Cela ne rend pas le développement automatique. Cela rend la collaboration différente : je formule un objectif, l'agent m'aide à explorer et à exécuter, puis je reste responsable des décisions et du résultat.
+
+## Ma méthode de travail avec un agent IA
+
+### 1. Donner l'objectif et le contexte
+
+Une demande comme « améliore cette page » laisse trop de place à l'interprétation. Je préfère préciser le résultat attendu, les fichiers ou zones concernés, les contraintes importantes et la manière de vérifier le changement.
+
+Par exemple :
+
+> Ajoute un filtre par statut à la liste des commandes. Réutilise les composants et conventions déjà présents. Ne modifie pas le comportement de la pagination. Ajoute des tests pour le filtre et lance les vérifications ciblées.
+
+L'agent sait ainsi ce qu'il doit faire, mais aussi ce qu'il doit préserver.
+
+### 2. Comprendre avant de modifier
+
+Sur un dépôt que je ne maîtrise pas encore complètement, je commence par faire repérer à l'agent les fichiers concernés et les patterns existants. Cette étape évite de lui faire inventer une architecture alors qu'une solution similaire existe déjà dans le projet.
+
+Je vérifie ensuite que son interprétation du besoin correspond à ce que je veux. Pour une tâche importante ou ambiguë, je préfère séparer l'exploration de l'implémentation plutôt que de demander immédiatement un grand changement.
+
+### 3. Découper le travail
+
+Une fonctionnalité large est plus facile à piloter quand elle est découpée en étapes vérifiables : comprendre le flux actuel, modifier le point d'entrée, adapter les tests, puis traiter les détails d'interface ou de documentation.
+
+Je garde chaque demande aussi ciblée que possible. Cela réduit les changements inutiles et rend les erreurs plus faciles à repérer. Un agent peut aider sur plusieurs fichiers si le besoin le justifie, mais il n'est pas nécessaire de lui confier tout le dépôt pour une modification localisée.
+
+### 4. Relire le diff et vérifier le comportement
+
+Je ne considère pas une tâche comme terminée simplement parce que l'agent annonce qu'elle l'est. Je relis les fichiers modifiés et je regarde notamment :
+
+- si le changement répond bien au besoin ;
+- si des fichiers sans rapport ont été touchés ;
+- si les cas limites et les erreurs sont traités ;
+- si les tests couvrent réellement le comportement demandé ;
+- si les vérifications pertinentes passent.
+
+Si une vérification échoue, je cherche à comprendre pourquoi avant de demander une nouvelle modification. Un résultat de test est une information à analyser, pas une formalité à contourner.
+
+### 5. Garder la main sur les permissions et les données
+
+Un outil capable d'exécuter des commandes peut aussi avoir des effets concrets sur le projet ou la machine. Je limite ses permissions à ce dont la tâche a besoin, je fais attention aux commandes proposées et je ne place pas de secrets dans le contexte de la conversation.
+
+Je garde également une copie de travail propre et j'examine les modifications avant de les intégrer. La vitesse n'a de valeur que si elle ne se fait pas au prix de la sécurité ou de la compréhension du code.
+
+## Un bon prompt est une spécification courte
+
+Pour les tâches de développement, je m'appuie sur une structure simple :
+
+```text
+Objectif : ce que le logiciel doit permettre.
+Contexte : où se trouve le comportement actuel et quels patterns réutiliser.
+Contraintes : ce qui ne doit pas changer.
+Validation : tests, vérifications ou résultat attendu.
+```
+
+Cette structure n'est pas une formule magique. Elle m'aide surtout à clarifier le besoin avant de déléguer une partie du travail. Si je ne peux pas expliquer comment reconnaître une solution correcte, l'agent aura probablement du mal à le deviner.
+
+## Ce que l'IA ne remplace pas
+
+Un agent peut produire une modification plausible qui ne respecte pas une règle métier implicite, oublier un cas rare ou choisir une solution plus complexe que nécessaire. Il peut aussi être sûr de lui tout en se trompant.
+
+La compréhension du produit, les arbitrages, la qualité des exigences et la responsabilité de la mise en production restent humaines. Pour moi, l'IA est utile quand elle accélère une démarche d'ingénierie déjà réfléchie ; elle l'est beaucoup moins quand on lui demande de deviner le problème à notre place.
+
+## Conclusion
+
+OpenCode m'enthousiasme parce qu'il rend la collaboration avec un agent de code concrète et proche du travail quotidien dans un projet. On peut explorer, raisonner, modifier et vérifier dans le même environnement, tout en adaptant les modèles et les outils à ses besoins.
+
+Ma règle reste simple : **cadrer avant d'agir, avancer par étapes, puis vérifier le résultat**. L'agent peut écrire vite ; c'est la qualité de notre collaboration et de notre relecture qui transforme cette vitesse en logiciel fiable.

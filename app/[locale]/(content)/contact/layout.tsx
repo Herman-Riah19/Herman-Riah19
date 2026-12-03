@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Get in touch with Herman Riah for collaborations, inquiries, or feedback.",
   icons: {
-    icon: "next.svg",
+    icon: "/riahcode-mark.svg",
   },
 };
 

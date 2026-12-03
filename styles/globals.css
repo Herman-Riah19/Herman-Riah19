@@ -6,6 +6,21 @@ ul {
   list-style-type: disc;
 }
 
+@keyframes service-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-progress {
+    animation: none !important;
+  }
+}
+
 @layer base {
   :root {
     /* Thème clair par défaut (version sombre moderne) */

@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Resume - Herman Riah",
   description: "Resume",
   icons: {
-    icon: "next.svg",
+    icon: "/riahcode-mark.svg",
   },
 };
 

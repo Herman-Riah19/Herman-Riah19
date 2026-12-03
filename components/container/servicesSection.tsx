@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   Bot,
@@ -8,68 +8,255 @@ import {
   Server,
   Cloud,
   Terminal as TerminalIcon,
-  Sparkles,
-  Zap,
-  Activity,
-  CheckCircle2,
-  Workflow,
-  Cpu,
-  Layers,
   ArrowUpRight,
+  Pause,
+  Play,
+  type LucideIcon,
 } from "lucide-react";
 import BlurFade from "@/components/container/blur-fade";
 import { BLUR_FADE_DELAY } from "@/lib/constant";
 import { useSafeMotion } from "@/hooks/useSafeMotion";
-import {
-  Terminal,
-  TypingAnimation,
-  AnimatedSpan,
-} from "@/registry/magicui/terminal";
-import { HexagonPattern } from "@/registry/magicui/hexagon-pattern";
+import { Terminal } from "@/components/magicui/terminal";
+import { HexagonPattern } from "@/components/magicui/hexagon-pattern";
 import { BorderBeam } from "@/components/magicui/border-beam";
+import {
+  ServicePreviewPanel,
+  type ServicePreviewData,
+} from "@/components/container/service-preview-panels";
 import { cn } from "@/lib/utils";
+
+const SERVICE_ROTATION_DELAY = 7000;
+
+const getStringList = (value: unknown): string[] => {
+  if (
+    !Array.isArray(value) ||
+    !value.every((item): item is string => typeof item === "string")
+  ) {
+    throw new Error("Service highlights must be a list of strings.");
+  }
+
+  return value;
+};
+
+interface ServiceChoicesProps {
+  services: (ServicePreviewData & { icon: LucideIcon })[];
+  activeServiceIndex: number;
+  onSelect: (index: number) => void;
+  isAutoRotateEnabled: boolean;
+}
+
+const ServiceChoices = ({
+  services,
+  activeServiceIndex,
+  onSelect,
+  isAutoRotateEnabled,
+}: ServiceChoicesProps) => (
+  <div className="relative z-10 grid grid-cols-2 border-t border-white/10 bg-black/10 lg:grid-cols-4">
+    {services.map((service, index) => {
+      const isActive = index === activeServiceIndex;
+
+      return (
+        <button
+          key={service.id}
+          type="button"
+          aria-pressed={isActive}
+          onClick={() => onSelect(index)}
+          className={cn(
+            "group relative min-h-24 min-w-0 touch-manipulation border-b border-white/10 p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0",
+            isActive
+              ? "bg-white/[0.06] text-white"
+              : "text-white/50 hover:bg-white/[0.04] hover:text-white/80",
+          )}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <span className="line-clamp-2 text-xs font-medium md:text-sm">
+              {service.title}
+            </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className={cn(
+                "h-4 w-4 shrink-0 transition-transform",
+                isActive
+                  ? "text-rose-300"
+                  : "opacity-40 group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
+              )}
+            />
+          </div>
+          <p className="mt-1 hidden line-clamp-1 text-xs leading-relaxed opacity-60 md:block">
+            {service.description}
+          </p>
+          <span
+            className="absolute inset-x-4 bottom-0 h-1 overflow-hidden rounded-full bg-white/10"
+            aria-hidden="true"
+          >
+            {isActive && isAutoRotateEnabled && (
+              <span
+                key={service.id}
+                className="service-progress block h-full origin-left rounded-full bg-primary"
+                style={{
+                  animation: `service-progress ${SERVICE_ROTATION_DELAY}ms linear forwards`,
+                }}
+              />
+            )}
+          </span>
+        </button>
+      );
+    })}
+  </div>
+);
 
 export const ServicesSection = () => {
   const t = useTranslations("Home.Features");
   const safeMotion = useSafeMotion();
+  const [activeServiceIndex, setActiveServiceIndex] = useState(0);
+  const [isAutoRotateEnabled, setIsAutoRotateEnabled] = useState(true);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
-  const agenticStack = [
-    "Opencode",
-    "MCP Servers",
-    "Autonomous Swarms",
-    "Claude Code & Cline",
-    "Self-Healing Tests",
-    "RAG & Tool Calling",
+  const services: (ServicePreviewData & { icon: LucideIcon })[] = [
+    {
+      id: "agentic",
+      title: t("feature1.title"),
+      description: t("feature1.text"),
+      eyebrow: t("feature1.eyebrow"),
+      highlights: getStringList(t.raw("feature1.highlights")),
+      icon: Bot,
+      stack: [
+        "Opencode",
+        "MCP Servers",
+        "Autonomous Swarms",
+        "Claude Code & Cline",
+        "Self-Healing Tests",
+        "RAG & Tool Calling",
+      ],
+    },
+    {
+      id: "web",
+      title: t("feature2.title"),
+      description: t("feature2.text"),
+      eyebrow: t("feature2.eyebrow"),
+      highlights: getStringList(t.raw("feature2.highlights")),
+      icon: Code2,
+      stack: [
+        "Next.js 15",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion",
+      ],
+    },
+    {
+      id: "backend",
+      title: t("feature3.title"),
+      description: t("feature3.text"),
+      eyebrow: t("feature3.eyebrow"),
+      highlights: getStringList(t.raw("feature3.highlights")),
+      icon: Server,
+      stack: [
+        "NestJS",
+        "FastAPI",
+        "Rust",
+        "PostgreSQL",
+        "Redis",
+        "GraphQL",
+        "tRPC",
+      ],
+    },
+    {
+      id: "operations",
+      title: t("feature4.title"),
+      description: t("feature4.text"),
+      eyebrow: t("feature4.eyebrow"),
+      highlights: getStringList(t.raw("feature4.highlights")),
+      icon: Cloud,
+      stack: [
+        "Docker",
+        "GitHub Actions",
+        "AWS",
+        "Dokploy",
+        "GitLab CI",
+        "Linux",
+      ],
+    },
   ];
 
-  const webStack = ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion"];
-  const backendStack = ["NestJS", "FastAPI", "Rust", "PostgreSQL", "Redis", "GraphQL", "tRPC"];
-  const devopsStack = ["Docker", "GitHub Actions", "AWS", "Dokploy", "GitLab CI", "Linux"];
+  const activeService = services[activeServiceIndex];
+  const ActiveIcon = activeService.icon;
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    setPrefersReducedMotion(motionPreference.matches);
+    if (motionPreference.matches) {
+      setIsAutoRotateEnabled(false);
+    }
+
+    const handleMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+      if (event.matches) {
+        setIsAutoRotateEnabled(false);
+      }
+    };
+
+    motionPreference.addEventListener("change", handleMotionPreferenceChange);
+    return () =>
+      motionPreference.removeEventListener(
+        "change",
+        handleMotionPreferenceChange,
+      );
+  }, []);
+
+  useEffect(() => {
+    if (!isAutoRotateEnabled) {
+      return;
+    }
+
+    const timeout = window.setTimeout(() => {
+      setActiveServiceIndex((index) => (index + 1) % services.length);
+    }, SERVICE_ROTATION_DELAY);
+
+    return () => window.clearTimeout(timeout);
+  }, [activeServiceIndex, isAutoRotateEnabled, services.length]);
+
+  const previewLabels = {
+    agentOrchestration: t("preview.agentOrchestration"),
+    orchestrator: t("preview.orchestrator"),
+    agent: t("preview.agent"),
+    responsiveWeb: t("preview.responsiveWeb"),
+    apiTopology: t("preview.apiTopology"),
+    clientApi: t("preview.clientApi"),
+    dataLayer: t("preview.dataLayer"),
+    deliveryPipeline: t("preview.deliveryPipeline"),
+    pipelineActivity: t("preview.pipelineActivity"),
+    build: t("preview.build"),
+    test: t("preview.test"),
+    release: t("preview.release"),
+  };
 
   return (
     <section
       id="services"
-      className="w-full bg-background text-foreground font-mono border-t border-border"
+      className="min-h-[calc(100svh+4rem)] w-full border-t border-border bg-background text-foreground"
     >
-      <div className="px-4 sm:px-8 lg:px-12 py-16 lg:py-24">
-        {/* Section Header */}
-        <BlurFade delay={BLUR_FADE_DELAY * 4} visibleByDefault={safeMotion}>
-          <div className="flex flex-col space-y-3 max-w-3xl mb-12 sm:mb-16">
-            <div
-              className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest"
-              data-testid="features-title"
-            >
-              <TerminalIcon className="w-3.5 h-3.5 text-primary" />
-              <span>03 // {t("Title")}</span>
+      <div className="mx-auto flex min-h-[calc(100svh+4rem)] max-w-[90rem] flex-col justify-center px-4 py-4 md:px-8 md:py-6 lg:px-12 lg:py-8">
+        <BlurFade delay={BLUR_FADE_DELAY * 3} visibleByDefault={safeMotion}>
+          <div className="flex flex-col space-y-3 max-w-3xl mb-12">
+            <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest">
+              <TerminalIcon
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 text-primary"
+                />
+                <span>03 // {t("Title")}</span>
             </div>
-            <h2
-              className="text-4xl sm:text-5xl md:text-6xl font-serif tracking-tight leading-[1.05] text-foreground"
+           <h2
+              className="text-balance font-serif text-2xl leading-tight tracking-tight text-foreground sm:text-3xl"
               data-testid="features-checkout"
             >
               {t("Checkout")}
             </h2>
+            <span className="block h-1 w-14 rounded-full bg-primary/80" />
             <p
-              className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl"
+              className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl"
               data-testid="features-description"
             >
               {t("Description")}
@@ -77,358 +264,85 @@ export const ServicesSection = () => {
           </div>
         </BlurFade>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-          {/* Card 0: Agentic Coding & Autonomous AI (Hero Feature - Large Banner) */}
-          <div className="lg:col-span-12 xl:col-span-8 relative group rounded-2xl border border-border/80 bg-card p-6 sm:p-8 overflow-hidden shadow-sm flex flex-col justify-between space-y-6">
-            <HexagonPattern
-              hexagons={[
-                [1, 1],
-                [4, 4],
-                [2, 2],
-                [3, 4],
-                [5, 4],
-                [8, 2],
-                [6, 3],
-                [8, 5],
-                [10, 10],
-              ]}
-              className={cn(
-                "[mask-image:linear-gradient(to_bottom_right,white,transparent,transparent)]"
+        <BlurFade
+          delay={BLUR_FADE_DELAY * 5}
+          visibleByDefault={safeMotion || prefersReducedMotion}
+          className="w-full"
+        >
+          <Terminal
+            mode="window"
+            title="HERMAN / ENGINEERING"
+            status={`WORKSPACE / ${activeService.eyebrow}`}
+            className="mx-auto h-auto max-w-7xl rounded-2xl border-white/10 bg-[#101114] text-white shadow-2xl shadow-black/30"
+            contentClassName="relative overflow-hidden rounded-b-2xl p-0 text-white"
+          >
+            <div className="relative min-h-[22rem] md:min-h-[26rem] lg:min-h-[28rem]">
+              <HexagonPattern
+                hexagons={[
+                  [1, 1],
+                  [4, 4],
+                  [2, 2],
+                  [3, 4],
+                  [5, 4],
+                  [8, 2],
+                  [6, 3],
+                  [8, 5],
+                ]}
+                className="pointer-events-none absolute inset-0 opacity-25 [mask-image:linear-gradient(to_bottom_right,white,transparent,transparent)]"
+              />
+              {isAutoRotateEnabled && !prefersReducedMotion && (
+                <BorderBeam
+                  size={160}
+                  duration={12}
+                  colorFrom="#fb7185"
+                  colorTo="#a855f7"
+                />
               )}
-            />
-            <BorderBeam
-              size={120}
-              duration={10}
-              colorFrom="#06b6d4"
-              colorTo="#10b981"
-            />
 
-            <div className="relative z-10 space-y-6">
-              {/* Card Header */}
               <div
-                className="flex items-center justify-between flex-wrap gap-2"
-                data-testid="feature-0-header"
+                aria-live={isAutoRotateEnabled ? "off" : "polite"}
+                className="relative z-10 grid gap-4 p-4 md:gap-6 md:p-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-8"
               >
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2.5 rounded-lg border border-primary/30 bg-primary/10 text-primary">
-                    <Bot className="w-5 h-5" />
+                <div className="space-y-3">
+                  <div className="flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white/60">
+                    <ActiveIcon
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 text-rose-300"
+                    />
+                    {activeService.eyebrow}
                   </div>
-                  <span className="text-xs uppercase tracking-widest text-primary font-semibold">
-                    01 // Flagship
-                  </span>
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 text-[10px] tracking-wider uppercase">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>Agent Core Active</span>
-                </div>
-              </div>
-
-              {/* Title & Description */}
-              <div className="space-y-2">
-                <h3
-                  className="font-serif text-2xl sm:text-3xl tracking-tight text-foreground flex items-center gap-2"
-                  data-testid="feature-0-title"
-                >
-                  {t("feature1.title")}
-                  <Sparkles className="w-5 h-5 text-amber-400 shrink-0" />
-                </h3>
-                <p
-                  className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl"
-                  data-testid="feature-0-content"
-                >
-                  {t("feature1.text")}
-                </p>
-              </div>
-
-              {/* Embedded Live Agentic Coding Terminal */}
-              <div className="w-full pt-2">
-                <Terminal className="max-w-none shadow-xl border-border/80">
-                  <TypingAnimation duration={25} delay={100}>
-                    &gt; opencode agent:orchestrate --task=&quot;implement-service-with-mcp&quot;
-                  </TypingAnimation>
-
-                  <AnimatedSpan delay={350} className="text-emerald-400">
-                    ✔ Connected to MCP servers: postgres, github, terminal-sandbox
-                  </AnimatedSpan>
-
-                  <AnimatedSpan delay={700} className="text-cyan-400">
-                    ✔ Architecture plan: 3 modules decomposed &amp; verified against code rules
-                  </AnimatedSpan>
-
-                  <AnimatedSpan delay={1050} className="text-blue-400">
-                    ✔ Agent-Coder: Generated NestJS / FastAPI endpoints &amp; schema migrations
-                  </AnimatedSpan>
-
-                  <AnimatedSpan delay={1400} className="text-emerald-400">
-                    ✔ Agent-QA: 24/24 unit &amp; integration tests passed in 0.8s
-                  </AnimatedSpan>
-
-                  <AnimatedSpan delay={1750} className="text-amber-400 font-medium">
-                    ★ Autonomous review passed: PR #42 generated &amp; ready for deployment
-                  </AnimatedSpan>
-                </Terminal>
-              </div>
-            </div>
-
-            {/* Chips & Footer */}
-            <div className="relative z-10 pt-4 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                {agenticStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 rounded-md text-[10px] font-mono border border-border/60 bg-muted/30 text-foreground/80 hover:border-primary/40 transition-colors"
+                  <h3
+                    className="text-balance font-serif text-lg tracking-tight text-white md:text-2xl"
+                    data-testid={`feature-${activeServiceIndex}-title`}
                   >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <span className="text-[10px] uppercase tracking-widest text-muted-foreground shrink-0">
-                SWARM // MCP-READY
-              </span>
-            </div>
-          </div>
-
-          {/* Card 1: Modern Web Engineering (Col 12 / 4) */}
-          <div className="lg:col-span-12 xl:col-span-4 relative group rounded-2xl border border-border/80 bg-card p-6 sm:p-8 overflow-hidden shadow-sm flex flex-col justify-between space-y-6">
-            <div className="space-y-6">
-              <div
-                className="flex items-center justify-between"
-                data-testid="feature-1-header"
-              >
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2.5 rounded-lg border border-border bg-muted/40 text-foreground">
-                    <Code2 className="w-5 h-5" />
-                  </div>
-                  <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                    02 // Frontend
-                  </span>
-                </div>
-                <Zap className="w-4 h-4 text-amber-500" />
-              </div>
-
-              <div className="space-y-2">
-                <h3
-                  className="font-serif text-2xl tracking-tight text-foreground"
-                  data-testid="feature-1-title"
-                >
-                  {t("feature2.title")}
-                </h3>
-                <p
-                  className="font-sans text-sm text-muted-foreground leading-relaxed"
-                  data-testid="feature-1-content"
-                >
-                  {t("feature2.text")}
-                </p>
-              </div>
-
-              {/* Visual Metrics Widget */}
-              <div className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-3 font-mono text-xs">
-                <div className="flex items-center justify-between border-b border-border/40 pb-2 text-[10px] uppercase text-muted-foreground tracking-wider">
-                  <span>Core Web Vitals</span>
-                  <span className="text-emerald-500 font-semibold">100% Score</span>
-                </div>
-                <div className="grid grid-cols-3 gap-2 text-center">
-                  <div className="p-2 rounded-lg bg-card/60 border border-border/40">
-                    <div className="text-sm font-bold text-foreground">0.5s</div>
-                    <div className="text-[9px] text-muted-foreground uppercase">LCP</div>
-                  </div>
-                  <div className="p-2 rounded-lg bg-card/60 border border-border/40">
-                    <div className="text-sm font-bold text-foreground">0 ms</div>
-                    <div className="text-[9px] text-muted-foreground uppercase">CLS</div>
-                  </div>
-                  <div className="p-2 rounded-lg bg-card/60 border border-border/40">
-                    <div className="text-sm font-bold text-foreground">18 ms</div>
-                    <div className="text-[9px] text-muted-foreground uppercase">INP</div>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between text-[10px] text-muted-foreground pt-1">
-                  <span>Architecture</span>
-                  <span className="text-foreground">App Router · RSC · SSR</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                {webStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2 py-0.5 rounded text-[10px] font-mono border border-border/60 bg-muted/30 text-foreground/80"
+                    {activeService.title}
+                  </h3>
+                  <p
+                    className="font-sans text-xs leading-relaxed text-white/70 md:text-sm"
+                    data-testid={`feature-${activeServiceIndex}-content`}
                   >
-                    {tech}
-                  </span>
-                ))}
+                    {activeService.description}
+                  </p>
+                </div>
+
+                <div className="relative z-10 min-w-0 overflow-hidden rounded-xl border border-white/10 bg-black/20 p-4 md:p-6">
+                  <ServicePreviewPanel
+                    service={activeService}
+                    chartNote={t("chartNote")}
+                    labels={previewLabels}
+                  />
+                </div>
               </div>
-              <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                SUB-SECOND LCP
-              </span>
+
+              <ServiceChoices
+                services={services}
+                activeServiceIndex={activeServiceIndex}
+                onSelect={setActiveServiceIndex}
+                isAutoRotateEnabled={isAutoRotateEnabled}
+              />
             </div>
-          </div>
-
-          {/* Card 2: High-Performance APIs & Microservices (Col 6) */}
-          <div className="lg:col-span-6 relative group rounded-2xl border border-border/80 bg-card p-6 sm:p-8 overflow-hidden shadow-sm flex flex-col justify-between space-y-6">
-            <div className="space-y-6">
-              <div
-                className="flex items-center justify-between"
-                data-testid="feature-2-header"
-              >
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2.5 rounded-lg border border-border bg-muted/40 text-foreground">
-                    <Server className="w-5 h-5" />
-                  </div>
-                  <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                    03 // Architecture
-                  </span>
-                </div>
-                <Activity className="w-4 h-4 text-cyan-500" />
-              </div>
-
-              <div className="space-y-2">
-                <h3
-                  className="font-serif text-2xl tracking-tight text-foreground"
-                  data-testid="feature-2-title"
-                >
-                  {t("feature3.title")}
-                </h3>
-                <p
-                  className="font-sans text-sm text-muted-foreground leading-relaxed"
-                  data-testid="feature-2-content"
-                >
-                  {t("feature3.text")}
-                </p>
-              </div>
-
-              {/* Endpoint Status Mockup */}
-              <div className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-2.5 font-mono text-xs">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-500">
-                      GET
-                    </span>
-                    <span className="text-foreground text-[11px] font-semibold">
-                      /api/v1/stream/data
-                    </span>
-                  </div>
-                  <span className="text-[10px] text-emerald-500 font-semibold">
-                    200 OK · 11ms
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-[10px] pt-1 text-muted-foreground border-t border-border/40">
-                  <div className="flex justify-between">
-                    <span>Protocol:</span>
-                    <span className="text-foreground">REST / gRPC / tRPC</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Engine:</span>
-                    <span className="text-foreground">NestJS + Rust</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                {backendStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2 py-0.5 rounded text-[10px] font-mono border border-border/60 bg-muted/30 text-foreground/80"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                HIGH THROUGHPUT
-              </span>
-            </div>
-          </div>
-
-          {/* Card 3: Cloud, DevOps & CI/CD (Col 6) */}
-          <div className="lg:col-span-6 relative group rounded-2xl border border-border/80 bg-card p-6 sm:p-8 overflow-hidden shadow-sm flex flex-col justify-between space-y-6">
-            <div className="space-y-6">
-              <div
-                className="flex items-center justify-between"
-                data-testid="feature-3-header"
-              >
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2.5 rounded-lg border border-border bg-muted/40 text-foreground">
-                    <Cloud className="w-5 h-5" />
-                  </div>
-                  <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                    04 // Operations
-                  </span>
-                </div>
-                <Workflow className="w-4 h-4 text-purple-500" />
-              </div>
-
-              <div className="space-y-2">
-                <h3
-                  className="font-serif text-2xl tracking-tight text-foreground"
-                  data-testid="feature-3-title"
-                >
-                  {t("feature4.title")}
-                </h3>
-                <p
-                  className="font-sans text-sm text-muted-foreground leading-relaxed"
-                  data-testid="feature-3-content"
-                >
-                  {t("feature4.text")}
-                </p>
-              </div>
-
-              {/* CI/CD Pipeline Steps Visual */}
-              <div className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-2.5 font-mono text-xs">
-                <div className="flex items-center justify-between text-[10px] uppercase text-muted-foreground pb-1">
-                  <span>CI/CD Pipeline Workflow</span>
-                  <span className="text-emerald-500 flex items-center gap-1 font-semibold">
-                    <CheckCircle2 className="w-3 h-3" /> All Passing
-                  </span>
-                </div>
-                <div className="grid grid-cols-4 gap-1.5 text-center text-[10px]">
-                  <div className="p-2 rounded bg-card/60 border border-emerald-500/30 text-emerald-500 font-semibold">
-                    Lint &amp; Test
-                  </div>
-                  <div className="p-2 rounded bg-card/60 border border-emerald-500/30 text-emerald-500 font-semibold">
-                    Docker Build
-                  </div>
-                  <div className="p-2 rounded bg-card/60 border border-emerald-500/30 text-emerald-500 font-semibold">
-                    Security Scan
-                  </div>
-                  <div className="p-2 rounded bg-card/60 border border-emerald-500/30 text-emerald-500 font-semibold">
-                    Deploy Prod
-                  </div>
-                </div>
-                <div className="flex items-center justify-between text-[10px] text-muted-foreground pt-1 border-t border-border/40">
-                  <span>Target</span>
-                  <span className="text-foreground">AWS ECS / Dokploy / Vercel (Zero-Downtime)</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                {devopsStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2 py-0.5 rounded text-[10px] font-mono border border-border/60 bg-muted/30 text-foreground/80"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                ZERO DOWNTIME
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Section Footer */}
-        <div className="flex items-center justify-between pt-6 mt-10 border-t border-border text-[10px] text-muted-foreground uppercase tracking-widest">
-          <div>SERVICES // AGENTIC CODING · FULL-STACK · CLOUD</div>
-          <div>STANDARDS // PROD-READY &amp; CLEAN ARCHITECTURE</div>
-        </div>
+          </Terminal>
+        </BlurFade>
       </div>
     </section>
   );

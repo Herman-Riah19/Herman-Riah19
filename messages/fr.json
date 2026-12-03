@@ -7,6 +7,7 @@
     "Slogan": "Vous avez une idée en tête ? Concrétisons-la : propre, rapide et un peu plus cool que prévu.",
     "Developper": "Développeur Full Stack",
     "Services": "Full Stack · Agentic Coding (Opencode) · Architectures Cloud & APIs",
+    "ServiceSkillsAlt": "Illustration de mes services en IA agentique, applications web, APIs et cloud, avec mes compétences TypeScript, Python, Rust, microservices et monorepos.",
     "Speciality": "Spécialiste TypeScript, Python, IA agentique (Opencode) et architectures monorepo / microservices",
     "Resume": "Lire mon CV",
     "Project": "Mes Projets",
@@ -18,48 +19,93 @@
     "Features": {
       "Title": "Expertise & Services",
       "Checkout": "Ingénierie Logicielle & Agentic Coding",
-      "Description": "De l'orchestration d'agents IA autonomes aux architectures cloud scalables, je conçois des systèmes haute performance taillés pour la production.",
+      "Description": "Des systèmes fiables, du frontend aux déploiements cloud.",
+      "chartNote": "Visualisation illustrative, sans données en temps réel.",
+      "pauseRotation": "Mettre en pause le défilement automatique des services",
+      "resumeRotation": "Reprendre le défilement automatique des services",
+      "preview": {
+        "agentOrchestration": "ORCHESTRATION D'AGENTS",
+        "orchestrator": "ORCHESTRATEUR",
+        "agent": "AGENT",
+        "responsiveWeb": "EXPÉRIENCE WEB RESPONSIVE",
+        "apiTopology": "TOPOLOGIE API / SERVICES",
+        "clientApi": "CLIENT / API",
+        "dataLayer": "COUCHE DE DONNÉES",
+        "deliveryPipeline": "PIPELINE DE DÉPLOIEMENT",
+        "pipelineActivity": "Activité du pipeline",
+        "build": "Compilation",
+        "test": "Test",
+        "release": "Publication"
+      },
       "feature1": {
         "title": "Agentic Coding & IA Autonome",
-        "text": "Conception d'agents autonomes au quotidien : protocoles MCP, orchestration multi-agents, code rules, workflows de génération et self-healing code."
+        "text": "Agents autonomes, intégrations MCP et tests qui se réparent automatiquement.",
+        "eyebrow": "IA & AUTOMATISATION",
+        "highlights": [
+          "Orchestration multi-agents",
+          "Intégrations MCP",
+          "Tests automatisés et auto-réparateurs"
+        ]
       },
       "feature2": {
         "title": "Applications Web Haute Performance",
-        "text": "Interfaces modernes et ultra-réactives avec Next.js 15, React 19 et TypeScript. Optimisation Core Web Vitals, SSR/SSG et accessibilité stricte."
+        "text": "Applications rapides et accessibles, conçues avec Next.js et TypeScript.",
+        "eyebrow": "FRONTEND",
+        "highlights": [
+          "Rendu SSR et génération statique",
+          "Performances et Core Web Vitals",
+          "Interfaces accessibles"
+        ]
       },
       "feature3": {
         "title": "APIs Scalables & Microservices",
-        "text": "Architectures distribuées en NestJS, FastAPI et Rust. Conception d'APIs REST, GraphQL et tRPC, bases PostgreSQL, Redis et communication événementielle."
+        "text": "APIs REST et GraphQL, microservices et données fiables avec PostgreSQL et Redis.",
+        "eyebrow": "ARCHITECTURE",
+        "highlights": [
+          "APIs REST, GraphQL et tRPC",
+          "Services distribués et événementiels",
+          "Stockage SQL et cache"
+        ]
       },
       "feature4": {
         "title": "DevOps, Cloud & CI/CD",
-        "text": "Conteneurisation Docker, pipelines d'intégration continue GitHub Actions & GitLab CI/CD, orchestration AWS, Dokploy et déploiements zero-downtime."
+        "text": "Déploiement continu, conteneurs Docker et infrastructure cloud.",
+        "eyebrow": "OPÉRATIONS",
+        "highlights": [
+          "Pipelines CI/CD automatisés",
+          "Déploiements sans interruption",
+          "Infrastructure conteneurisée"
+        ]
       }
     },
     "Pricing": {
       "Title": "Tarification & Services",
       "Checkout": "Découvrez nos options de tarification",
       "Description": "Explorez nos tarifs compétitifs et nos offres de services adaptées à vos besoins.",
+      "popularLabel": "Le plus choisi",
+      "offerLabel": "Offre",
+      "priceLabel": "Tarif",
+      "contactButton": "Me contacter",
       "column1": {
-      "title": "Développement Web",
+      "title": "Développement full stack sur mesure",
       "price": "Sur estimation",
       "features": {
-        "feature1": "Applications web complètes",
-        "feature2": "Front + Back end",
-        "feature3": "Réactif et optimisé",
-        "feature4": "Compatible SEO",
-        "feature5": "Interfaces conviviales"
+        "feature1": "Applications complètes, du back-end au front-end",
+        "feature2": "Solutions métier adaptées à votre activité",
+        "feature3": "Applications web et mobiles sur mesure",
+        "feature4": "Landing pages personnalisées et performantes",
+        "feature5": "Conception et mise en ligne de A à Z"
       }
       },
       "column2": {
-      "title": "Freelance / Mission",
-      "price": "À partir de 350 €/jour",
+      "title": "Ingénieur produit freelance",
+      "price": "200 $/jour",
       "features": {
-        "feature1": "Intégration dans vos équipes",
-        "feature2": "Méthodes agiles",
-        "feature3": "Livraison rapide",
-        "feature4": "Mises à jour régulières",
-        "feature5": "Support post-projet"
+        "feature1": "Structuration et fiabilisation de projets Vibe Coding",
+        "feature2": "Audit et clarification de l’architecture",
+        "feature3": "Règles de code et standards de qualité",
+        "feature4": "Refactorisation du code et correction des bugs",
+        "feature5": "Base saine et maintenable pour évoluer"
       },
       "popular": true
       },
@@ -84,9 +130,65 @@
     "Based": "Basé de Next JS",
     "Developper": "Développeur Web Full Stack",
     "Presentation": "Hermann Christian RAZAFINDRANAIVO",
-    "AboutTitle": "A propos",
+    "AboutTitle": "À propos",
     "Slogan": "Vous avez une idée en tête ? Concrétisons-la : propre, rapide et un peu plus cool que prévu.",
-    "About": "Ingénieur / Développeur Python orienté Data & IA Générative. Concepteur d'APIs RESTful performantes (FastAPI, PostgreSQL) et de systèmes RAG avancés permettant d'exploiter la puissance des LLMs sur des bases de connaissances ciblées. Solide expertise en Web Scraping, structuration et visualisation de données, combinée à une rigueur d'ingénierie logicielle basée sur la conteneurisation Docker. \n \n Développeur Full-Stack spécialisé dans les écosystèmes Node.js moderne (TypeScript,Nest.js et Next.js) et l'intégration UI/UX soignée avec l'application de Atomic Design et Storybook.\n \n Au quotidien je code majoritairement avec Opencode, avec une bonne maîtrise des Skills, commandes et code rules / AGENTS.md. \n \n Ma spécialité ce sont: les architectures monorepo (Turborepo, Nx, pnpm workspaces) et microservices (event-driven, REST/GraphQL, Docker), La programmation Orientée Objet, TDD et DDD, le Review et l'optimisation des Codes afin de rendre le projet plus performant et scalable. \n \n Curieux, organisé et solution-oriented, j'allie empathie, travail d'équipe et passion pour le continuous learning pour livrer des systèmes propres et centrés sur l'utilisateur. Motivé par un esprit d'innovation et un apprentissage continu, je suis toujours en quête de nouvelles opportunités pour repousser les frontières du possible."
+    "About": "Ingénieur / Développeur Python orienté Data & IA Générative. Concepteur d'APIs RESTful performantes (FastAPI, PostgreSQL) et de systèmes RAG avancés permettant d'exploiter la puissance des LLMs sur des bases de connaissances ciblées. Solide expertise en Web Scraping, structuration et visualisation de données, combinée à une rigueur d'ingénierie logicielle basée sur la conteneurisation Docker. \n \n Développeur Full-Stack spécialisé dans les écosystèmes Node.js moderne (TypeScript,Nest.js et Next.js) et l'intégration UI/UX soignée avec l'application de Atomic Design et Storybook.\n \n Au quotidien je code majoritairement avec Opencode, avec une bonne maîtrise des Skills, commandes et code rules / AGENTS.md. \n \n Ma spécialité ce sont: les architectures monorepo (Turborepo, Nx, pnpm workspaces) et microservices (event-driven, REST/GraphQL, Docker), La programmation Orientée Objet, TDD et DDD, le Review et l'optimisation des Codes afin de rendre le projet plus performant et scalable.",
+    "FocusWeb": "Web & APIs",
+    "FocusAI": "Data & IA",
+    "FocusArchitecture": "Architecture logicielle"
+  },
+  "SkillLevels": {
+    "eyebrow": "NIVEAUX TECHNIQUES",
+    "title": "Mes compétences",
+    "description": "Technologies et domaines regroupés par catégorie, avec un niveau sur 5.",
+    "tabListLabel": "Domaines de compétences",
+    "tabs": {
+      "languages": "Langages",
+      "agents": "IA agentique",
+      "frameworks": "Frameworks",
+      "methods": "Méthodes",
+      "architecture": "Architecture",
+      "services": "Services"
+    },
+    "categoryDescriptions": {
+      "languages": "Les langages que j'utilise pour construire des applications et des systèmes.",
+      "agents": "Agents, systèmes RAG et préparation des données pour l'IA.",
+      "frameworks": "Frameworks et outils utilisés pour le frontend et le backend.",
+      "methods": "Principes de conception, tests et pratiques de revue de code.",
+      "architecture": "Organisation des bases de code et conception de systèmes distribués.",
+      "services": "Applications, APIs, systèmes de données et déploiement."
+    },
+    "items": {
+      "openCode": "OpenCode AI",
+      "claudeCode": "Claude Code",
+      "rag": "RAG / LLM",
+      "embeddings": "Embeddings",
+      "dataAnalysis": "Analyse de données",
+      "solid": "Principes SOLID",
+      "tdd": "Tests pilotés (TDD)",
+      "ddd": "Domain-Driven Design",
+      "codeReview": "Revue de code",
+      "atomicDesign": "Atomic Design",
+      "webScraping": "Web Scraping",
+      "monorepo": "Monorepos (Turborepo, Nx, pnpm)",
+      "microservices": "Microservices",
+      "specDriven": "Développement piloté par les spécifications",
+      "eventDriven": "Architecture événementielle",
+      "restGraphql": "APIs REST / GraphQL",
+      "trpc": "tRPC",
+      "serviceDecomposition": "Découpage des services",
+      "gitlabCiCd": "GitLab CI/CD",
+      "apiDesign": "Conception d'API"
+    },
+    "levels": {
+      "1": "Initiation",
+      "2": "Débutant",
+      "3": "Intermédiaire",
+      "4": "Avancé",
+      "5": "Expert"
+    },
+    "levelLabel": "Niveau de {skill}",
+    "levelValue": "{level} sur 5 : {proficiency}"
   },
   "Navbar": {
     "Home": "Accueil",

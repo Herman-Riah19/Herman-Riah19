@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Blog - Herman Riah",
   description: "All my blog",
   icons: {
-    icon: "next.svg",
+    icon: "/riahcode-mark.svg",
   },
   authors: [{ name: "Herman Riah", url: "https://hermanriah.com" }],
   keywords: ["blog", "herman riah", "articles", "tech", "development"],

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="60" x2="1480" y2="850" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111D2B"/>
+      <stop offset="1" stop-color="#090D15"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="882" y1="198" x2="1403" y2="691" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset=".5" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#7DD3FC" stroke-opacity=".08"/>
+    </pattern>
+    <filter id="glow" x="790" y="106" width="684" height="694" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <circle cx="1141" cy="455" r="206" fill="#0EA5E9" fill-opacity=".26" filter="url(#glow)"/>
+  <g opacity=".8" stroke="#38BDF8" stroke-opacity=".48" stroke-width="3">
+    <path d="M1116 326v-83h180v83m-180 0H946v65m350-65h90v65M946 455v68h166m184-68v68h-184m-82 0v68"/>
+  </g>
+  <g>
+    <rect x="1011" y="185" width="442" height="510" rx="28" fill="#0E1622" stroke="#334155" stroke-width="2"/>
+    <path d="M1011 213a28 28 0 0 1 28-28h386a28 28 0 0 1 28 28v48h-442v-48Z" fill="#172536"/>
+    <circle cx="1046" cy="237" r="8" fill="#38BDF8"/>
+    <circle cx="1073" cy="237" r="8" fill="#475569"/>
+    <circle cx="1100" cy="237" r="8" fill="#475569"/>
+    <text x="1045" y="307" fill="#7DD3FC" font-family="ui-monospace,monospace" font-size="17">decorators.ts</text>
+    <path d="M1047 342h142m-142 36h244m-244 36h190" stroke="#475569" stroke-linecap="round" stroke-width="8"/>
+    <rect x="1041" y="437" width="382" height="74" rx="14" fill="#0B2530" stroke="#155E75"/>
+    <text x="1071" y="482" fill="#A5F3FC" font-family="ui-monospace,monospace" font-size="23">@Controller('/api')</text>
+    <rect x="1041" y="532" width="168" height="92" rx="14" fill="#111E2D" stroke="#334155"/>
+    <rect x="1230" y="532" width="193" height="92" rx="14" fill="#111E2D" stroke="#334155"/>
+    <text x="1125" y="568" fill="#E0F2FE" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">Controller</text>
+    <text x="1125" y="597" fill="#7DD3FC" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle">routes</text>
+    <text x="1327" y="568" fill="#E0F2FE" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">Service</text>
+    <text x="1327" y="597" fill="#7DD3FC" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle">injected</text>
+    <path d="M1209 578h21" stroke="url(#cyan)" stroke-width="4"/>
+    <path d="m1222 568 10 10-10 10" stroke="#67E8F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  </g>
+  <g>
+    <text x="144" y="242" fill="#67E8F9" font-family="ui-monospace,monospace" font-size="18" letter-spacing="5">FIELD NOTES / 05</text>
+    <text x="140" y="359" fill="#F0F9FF" font-family="Georgia,serif" font-size="78" font-weight="700">Ts.ED</text>
+    <text x="140" y="447" fill="#F0F9FF" font-family="Georgia,serif" font-size="68" font-weight="700">TypeScript APIs</text>
+    <text x="144" y="512" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="21">DECORATORS · DEPENDENCY INJECTION</text>
+    <path d="M144 566h92" stroke="#22D3EE" stroke-linecap="round" stroke-width="6"/>
+  </g>
+  <text x="144" y="810" fill="#64748B" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3">HERMAN RIAH / ENGINEERING JOURNAL</text>
+</svg>

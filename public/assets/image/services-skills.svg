@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1100" viewBox="0 0 800 1100" fill="none">
+  <defs>
+    <linearGradient id="surface" x1="58" y1="44" x2="742" y2="1048" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#151923"/>
+      <stop offset="1" stop-color="#0B0D12"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="162" y1="257" x2="637" y2="784" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset=".52" stop-color="#818CF8"/>
+      <stop offset="1" stop-color="#C084FC"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="400" y1="260" x2="400" y2="810" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="#CBD5E1" stroke-opacity=".055"/>
+    </pattern>
+    <filter id="blur" x="170" y="286" width="460" height="476" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+  </defs>
+  <rect x="1" y="1" width="798" height="1098" rx="28" fill="url(#surface)" stroke="#343A49" stroke-width="2"/>
+  <rect x="2" y="2" width="796" height="1096" rx="27" fill="url(#grid)"/>
+  <path d="M2 142h796" stroke="#343A49"/>
+  <circle cx="35" cy="72" r="8" fill="#67E8F9"/>
+  <text x="60" y="80" fill="#E2E8F0" font-family="ui-monospace,monospace" font-size="17" letter-spacing="3">CAPABILITIES / 01</text>
+  <text x="698" y="80" fill="#64748B" font-family="ui-monospace,monospace" font-size="15" text-anchor="end">H.RIAH</text>
+  <text x="48" y="212" fill="#F8FAFC" font-family="Georgia,serif" font-size="47" font-weight="700">Software, built</text>
+  <text x="48" y="270" fill="#F8FAFC" font-family="Georgia,serif" font-size="47" font-weight="700">with intent.</text>
+  <text x="50" y="314" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="17" letter-spacing="1">SERVICES / ENGINEERING</text>
+  <circle cx="400" cy="561" r="217" fill="#6366F1" fill-opacity=".26" filter="url(#blur)"/>
+  <circle cx="400" cy="561" r="207" fill="url(#glow)"/>
+  <g stroke="url(#accent)" stroke-opacity=".65" stroke-width="3">
+    <path d="M400 535 212 418m188 117 188-117M400 586 212 704m188-118 188 118"/>
+    <path d="M212 418v-47m376 47v-47M212 704v45m376-45v45"/>
+  </g>
+  <circle cx="400" cy="561" r="94" fill="#121622" stroke="url(#accent)" stroke-width="3"/>
+  <circle cx="400" cy="561" r="75" stroke="#64748B" stroke-opacity=".35" stroke-dasharray="4 10" stroke-width="2"/>
+  <path d="m370 546 30-28 30 28m-60 30 30 28 30-28m-30-55v85" stroke="#E0E7FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <text x="400" y="688" fill="#A5B4FC" font-family="ui-monospace,monospace" font-size="14" letter-spacing="2" text-anchor="middle">ENGINEERING</text>
+  <g>
+    <rect x="58" y="366" width="198" height="104" rx="18" fill="#10151F" stroke="#334155"/>
+    <circle cx="86" cy="398" r="7" fill="#C084FC"/>
+    <text x="106" y="404" fill="#E9D5FF" font-family="ui-monospace,monospace" font-size="16">AGENTIC AI</text>
+    <text x="82" y="445" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="14">OpenCode · RAG</text>
+    <rect x="544" y="366" width="198" height="104" rx="18" fill="#10151F" stroke="#334155"/>
+    <circle cx="572" cy="398" r="7" fill="#67E8F9"/>
+    <text x="592" y="404" fill="#CFFAFE" font-family="ui-monospace,monospace" font-size="16">WEB APPS</text>
+    <text x="568" y="445" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="14">React · Next.js</text>
+    <rect x="58" y="653" width="198" height="104" rx="18" fill="#10151F" stroke="#334155"/>
+    <circle cx="86" cy="685" r="7" fill="#818CF8"/>
+    <text x="106" y="691" fill="#C7D2FE" font-family="ui-monospace,monospace" font-size="16">API SYSTEMS</text>
+    <text x="82" y="732" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="14">REST · Services</text>
+    <rect x="544" y="653" width="198" height="104" rx="18" fill="#10151F" stroke="#334155"/>
+    <circle cx="572" cy="685" r="7" fill="#34D399"/>
+    <text x="592" y="691" fill="#A7F3D0" font-family="ui-monospace,monospace" font-size="16">CLOUD OPS</text>
+    <text x="568" y="732" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="14">Docker · CI/CD</text>
+  </g>
+  <path d="M48 823h704" stroke="#343A49"/>
+  <text x="50" y="875" fill="#94A3B8" font-family="ui-monospace,monospace" font-size="15" letter-spacing="2">CORE SKILLS / 05</text>
+  <g font-family="ui-monospace,monospace" font-size="15">
+    <rect x="50" y="906" width="142" height="48" rx="12" fill="#172033" stroke="#334155"/>
+    <text x="121" y="936" fill="#BAE6FD" text-anchor="middle">TypeScript</text>
+    <rect x="204" y="906" width="112" height="48" rx="12" fill="#172033" stroke="#334155"/>
+    <text x="260" y="936" fill="#BAE6FD" text-anchor="middle">Python</text>
+    <rect x="328" y="906" width="89" height="48" rx="12" fill="#172033" stroke="#334155"/>
+    <text x="372" y="936" fill="#BAE6FD" text-anchor="middle">Rust</text>
+    <rect x="429" y="906" width="142" height="48" rx="12" fill="#172033" stroke="#334155"/>
+    <text x="500" y="936" fill="#BAE6FD" text-anchor="middle">Microservices</text>
+    <rect x="583" y="906" width="167" height="48" rx="12" fill="#172033" stroke="#334155"/>
+    <text x="666" y="936" fill="#BAE6FD" text-anchor="middle">Monorepos</text>
+  </g>
+  <path d="M50 1001h700" stroke="#343A49"/>
+  <text x="50" y="1045" fill="#64748B" font-family="ui-monospace,monospace" font-size="13" letter-spacing="2">DESIGN · BUILD · SHIP</text>
+  <text x="750" y="1045" fill="#64748B" font-family="ui-monospace,monospace" font-size="13" text-anchor="end">ANTANANARIVO / MG</text>
+</svg>

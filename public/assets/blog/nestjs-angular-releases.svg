@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="background" x1="120" y1="80" x2="1460" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#211014"/>
+      <stop offset=".52" stop-color="#151116"/>
+      <stop offset="1" stop-color="#0B0B10"/>
+    </linearGradient>
+    <linearGradient id="nest" x1="855" y1="188" x2="1442" y2="457" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FB7185"/>
+      <stop offset="1" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="angular" x1="858" y1="504" x2="1447" y2="752" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDBA74"/>
+      <stop offset="1" stop-color="#F43F5E"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#FDA4AF" stroke-opacity=".07"/>
+    </pattern>
+    <filter id="glow" x="805" y="106" width="670" height="710" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <circle cx="1140" cy="450" r="220" fill="#E11D48" fill-opacity=".2" filter="url(#glow)"/>
+
+  <g>
+    <text x="126" y="202" fill="#FDA4AF" font-family="ui-monospace,monospace" font-size="18" letter-spacing="5">FIELD NOTES / 02</text>
+    <text x="120" y="337" fill="#FFF1F2" font-family="Georgia,serif" font-size="76" font-weight="700">NestJS 12</text>
+    <text x="120" y="431" fill="#FFF1F2" font-family="Georgia,serif" font-size="76" font-weight="700">&amp; Angular 22</text>
+    <path d="M126 486h92" stroke="#FB7185" stroke-linecap="round" stroke-width="6"/>
+    <text x="126" y="548" fill="#C4B4B8" font-family="ui-monospace,monospace" font-size="18" letter-spacing="2">BACK-END + FRONT-END</text>
+    <text x="126" y="584" fill="#8F8187" font-family="ui-monospace,monospace" font-size="15" letter-spacing="2">RELEASE NOTES / 03 DEC 2026</text>
+    <text x="126" y="812" fill="#74666C" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3">HERMAN RIAH / ENGINEERING JOURNAL</text>
+  </g>
+
+  <g>
+    <rect x="824" y="142" width="650" height="292" rx="24" fill="#171216" stroke="#71313F"/>
+    <path d="M824 166a24 24 0 0 1 24-24h602a24 24 0 0 1 24 24v4H824z" fill="url(#nest)"/>
+    <text x="866" y="222" fill="#FDA4AF" font-family="ui-monospace,monospace" font-size="15" letter-spacing="3">SERVER / NESTJS 12.6.3</text>
+    <path d="M929 311h426M1050 278v66m213-66v66" stroke="#9F485B" stroke-width="2"/>
+    <circle cx="929" cy="311" r="9" fill="#FB7185"/>
+    <circle cx="1142" cy="311" r="9" fill="#FB7185"/>
+    <circle cx="1355" cy="311" r="9" fill="#FB7185"/>
+    <rect x="864" y="266" width="173" height="90" rx="14" fill="#21171C" stroke="#9F485B"/>
+    <rect x="1056" y="266" width="173" height="90" rx="14" fill="#21171C" stroke="#9F485B"/>
+    <rect x="1248" y="266" width="173" height="90" rx="14" fill="#21171C" stroke="#9F485B"/>
+    <text x="950" y="306" fill="#FFF1F2" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">SCHEMAS</text>
+    <text x="950" y="332" fill="#BFA9AF" font-family="ui-monospace,monospace" font-size="12" text-anchor="middle">STANDARD SCHEMA</text>
+    <text x="1142" y="306" fill="#FFF1F2" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">OBSERVE</text>
+    <text x="1142" y="332" fill="#BFA9AF" font-family="ui-monospace,monospace" font-size="12" text-anchor="middle">INSTRUMENTATION</text>
+    <text x="1334" y="306" fill="#FFF1F2" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">TESTS</text>
+    <text x="1334" y="332" fill="#BFA9AF" font-family="ui-monospace,monospace" font-size="12" text-anchor="middle">ROUTING + DI</text>
+  </g>
+
+  <g>
+    <rect x="824" y="474" width="650" height="292" rx="24" fill="#171216" stroke="#71313F"/>
+    <path d="M824 498a24 24 0 0 1 24-24h602a24 24 0 0 1 24 24v4H824z" fill="url(#angular)"/>
+    <text x="866" y="554" fill="#FDBA74" font-family="ui-monospace,monospace" font-size="15" letter-spacing="3">FRONT-END / ANGULAR 22.3.2</text>
+    <g>
+      <rect x="864" y="597" width="250" height="112" rx="16" fill="#21171C" stroke="#9F485B"/>
+      <circle cx="914" cy="653" r="24" fill="#421D29" stroke="#FB7185" stroke-width="2"/>
+      <path d="M904 653h20m-10-10v20" stroke="#FDA4AF" stroke-width="3" stroke-linecap="round"/>
+      <text x="952" y="645" fill="#FFF1F2" font-family="ui-monospace,monospace" font-size="15">SIGNAL</text>
+      <text x="952" y="674" fill="#BFA9AF" font-family="ui-monospace,monospace" font-size="12">FORMS</text>
+    </g>
+    <g>
+      <rect x="1134" y="597" width="286" height="50" rx="14" fill="#21171C" stroke="#9F485B"/>
+      <circle cx="1162" cy="622" r="7" fill="#FDBA74"/>
+      <text x="1183" y="628" fill="#FFF1F2" font-family="ui-monospace,monospace" font-size="14">ONPUSH DEFAULT</text>
+      <rect x="1134" y="659" width="286" height="50" rx="14" fill="#21171C" stroke="#9F485B"/>
+      <circle cx="1162" cy="684" r="7" fill="#FB7185"/>
+      <text x="1183" y="690" fill="#FFF1F2" font-family="ui-monospace,monospace" font-size="14">SSR + HYDRATION</text>
+    </g>
+  </g>
+</svg>

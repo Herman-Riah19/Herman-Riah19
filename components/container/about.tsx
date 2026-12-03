@@ -1,7 +1,6 @@
 "use client";
 
 import { BLUR_FADE_DELAY } from "@/lib/constant";
-import React from "react";
 import BlurFade from "@/components/container/blur-fade";
 import { useLocale, useTranslations } from "next-intl";
 import Markdown from "react-markdown";
@@ -9,39 +8,51 @@ import { useSafeMotion } from "@/hooks/useSafeMotion";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { BrainCircuit, Code2, Network } from "lucide-react";
 
 export const About = () => {
   const t = useTranslations("Welcome");
   const safeMotion = useSafeMotion();
   const page = usePathname();
   const local = useLocale();
+  const isHomePage = page === `/${local}`;
+  const focusAreas = [
+    { label: t("FocusWeb"), icon: Code2 },
+    { label: t("FocusAI"), icon: BrainCircuit },
+    { label: t("FocusArchitecture"), icon: Network },
+  ];
 
   return (
     <section
       id="about"
-      className="w-full min-w-0 max-w-full overflow-hidden bg-[#0d0f12] text-zinc-300 font-mono py-12 px-6 sm:px-12 md:px-16"
+      className="relative isolate w-full min-w-0 max-w-full overflow-hidden px-5 py-10 font-mono text-zinc-300 sm:px-8 sm:py-12 lg:px-12"
     >
-      <div className={cn("max-w-6xl mx-auto items-start",
-        page === `/${local}` ? "grid grid-cols-1 lg:grid-cols-12 gap-12" : "flex flex-row gap-6"
-      )}>
-        {page === `/${local}` && (
+      <div
+        className={cn(
+          "relative z-10 mx-auto w-full max-w-6xl items-center",
+          isHomePage
+            ? "grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12"
+            : "flex max-w-4xl flex-col gap-7",
+        )}
+      >
+        {isHomePage && (
           <BlurFade
             delay={BLUR_FADE_DELAY * 2}
             visibleByDefault={safeMotion}
             className="lg:col-span-5 w-full"
           >
-            <div className="relative group w-full aspect-[4/5] max-w-md mx-auto lg:max-w-none border border-zinc-800 p-2 bg-black/40">
-              {/* Repères / Coins graphiques style HUD/Cyberpunk */}
-              <span className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-zinc-400 z-10" />
-              <span className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-zinc-400 z-10" />
-              <span className="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-zinc-400 z-10" />
-              <span className="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-zinc-400 z-10" />
+            <div className="group relative mx-auto aspect-[4/5] w-full max-w-md border border-zinc-700/80 bg-black/40 p-2 lg:max-w-none">
+              <span className="absolute -left-px -top-px z-10 h-4 w-4 border-l-2 border-t-2 border-primary/80" />
+              <span className="absolute -right-px -top-px z-10 h-4 w-4 border-r-2 border-t-2 border-primary/80" />
+              <span className="absolute -bottom-px -left-px z-10 h-4 w-4 border-b-2 border-l-2 border-primary/80" />
+              <span className="absolute -bottom-px -right-px z-10 h-4 w-4 border-b-2 border-r-2 border-primary/80" />
 
-              <div className="relative w-full h-full overflow-hidden grayscale contrast-[1.2] group-hover:grayscale-0 transition-all duration-500">
+              <div className="relative h-full w-full overflow-hidden grayscale contrast-[1.1] transition-all duration-500 group-hover:grayscale-0">
                 <Image
-                  src="/assets/image/profile.png" // Remplacez par le chemin de votre image
-                  alt={t("AboutTitle") || "Profile"}
+                  src="/assets/image/profile.png"
+                  alt={t("AboutTitle")}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center"
                   priority
                 />
@@ -50,42 +61,37 @@ export const About = () => {
           </BlurFade>
         )}
 
-        {/* Colonne Droite : Contenu Texte */}
-        <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
-          {/* Header & Titre */}
+        <div
+          className={cn(
+            "flex min-w-0 flex-col justify-center space-y-5",
+            isHomePage && "lg:col-span-7",
+          )}
+        >
           <BlurFade delay={BLUR_FADE_DELAY * 4} visibleByDefault={safeMotion}>
-            <div className="flex flex-col space-y-4">
-              <div className="flex items-center justify-between text-[11px] uppercase tracking-widest text-zinc-500 font-mono">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-zinc-500">
                 <span>05 // THE MAKER</span>
+                <span className="h-px flex-1 bg-zinc-800" />
                 <span className="text-zinc-600">人</span>
               </div>
 
               <h2
-                className="font-serif text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.1] text-zinc-100 font-normal"
+                className="font-serif text-4xl font-normal leading-[1.05] tracking-tight text-zinc-100 sm:text-5xl md:text-6xl"
                 data-testid="about-title"
               >
                 {t("AboutTitle")}
               </h2>
+              <span className="block h-1 w-14 rounded-full bg-primary/80" />
             </div>
           </BlurFade>
 
-          {/* Description Markdown */}
           <BlurFade delay={BLUR_FADE_DELAY * 6} visibleByDefault={safeMotion}>
-            <div data-testid="about-content" className="pt-2 min-w-0">
+            <div data-testid="about-content" className="min-w-0 pt-1">
               <Markdown
-                className="font-sans text-sm sm:text-base text-zinc-400 leading-relaxed break-words space-y-4"
+                className="max-w-2xl space-y-3 break-words font-sans text-sm leading-7 text-zinc-400 sm:text-base"
                 components={{
-                  p: ({ node, ...props }) => (
-                    <p
-                      className="text-zinc-400 leading-relaxed font-sans text-sm sm:text-base mb-4"
-                      {...props}
-                    />
-                  ),
-                  h3: ({ node, ...props }) => (
-                    <h3
-                      className="text-zinc-200 font-mono text-sm uppercase tracking-wider font-semibold mt-6 mb-2"
-                      {...props}
-                    />
+                  p: ({ children }) => (
+                    <p className="mb-3 last:mb-0">{children}</p>
                   ),
                 }}
               >
@@ -93,6 +99,18 @@ export const About = () => {
               </Markdown>
             </div>
           </BlurFade>
+
+          <div className="flex flex-wrap gap-2 pt-1">
+            {focusAreas.map(({ label, icon: Icon }) => (
+              <span
+                key={label}
+                className="inline-flex items-center gap-2 rounded-full border border-zinc-700/80 bg-white/[0.03] px-3 py-2 text-[11px] text-zinc-300"
+              >
+                <Icon aria-hidden="true" className="h-3.5 w-3.5 text-primary" />
+                {label}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

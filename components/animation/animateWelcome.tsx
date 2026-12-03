@@ -5,6 +5,7 @@ import { useSafeMotion } from '@/hooks/useSafeMotion'
 
 type AnimateProps = {
   children: JSX.Element
+  className?: string
 }
 
 export const AnimateWelcome: React.FC<AnimateProps> = ({ children }) => {
@@ -64,7 +65,7 @@ export const AnimateWelcomeLeft: React.FC<AnimateProps> = ({ children }) => {
     </div>
   )
 }
-export const AnimateWelcomeBack: React.FC<AnimateProps> = ({ children }) => {
+export const AnimateWelcomeBack: React.FC<AnimateProps> = ({ children, className }) => {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: false })
   const motionEnabled = useSafeMotion();
@@ -78,8 +79,9 @@ export const AnimateWelcomeBack: React.FC<AnimateProps> = ({ children }) => {
   }, [isInView, mainControls]);
   
   return (
-    <div ref={ref} style={{ width: '100%' }}>
+    <div ref={ref} className={className} style={{ width: '100%' }}>
       <motion.div
+        className={className ? "h-full" : undefined}
         variants={{
           hidden: { opacity: 0, y: 75 },
           visible: { opacity: 1, y: 0 }

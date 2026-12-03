@@ -1,0 +1,119 @@
+---
+title: "Turborepo : organiser et accélérer un monorepo"
+description: "Découvrez comment Turborepo coordonne les tâches d'un monorepo, ses avantages, ses limites et les situations où il apporte une vraie valeur."
+created_at: "2026-12-03"
+display_order: 3
+banner_url: "/assets/blog/turborepo-monorepo.svg"
+---
+
+# Turborepo : organiser et accélérer un monorepo
+
+Quand un projet grandit, il est fréquent de séparer le code en plusieurs applications et bibliothèques : un site web, une API, des composants partagés ou des outils internes. On peut les maintenir dans plusieurs dépôts, ou les réunir dans un **monorepo**.
+
+Un monorepo facilite le partage de code, mais il pose une question pratique : comment exécuter les tâches de chaque package sans reconstruire tout le dépôt à chaque modification ? **Turborepo** répond à ce problème en organisant les tâches, en les exécutant efficacement et en mettant en cache leurs résultats.
+
+## Qu'est-ce que Turborepo ?
+
+Turborepo est un outil de build pour les monorepos JavaScript et TypeScript. Il s'appuie sur les workspaces du gestionnaire de paquets choisi, par exemple npm, pnpm ou Yarn. Il ne remplace donc pas npm ou pnpm : il coordonne les commandes définies dans les packages.
+
+Une structure simple peut ressembler à ceci :
+
+```text
+my-project/
+├── apps/
+│   ├── web/
+│   └── docs/
+├── packages/
+│   ├── ui/
+│   └── config/
+├── package.json
+└── turbo.json
+```
+
+Chaque package conserve son propre `package.json`, ses dépendances et ses scripts. Turborepo lit les relations entre ces packages et les tâches configurées pour déterminer quoi exécuter et dans quel ordre.
+
+## La configuration des tâches
+
+Voici un exemple de configuration moderne dans `turbo.json` :
+
+```json
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**"]
+    },
+    "lint": {},
+    "test": {
+      "dependsOn": ["build"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}
+```
+
+La notation `^build` indique que les dépendances du package doivent être construites avant le package qui en dépend. Les `outputs` déclarent les fichiers produits que Turborepo peut mettre en cache. Les tâches indépendantes peuvent être exécutées en parallèle.
+
+On peut ensuite lancer une tâche depuis la racine :
+
+```bash
+npx turbo run build
+```
+
+Ou cibler certains packages :
+
+```bash
+npx turbo run test --filter=web
+```
+
+## Les avantages
+
+### Une exécution plus rapide
+
+Turborepo évite de refaire une tâche lorsque ses entrées n'ont pas changé et que son résultat est disponible dans le cache. Il peut aussi exécuter simultanément les tâches indépendantes. Sur un grand dépôt ou dans une intégration continue répétée souvent, les gains peuvent devenir importants.
+
+### Une meilleure compréhension des dépendances
+
+La configuration décrit les relations entre tâches. Si une application dépend d'une bibliothèque partagée, l'outil peut construire cette bibliothèque avant l'application et ne relancer que ce qui est affecté par les changements.
+
+### Un cache partageable
+
+Un cache distant permet aux développeurs et aux environnements d'intégration continue de réutiliser certains résultats déjà calculés. Cela évite de refaire les mêmes builds sur chaque machine, à condition que les tâches et leurs entrées soient correctement déclarées.
+
+### Un seul endroit pour partager le code
+
+Les applications et bibliothèques d'un monorepo peuvent être modifiées ensemble. Une mise à jour d'un composant partagé et son utilisation dans une application peuvent faire partie du même changement, avec une seule revue et un historique commun.
+
+## Les inconvénients et les pièges
+
+### Une configuration à comprendre
+
+Il faut apprendre les workspaces, les filtres, les dépendances entre tâches, les entrées et les sorties mises en cache. Pour un petit projet composé d'un seul package, cette configuration peut apporter plus de concepts que de bénéfices.
+
+### Le cache dépend de bonnes déclarations
+
+Un cache n'est fiable que si l'outil connaît les entrées qui influencent le résultat. Une variable d'environnement oubliée ou un fichier de configuration non déclaré peut rendre un résultat en cache obsolète. Il faut donc comprendre ce que chaque script lit et produit.
+
+### Le monorepo ne supprime pas les problèmes d'organisation
+
+Réunir plusieurs packages dans un même dépôt ne définit pas automatiquement leurs responsabilités, leurs règles de versionnement ou leur propriété par équipe. Il faut toujours décider ce qui est partagé et comment éviter les dépendances inutiles entre applications.
+
+### Les builds et les dépendances peuvent devenir complexes
+
+Un dépôt contenant plusieurs frameworks, outils et versions peut demander davantage de configuration. Le cache distant demande également un paramétrage et une attention particuliers pour les accès et les données qui peuvent être stockées.
+
+## Quand choisir Turborepo ?
+
+Turborepo est intéressant quand plusieurs applications ou packages JavaScript/TypeScript partagent du code, que les builds deviennent coûteux, ou que l'équipe souhaite standardiser les commandes locales et celles de la CI.
+
+Il n'est pas nécessaire d'adopter un monorepo uniquement parce que l'outil existe. Pour un seul petit site sans bibliothèque partagée, des scripts simples peuvent suffire. Le meilleur moment pour introduire Turborepo est celui où la coordination et le temps d'exécution deviennent de vrais problèmes.
+
+## Conclusion
+
+Turborepo apporte une manière structurée d'exécuter les tâches d'un monorepo : graphe de dépendances, parallélisation et cache local ou distant. Il peut accélérer les boucles de développement et les pipelines d'intégration continue, mais cette efficacité dépend d'une configuration correcte.
+
+Son avantage principal n'est donc pas de rendre n'importe quel dépôt rapide par magie. C'est de rendre le travail répété et les dépendances entre packages plus explicites, à condition que la structure du monorepo réponde déjà à un besoin réel.

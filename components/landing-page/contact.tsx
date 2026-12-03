@@ -54,7 +54,7 @@ export function MailContact() {
       <div className="px-4 sm:px-8 lg:px-12 py-16 lg:py-20">
         <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest mb-3">
           <Terminal className="w-3.5 h-3.5" />
-          <span>05 // CONTACT</span>
+          <span>07 // CONTACT</span>
         </div>
         <div className="grid lg:grid-cols-2 gap-px bg-border border border-border">
           <Card id="contact" className="h-full w-full rounded-none border-0 bg-card shadow-sm">
@@ -111,10 +111,6 @@ export function MailContact() {
           <div className="bg-card p-2 flex">
             <DottedMapContext />
           </div>
-        </div>
-        <div className="flex items-center justify-between pt-4 mt-8 border-t border-border text-[10px] text-muted-foreground uppercase tracking-widest">
-          <div>UPLINK // 05</div>
-          <div>EDITION // 2026.1</div>
         </div>
       </div>
     </section>

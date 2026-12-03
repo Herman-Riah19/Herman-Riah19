@@ -5,6 +5,7 @@
     "Lastname": "RAZAFINDRANAIVO",
     "Email": "hermanrazafinbdranaivo@gmail.com",
     "Services": "Full Stack · Agentic Coding (Opencode) · Cloud & API Architectures",
+    "ServiceSkillsAlt": "Illustration of my services in agentic AI, web applications, APIs, and cloud, with TypeScript, Python, Rust, microservices, and monorepo skills.",
     "Slogan": "Got an idea in mind? Let’s make it real — and make it clean, fast, and just a little bit cooler than expected.",
     "Developper": "Full Stack Web Developer",
     "Speciality": "TypeScript, Python, agentic AI (Opencode) and monorepo / microservices specialist",
@@ -18,60 +19,105 @@
     "Features": {
       "Title": "Expertise & Services",
       "Checkout": "Software Engineering & Agentic Coding",
-      "Description": "From autonomous AI agent orchestration to scalable cloud architectures, I build high-performance systems crafted for production.",
+      "Description": "Reliable systems, from frontend to cloud deployments.",
+      "chartNote": "Illustrative visualization, not live data.",
+      "pauseRotation": "Pause automatic service rotation",
+      "resumeRotation": "Resume automatic service rotation",
+      "preview": {
+        "agentOrchestration": "AGENT ORCHESTRATION",
+        "orchestrator": "ORCHESTRATOR",
+        "agent": "AGENT",
+        "responsiveWeb": "RESPONSIVE WEB EXPERIENCE",
+        "apiTopology": "API / SERVICE TOPOLOGY",
+        "clientApi": "CLIENT / API",
+        "dataLayer": "DATA LAYER",
+        "deliveryPipeline": "DELIVERY PIPELINE",
+        "pipelineActivity": "Pipeline activity",
+        "build": "Build",
+        "test": "Test",
+        "release": "Release"
+      },
       "feature1": {
         "title": "Agentic Coding & Autonomous AI",
-        "text": "Designing autonomous AI agents daily: MCP protocols, multi-agent swarms, code rules, automated generation workflows and self-healing tests."
+        "text": "Autonomous agents, MCP integrations, and self-healing tests.",
+        "eyebrow": "AI & AUTOMATION",
+        "highlights": [
+          "Multi-agent orchestration",
+          "MCP integrations",
+          "Automated, self-healing tests"
+        ]
       },
       "feature2": {
         "title": "High-Performance Web Applications",
-        "text": "Modern and lightning-fast web interfaces with Next.js 15, React 19, and TypeScript. Core Web Vitals optimization, SSR/SSG and strict accessibility."
+        "text": "Fast, accessible applications built with Next.js and TypeScript.",
+        "eyebrow": "FRONTEND",
+        "highlights": [
+          "SSR and static generation",
+          "Core Web Vitals optimization",
+          "Accessible interfaces"
+        ]
       },
       "feature3": {
         "title": "Scalable APIs & Microservices",
-        "text": "Distributed architectures with NestJS, FastAPI, and Rust. Robust REST, GraphQL, and tRPC APIs, PostgreSQL, Redis, and event-driven patterns."
+        "text": "REST and GraphQL APIs, microservices, and reliable PostgreSQL and Redis data layers.",
+        "eyebrow": "ARCHITECTURE",
+        "highlights": [
+          "REST, GraphQL, and tRPC APIs",
+          "Distributed, event-driven services",
+          "SQL storage and caching"
+        ]
       },
       "feature4": {
         "title": "DevOps, Cloud & CI/CD",
-        "text": "Docker containerization, GitHub Actions & GitLab CI/CD pipelines, AWS & Dokploy orchestration, and automated zero-downtime deployments."
+        "text": "Continuous delivery, Docker containers, and cloud infrastructure.",
+        "eyebrow": "OPERATIONS",
+        "highlights": [
+          "Automated CI/CD pipelines",
+          "Zero-downtime deployments",
+          "Containerized infrastructure"
+        ]
       }
     },
     "Pricing": {
       "Title": "Pricing & Services",
       "Checkout": "Check out our pricing options",
       "Description": "Explore our competitive pricing and service offerings tailored to your needs.",
+      "popularLabel": "Most popular",
+      "offerLabel": "Offer",
+      "priceLabel": "Price",
+      "contactButton": "Contact me",
       "column1": {
-        "title": "Web Development",
+        "title": "Custom Full-Stack Development",
         "price": "On estimate",
         "features": {
-          "feature1": "Complete web applications",
-          "feature2": "Front + Back end",
-          "feature3": "Responsive and optimized",
-          "feature4": "SEO friendly",
-          "feature5": "User-friendly interfaces"
+          "feature1": "Complete applications, from backend to frontend",
+          "feature2": "Business software tailored to your needs",
+          "feature3": "Custom web and mobile applications",
+          "feature4": "Custom-designed, high-performing landing pages",
+          "feature5": "End-to-end design, development, and launch"
         }
       },
       "column2": {
-        "title": "Freelance / Mission",
-        "price": "From €350/day",
+          "title": "Freelance Product Engineer",
+        "price": "$200/day",
         "features": {
-          "feature1": "Integration into your teams",
-          "feature2": "Agile methods",
-          "feature3": "Fast delivery",
-          "feature4": "Regular updates",
-          "feature5": "Post-project support"
+            "feature1": "Structuring and stabilizing Vibe-Coded projects",
+            "feature2": "Architecture review and clarification",
+            "feature3": "Project-specific coding rules and standards",
+            "feature4": "Refactoring and bug fixes",
+            "feature5": "A maintainable foundation for future work"
         },
         "popular": true
       },
       "column3": {
-        "title": "Consulting & Audit",
+          "title": "Consulting & Audit",
         "price": "On request",
         "features": {
-          "feature1": "Code audit",
-          "feature2": "Performance optimization",
-          "feature3": "Software architecture advice",
-          "feature4": "Security assessment",
-          "feature5": "Best practices recommendations"
+            "feature1": "Code audit",
+            "feature2": "Performance optimization",
+            "feature3": "Software architecture advice",
+            "feature4": "Security assessment",
+            "feature5": "Best practices recommendations"
         }
       }
     }
@@ -86,7 +132,63 @@
     "Presentation": "Hermann Christian RAZAFINDRANAIVO",
     "Slogan": "I am passionately driven to transform my ideas into functional programs that exceed expectations.",
     "AboutTitle": "About",
-    "About": "Python Engineer / Developer focused on Data & Generative AI. Designer of high-performance RESTful APIs (FastAPI, PostgreSQL) and advanced RAG systems that bring the power of LLMs to targeted knowledge bases. Strong expertise in Web Scraping, data structuring and visualization, combined with rigorous software engineering based on Docker containerization. \n \n Full-Stack Developer in modern web applications (TypeScript, Next.js) with polished UI/UX integration using recpectively the concept of Atomic Design. \n\n I mostly code with Opencode as Agentic tool, with strong command of skills, commands and code rules / AGENTS.md.\n\n My specialty: monorepo architectures (Turborepo, Nx, pnpm workspaces) and microservices (event-driven, REST/tRPC, Docker), adding the TDD, Domaine Driven Design, Code Review and optimisation of project plus security. \n \n Curious, organized and solution-oriented, I combine empathy, teamwork and a passion for continuous learning to deliver clean, user-centered systems. Driven by innovation and continuous learning, I am always looking for new opportunities to push the boundaries of what is possible."
+    "About": "Python Engineer / Developer focused on Data & Generative AI. Designer of high-performance RESTful APIs (FastAPI, PostgreSQL) and advanced RAG systems that bring the power of LLMs to targeted knowledge bases. Strong expertise in Web Scraping, data structuring and visualization, combined with rigorous software engineering based on Docker containerization. \n \n Full-Stack Developer in modern web applications (TypeScript, Next.js) with polished UI/UX integration using recpectively the concept of Atomic Design. \n\n I mostly code with Opencode as Agentic tool, with strong command of skills, commands and code rules / AGENTS.md.\n\n My specialty: monorepo architectures (Turborepo, Nx, pnpm workspaces) and microservices (event-driven, REST/tRPC, Docker), adding the TDD, Domaine Driven Design, Code Review and optimisation of project plus security.",
+    "FocusWeb": "Web & APIs",
+    "FocusAI": "Data & AI",
+    "FocusArchitecture": "Software architecture"
+  },
+  "SkillLevels": {
+    "eyebrow": "TECHNICAL LEVELS",
+    "title": "My skills",
+    "description": "Technologies and disciplines grouped by category, with a level out of 5.",
+    "tabListLabel": "Skill categories",
+    "tabs": {
+      "languages": "Languages",
+      "agents": "Agentic AI",
+      "frameworks": "Frameworks",
+      "methods": "Practices",
+      "architecture": "Architecture",
+      "services": "Services"
+    },
+    "categoryDescriptions": {
+      "languages": "Languages I use to build applications and systems.",
+      "agents": "Agents, RAG systems, and data preparation for AI.",
+      "frameworks": "Frameworks and tools used across frontend and backend development.",
+      "methods": "Design principles, testing, and code review practices.",
+      "architecture": "Codebase organization and distributed system design.",
+      "services": "Applications, APIs, data systems, and delivery."
+    },
+    "items": {
+      "openCode": "OpenCode AI",
+      "claudeCode": "Claude Code",
+      "rag": "RAG / LLM",
+      "embeddings": "Embeddings",
+      "dataAnalysis": "Data analysis",
+      "solid": "SOLID principles",
+      "tdd": "Test-driven development (TDD)",
+      "ddd": "Domain-driven design",
+      "codeReview": "Code review",
+      "atomicDesign": "Atomic Design",
+      "webScraping": "Web scraping",
+      "monorepo": "Monorepos (Turborepo, Nx, pnpm)",
+      "microservices": "Microservices",
+      "specDriven": "Spec-driven development",
+      "eventDriven": "Event-driven architecture",
+      "restGraphql": "REST / GraphQL APIs",
+      "trpc": "tRPC",
+      "serviceDecomposition": "Service decomposition",
+      "gitlabCiCd": "GitLab CI/CD",
+      "apiDesign": "API design"
+    },
+    "levels": {
+      "1": "Beginner",
+      "2": "Basic",
+      "3": "Intermediate",
+      "4": "Advanced",
+      "5": "Expert"
+    },
+    "levelLabel": "{skill} proficiency",
+    "levelValue": "{level} out of 5: {proficiency}"
   },
   "Navbar": {
     "Home": "Home",
