@@ -155,7 +155,7 @@ export function SkillLevels() {
 
   return (
     <section
-      id="skill-levels"
+      id="skill"
       className="w-full border-t border-border bg-background px-4 py-12 text-foreground sm:px-8 lg:px-12 lg:py-16"
     >
       <div className="mx-auto max-w-6xl">
