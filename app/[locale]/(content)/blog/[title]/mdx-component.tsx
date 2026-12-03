@@ -5,8 +5,8 @@ export function MdxContent({ content }: { content: string }) {
   const components = useMDXComponents({});
 
   return (
-    <div className="prose prose-invert max-w-none">
+    <article className="max-w-none text-sm leading-7 text-foreground sm:text-base">
       <MDXRemote source={content} components={components} />
-    </div>
+    </article>
   );
 }

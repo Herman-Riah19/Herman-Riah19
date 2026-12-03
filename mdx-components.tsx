@@ -1,90 +1,136 @@
 import type { MDXComponents } from 'mdx/types'
-import Image, { ImageProps } from 'next/image'
-import { Terminal } from './components/magicui/terminal';
+import Image, { type ImageProps } from 'next/image'
+import { isValidElement, type ComponentProps, type ReactNode } from 'react'
+import { Terminal } from './components/magicui/terminal'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneDark } from 'react-syntax-highlighter/dist/cjs/styles/prism'
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     h1: ({ children }) => (
-      <h1 className='mt-4 text-[4vw] font-extrabold text-center bg-gradient-to-b from-primary/60 to-primary text-transparent bg-clip-text'>{children}</h1>
+      <h1 className="mb-5 mt-10 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        {children}
+      </h1>
     ),
-    h2: ({ children }) => {
-      const isFrontMatter = (text: string) => {
-        const frontMatterRegex = /^"\n([\s\S]*?)\n"/;
-        return frontMatterRegex.test(text.trim());
-      };
-
-      if (typeof children === 'string' && isFrontMatter(children)) {
-        return null;
-      }
-      return (
-      <h2 className='mt-4 text-[2vw] font-extrabold'>{children}</h2>
-    )},
-    h3: ({ children }) => {
-      const isFrontMatter = (text: string) => {
-        const frontMatterRegex = /^"\n([\s\S]*?)\n"/;
-        return frontMatterRegex.test(text.trim());
-      };
-
-      if (typeof children === 'string' && isFrontMatter(children)) {
-        return null;
-      }
-      return (
-      <h3 className='mt-4 text-[1vw] font-extrabold'>{children}</h3>
-    )},
-    ol: ({ children }) => (
-      <ol className='mt-4 list-decimal m-4'>{children}</ol>
+    h2: ({ children }) => (
+      <h2 className="mb-4 mt-10 border-b border-border pb-2 text-2xl font-semibold tracking-tight text-foreground">
+        {children}
+      </h2>
     ),
-    ul: ({ children }) => (
-      <ul className='mt-4 list-disc m-4'>{children}</ul>
+    h3: ({ children }) => (
+      <h3 className="mb-3 mt-8 text-xl font-semibold tracking-tight text-foreground">
+        {children}
+      </h3>
     ),
-    li: ({ children }) => (
-      <li className='text-lg font-regular text-justify list-disc'>{children}</li>
+    h4: ({ children }) => (
+      <h4 className="mb-2 mt-6 text-lg font-semibold text-foreground">
+        {children}
+      </h4>
     ),
     p: ({ children }) => (
-      <p className='mt-4 text-lg font-regular text-justify'>{children}</p>
+      <p className="my-4 leading-7 text-foreground/90">{children}</p>
+    ),
+    ol: ({ children }) => (
+      <ol className="my-4 ml-6 list-decimal space-y-2 pl-2 marker:text-primary">
+        {children}
+      </ol>
+    ),
+    ul: ({ children }) => (
+      <ul className="my-4 ml-6 list-disc space-y-2 pl-2 marker:text-primary">
+        {children}
+      </ul>
+    ),
+    li: ({ children }) => (
+      <li className="pl-1 leading-7 text-foreground/90">{children}</li>
+    ),
+    a: ({ children, ...props }) => (
+      <a
+        className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+        {...props}
+      >
+        {children}
+      </a>
+    ),
+    blockquote: ({ children }) => (
+      <blockquote className="my-6 border-l-2 border-primary pl-4 italic text-muted-foreground">
+        {children}
+      </blockquote>
+    ),
+    strong: ({ children }) => (
+      <strong className="font-semibold text-foreground">{children}</strong>
+    ),
+    table: ({ children }) => (
+      <table className="my-6 w-full border-collapse text-left text-sm">
+        {children}
+      </table>
+    ),
+    th: ({ children }) => (
+      <th className="border border-border bg-muted px-3 py-2 font-semibold">
+        {children}
+      </th>
+    ),
+    td: ({ children }) => (
+      <td className="border border-border px-3 py-2">{children}</td>
     ),
     hr: () => (
-      <hr className='m-4' />
+      <hr className="my-8 border-border" />
     ),
     img: (props) => (
       <Image
         sizes="100vw"
         width={100}
         height={100}
+        className="my-6 h-auto max-w-full rounded-md"
         {...(props as ImageProps)}
       />
     ),
-    code: (props: any) => {
-      const { className, children } = props
-      const match = /language-(\w+)/.exec(className || '')
-      const language = match ? match[1] : 'tsx' // par défaut TypeScript
+    code: ({ children, ...props }: ComponentProps<'code'>) => (
+      <code
+        className="break-words rounded bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-primary"
+        {...props}
+      >
+        {children}
+      </code>
+    ),
+    pre: ({ children }: ComponentProps<'pre'>) => {
+      const codeElement = isValidElement<{
+        className?: string
+        children?: ReactNode
+      }>(children)
+        ? children
+        : null
+      const className = codeElement?.props.className ?? ''
+      const code = codeElement?.props.children ?? children
+      const language = /language-([\w+-]+)/.exec(className)?.[1] ?? 'text'
+
+      if (typeof code !== 'string') {
+        return (
+          <pre className="my-6 overflow-x-auto rounded-xl border border-border bg-zinc-950 p-4 font-mono text-sm text-zinc-100">
+            {code}
+          </pre>
+        )
+      }
 
       return (
-        <code className="mt-4 text-foreground font-mono px-2 py-1 rounded text-sm">
-          {children}
-        </code>
-      )
-    },
-    pre: ({ children, ...props }: any) => {
-      const child = children?.props || {}
-      const className = child.className || ''
-      const match = /language-(\w+)/.exec(className)
-      const language = match ? match[1] : 'tsx'
-
-      return (
-        <div className="mt-4 overflow-hidden rounded-xl border border-border shadow-sm">
-          <Terminal>
+        <div className="my-6 overflow-hidden rounded-xl border border-border shadow-sm">
+          <Terminal
+            mode="window"
+            title={language}
+            status=""
+            className="h-auto"
+            contentClassName="overflow-x-auto"
+          >
             <SyntaxHighlighter
               language={language}
               style={oneDark}
               PreTag="div"
+              wrapLongLines
               customStyle={{
                 margin: 0,
+                padding: '1rem',
                 background: 'transparent',
-                fontSize: '0.9rem',
-                textDecoration: "none"
+                fontSize: '0.875rem',
+                lineHeight: 1.7,
               }}
               codeTagProps={{
                 style: {
@@ -92,7 +138,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
                 },
               }}
             >
-              {child.children}
+              {code}
             </SyntaxHighlighter>
           </Terminal>
         </div>

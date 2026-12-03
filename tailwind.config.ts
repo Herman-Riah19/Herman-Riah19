@@ -7,6 +7,9 @@ const config = {
     './components/**/*.{ts,tsx}',
     './app/**/*.{ts,tsx}',
     './src/**/*.{ts,tsx}',
+    './*.{js,ts,tsx,md,mdx}',
+    './contents/**/*.{md,mdx}',
+    './markdown/**/*.{md,mdx}',
 	],
   prefix: "",
   theme: {
