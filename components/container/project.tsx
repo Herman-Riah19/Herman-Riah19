@@ -8,6 +8,7 @@ import {
   ProjectModelFr,
   ProjectModelEn,
   featuredProjectIds,
+  AboutProjectIds,
   type Model,
 } from "@/model/ProjectModel";
 import { useLocale, useTranslations } from "next-intl";
@@ -28,9 +29,20 @@ export const Projects = () => {
   const safeMotion = useSafeMotion();
   const isProjectsPage = path === `/${local}/projects`;
   const projectCatalog = local === "fr" ? ProjectModelFr : ProjectModelEn;
+  const isAboutPage = path === `/${local}/about`;
   const localProjects = isProjectsPage
     ? projectCatalog
-    : featuredProjectIds.map((id) => {
+    : isAboutPage ? 
+    AboutProjectIds.map((id) => {
+        const project = projectCatalog.find((item) => item.id === id);
+        if (!project) {
+          throw new Error(
+            `Featured project ${id} is missing for locale "${local}".`,
+          );
+        }
+        return project;
+      }) :
+    featuredProjectIds.map((id) => {
         const project = projectCatalog.find((item) => item.id === id);
         if (!project) {
           throw new Error(
@@ -43,8 +55,6 @@ export const Projects = () => {
   useEffect(() => {
     setFilter("all");
   }, [local, path]);
-
-  const isAboutPage = path === `/${local}/about`;
 
   const filters = [
     { key: "all", label: t("FilterAll") },

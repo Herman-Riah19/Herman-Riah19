@@ -491,3 +491,4 @@ export const ProjectModelEnReversed: Array<Model> = [
 export const ProjectModelFr: Array<Model> = [...ProjectModelFrReversed].reverse();
 export const ProjectModelEn: Array<Model> = [...ProjectModelEnReversed].reverse();
 export const featuredProjectIds = [12, 14, 5] as const;
+export const AboutProjectIds = [12, 14, 5, 10] as const;
