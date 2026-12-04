@@ -8,17 +8,17 @@ import { oneDark } from 'react-syntax-highlighter/dist/cjs/styles/prism'
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     h1: ({ children }) => (
-      <h1 className="mb-5 mt-10 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h1 className="mb-5 mt-10 font-serif text-4xl leading-tight tracking-tight text-foreground">
         {children}
       </h1>
     ),
     h2: ({ children }) => (
-      <h2 className="mb-4 mt-10 border-b border-border pb-2 text-2xl font-semibold tracking-tight text-foreground">
+      <h2 className="mb-4 mt-10 border-b border-border pb-3 font-serif text-3xl font-medium tracking-tight text-foreground">
         {children}
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="mb-3 mt-8 text-xl font-semibold tracking-tight text-foreground">
+      <h3 className="mb-3 mt-8 font-serif text-xl font-medium tracking-tight text-primary">
         {children}
       </h3>
     ),

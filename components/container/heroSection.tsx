@@ -23,6 +23,7 @@ import { useSafeMotion } from "@/hooks/useSafeMotion";
 import { SlideInFromBottom } from "../animation/animationScroll";
 import { HexagonPattern } from "@/registry/magicui/hexagon-pattern";
 import { BorderBeam } from "@/components/magicui/border-beam";
+import { SectionHeading } from "@/components/container/section-heading";
 
 export const HeroSection = () => {
   const t = useTranslations("Home");
@@ -73,31 +74,34 @@ export const HeroSection = () => {
           <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
             <SlideInFromBottom delay={0.1}>
               <div className="space-y-3">
-                {/* Dossier Header & Hello */}
-                <div className="flex items-center gap-3 text-xs uppercase text-muted-foreground tracking-widest flex-wrap">
-                  <div className="flex items-center gap-1.5">
-                    <Terminal className="w-3.5 h-3.5 text-primary" />
-                    <span>00 // SYSTEM DOSSIER</span>
-                  </div>
-                  <span className="text-border">|</span>
-                  <span
-                    data-testid="home-hello"
-                    className="text-primary font-semibold tracking-wider lowercase"
-                  >
-                    {t("Hello")}
-                  </span>
-                </div>
-
-                {/* Hero Name */}
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif tracking-tight text-foreground leading-[1.05]">
-                  <span data-testid="home-firstname">{t("Firstname")}</span>{" "}
-                  <span
-                    data-testid="home-lastname"
-                    className="italic font-light text-muted-foreground block sm:inline"
-                  >
-                    {t("Lastname")}
-                  </span>
-                </h1>
+                <SectionHeading
+                  eyebrow={
+                    <>
+                      <span>00 // SYSTEM DOSSIER</span>
+                      <span
+                        data-testid="home-hello"
+                        className="font-semibold lowercase tracking-wider text-foreground"
+                      >
+                        {t("Hello")}
+                      </span>
+                    </>
+                  }
+                  title={
+                    <>
+                      <span data-testid="home-firstname">{t("Firstname")}</span>{" "}
+                      <span
+                        data-testid="home-lastname"
+                        className="block font-light italic text-muted-foreground sm:inline"
+                      >
+                        {t("Lastname")}
+                      </span>
+                    </>
+                  }
+                  titleAs="h1"
+                  size="display"
+                  icon={Terminal}
+                  className="mb-0"
+                />
 
                 {/* Services / Speciality Badge */}
                 <div

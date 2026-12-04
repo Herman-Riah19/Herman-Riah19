@@ -1,5 +1,6 @@
 import React from "react"
 import { Card, CardContent } from "@/components/ui/card"
+import { SectionHeading } from "@/components/container/section-heading"
 
 const testimonials = [
   { name: "Sophie Martin", org: "Startup Innov", text: "Grâce à son expertise full-stack, il a su transformer notre idée en une application fonctionnelle en un temps record." },
@@ -9,8 +10,11 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="container mx-auto py-16 flex flex-col gap-10">
-      <h2 className="text-2xl font-bold">Avis & Retours</h2>
+    <section id="testimonials" className="container mx-auto py-16">
+      <SectionHeading
+        eyebrow="08 // Client feedback"
+        title="Avis & Retours"
+      />
       <div className="grid md:grid-cols-3 gap-6">
         {testimonials.map((t) => (
           <Card key={t.name}>

@@ -63,21 +63,21 @@ export function CardProject({
     <Card
       key={id}
       className={
-        "rounded-none border-0 bg-card flex flex-col overflow-hidden shadow-sm h-full group font-mono"
+        "group flex h-full flex-col overflow-hidden rounded-none border-0 border-b border-r border-border bg-card/40 shadow-none"
       }
     >
       <div
         onClick={() => onSelect && onSelect(currentProject)}
-        className={cn("block cursor-pointer relative border-b border-border bg-background p-2", className)}
+        className={cn("relative cursor-pointer border-b border-border bg-background p-3", className)}
       >
         {image && (
-          <div className="relative overflow-hidden">
+          <div className="relative aspect-[16/10] overflow-hidden border border-border">
             <Image
               src={image}
               alt={title}
               width={400}
               height={300}
-              className="h-52 w-full overflow-hidden object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+              className="h-full w-full object-cover object-top grayscale-[12%] transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
             />
           </div>
         )}

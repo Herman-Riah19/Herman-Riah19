@@ -4,43 +4,46 @@ import React, { useEffect, useState } from "react";
 import { BLUR_FADE_DELAY } from "@/lib/constant";
 import BlurFade from "./blur-fade";
 import { CardProject } from "@/components/card/cardProject";
-import { ProjectModelFr, ProjectModelEn, Model } from "@/model/ProjectModel";
+import {
+  ProjectModelFr,
+  ProjectModelEn,
+  featuredProjectIds,
+  type Model,
+} from "@/model/ProjectModel";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { LinkButton } from "@/components/magicui/link-button";
 import { useSafeMotion } from "@/hooks/useSafeMotion";
 import { cn } from "@/lib/utils";
 import { ProjectDetailModal } from "@/components/modal/project-detail-modal";
-import { Terminal } from "lucide-react";
+import { SectionHeading } from "@/components/container/section-heading";
 
 export const Projects = () => {
   const t = useTranslations("Project");
   const path = usePathname();
   const local = useLocale();
-  const [localProjects, setLocalProject] = useState<Model[]>([]);
   const [filter, setFilter] = useState("all");
   const [selectedProject, setSelectedProject] = useState<Model | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const safeMotion = useSafeMotion();
+  const isProjectsPage = path === `/${local}/projects`;
+  const projectCatalog = local === "fr" ? ProjectModelFr : ProjectModelEn;
+  const localProjects = isProjectsPage
+    ? projectCatalog
+    : featuredProjectIds.map((id) => {
+        const project = projectCatalog.find((item) => item.id === id);
+        if (!project) {
+          throw new Error(
+            `Featured project ${id} is missing for locale "${local}".`,
+          );
+        }
+        return project;
+      });
 
   useEffect(() => {
-    if (local === "fr") {
-      if (path === `/fr/projects`) {
-        setLocalProject(ProjectModelFr);
-      } else {
-        setLocalProject(ProjectModelFr.slice(0, 6));
-      }
-    } else {
-      if (path === `/en/projects`) {
-        setLocalProject(ProjectModelEn);
-      } else {
-        setLocalProject(ProjectModelEn.slice(0, 6));
-      }
-    }
     setFilter("all");
   }, [local, path]);
 
-  const isProjectsPage = path === `/${local}/projects`;
   const isAboutPage = path === `/${local}/about`;
 
   const filters = [
@@ -72,36 +75,38 @@ export const Projects = () => {
   };
 
   return (
-    <section id="projects" className="w-full bg-background text-foreground font-mono border-t border-border">
-      <div className="px-4 sm:px-8 lg:px-12 py-16 lg:py-20">
+    <section id="projects" className="w-full bg-background text-foreground">
+      <div className="px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
         <BlurFade delay={BLUR_FADE_DELAY * 11} visibleByDefault={safeMotion}>
-          <div className="flex flex-col space-y-3 max-w-3xl mb-10">
-            <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest">
-              <Terminal className="w-3.5 h-3.5" />
-              <span>04 // {t("Title")}</span>
-            </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif tracking-tight leading-none text-foreground" data-testid="projects-checkout">
-              {t("Checkout")}
-            </h2>
-            <span className="block h-1 w-14 rounded-full bg-primary/80" />
-            <p className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl" data-testid="projects-description">
-              {t("Description")}
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow="Project archive / 04"
+            title={t("Checkout")}
+            titleAs={isProjectsPage ? "h1" : "h2"}
+            size="display"
+            description={t("Description")}
+            titleTestId="projects-checkout"
+            descriptionTestId="projects-description"
+            stats={[
+              {
+                label: "Projects",
+                value: String(localProjects.length).padStart(2, "0"),
+              },
+            ]}
+          />
         </BlurFade>
 
         {isProjectsPage && (
-          <div className="flex flex-wrap items-center gap-px bg-border border border-border w-fit mb-8">
+          <div className="mb-8 flex w-fit flex-wrap border-l border-t border-border">
             {filters.map((f) => (
               <button
                 key={f.key}
                 type="button"
                 onClick={() => setFilter(f.key)}
                 className={cn(
-                  "px-4 py-2 text-xs font-mono uppercase tracking-wider transition-colors",
+                  "border-b border-r border-border px-4 py-3 text-[10px] uppercase tracking-[0.16em] transition-colors",
                   filter === f.key
-                    ? "bg-foreground text-background"
-                    : "bg-card text-muted-foreground hover:text-foreground"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
                 {f.label}
@@ -110,7 +115,7 @@ export const Projects = () => {
           </div>
         )}
 
-        <div className={cn("grid gap-px bg-border border border-border", isAboutPage ? "md:grid-cols-2" : "md:grid-cols-3")}>
+        <div className={cn("grid border-l border-t border-border", isAboutPage ? "md:grid-cols-2" : "md:grid-cols-2 xl:grid-cols-3")}>
           {filteredProjects.map((project, id) => (
             <BlurFade
               key={project.title}

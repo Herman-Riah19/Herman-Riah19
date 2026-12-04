@@ -11,15 +11,13 @@ import { LabelledTextarea } from "@/components/form/labelledTextarea";
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
-import { ArrowUpRight, Terminal } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { toast } from "sonner";
 import { sendEmailAction } from "@/lib/mail-service"; 
 import { useTranslations } from "next-intl";
 import { DottedMapContext } from "./dottedMapContext";
+import { SectionHeading } from "@/components/container/section-heading";
 
 export function MailContact() {
   const t = useTranslations("Contact");
@@ -52,16 +50,17 @@ export function MailContact() {
   return (
     <section className="w-full bg-background text-foreground font-mono border-t border-border">
       <div className="px-4 sm:px-8 lg:px-12 py-16 lg:py-20">
-        <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest mb-3">
-          <Terminal className="w-3.5 h-3.5" />
-          <span>07 // CONTACT</span>
-        </div>
+        <SectionHeading
+          eyebrow="07 // Contact"
+          title={t("Title")}
+          description={t("Subtitle")}
+          titleAs="h2"
+          titleTestId="contact-title"
+          descriptionTestId="contact-subtitle"
+          className="mb-10"
+        />
         <div className="grid lg:grid-cols-2 gap-px bg-border border border-border">
           <Card id="contact" className="h-full w-full rounded-none border-0 bg-card shadow-sm">
-            <CardHeader className="p-6 sm:p-8 border-b border-border">
-              <CardTitle className="font-serif text-3xl sm:text-4xl tracking-tight leading-none" data-testid="contact-title">{t("Title")}</CardTitle>
-              <CardDescription className="font-sans text-sm text-muted-foreground mt-2" data-testid="contact-subtitle">{t("Subtitle")}</CardDescription>
-            </CardHeader>
             <CardContent className="p-6 sm:p-8">
               <FormProvider {...formMethods}>
                 <form

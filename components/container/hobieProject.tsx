@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { CardHackathon } from "@/components/card/card-hackathon";
 import { hobbiesEn } from "@/model/resumeModelEn";
 import { useSafeMotion } from "@/hooks/useSafeMotion";
-import { Terminal } from "lucide-react";
+import { SectionHeading } from "@/components/container/section-heading";
 
 export const HobieProject = () => {
   const t = useTranslations("Hobies");
@@ -27,18 +27,13 @@ export const HobieProject = () => {
     <section id="hobbies" className="w-full bg-background text-foreground font-mono border border-border">
       <div className="p-6 sm:p-8">
         <BlurFade delay={BLUR_FADE_DELAY * 13} visibleByDefault={safeMotion}>
-          <div className="flex flex-col space-y-3 mb-6">
-            <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest" data-testid="hobie-title">
-              <Terminal className="w-3.5 h-3.5" />
-              <span>06 // {t("SideProject")}</span>
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl tracking-tight leading-none" data-testid="hobie-intro">
-              {t("Intro")}
-            </h2>
-            <p className="font-sans text-sm text-muted-foreground leading-relaxed max-w-xl">
-              {t("Description")}
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow={`06 // ${t("SideProject")}`}
+            title={t("Intro")}
+            description={t("Description")}
+            titleTestId="hobie-intro"
+            className="mb-6"
+          />
         </BlurFade>
         <ul
           style={{ listStyleType: "none" }}

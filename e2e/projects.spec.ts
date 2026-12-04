@@ -12,9 +12,11 @@ for (const locale of locales) {
     
     const projects = locale === "en" ? ProjectModelEn : ProjectModelFr;
 
-    for (let i = 1; i < projects.length; i++) {
-      await expect(page.getByTestId(`project-title-${i}`)).toBeVisible();
-      await expect(page.getByTestId(`project-dates-${i}`)).toBeVisible();
+    for (const project of projects) {
+      await expect(page.getByTestId(`project-title-${project.id}`)).toHaveText(
+        project.title,
+      );
+      await expect(page.getByTestId(`project-dates-${project.id}`)).toBeVisible();
     }
   });
 }

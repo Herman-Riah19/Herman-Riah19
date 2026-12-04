@@ -2,9 +2,11 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
 import { BLUR_FADE_DELAY } from "@/lib/constant";
 import BlurFade from "@/components/container/blur-fade";
+import { SectionHeading } from "@/components/container/section-heading";
 import { AnimateWelcomeBack } from "../animation/animateWelcome";
 import {
   ArrowRight,
@@ -12,12 +14,13 @@ import {
   Check,
   Code2,
   SearchCheck,
-  Terminal,
   type LucideIcon,
 } from "lucide-react";
 
 export default function Pricing() {
   const t = useTranslations("Home");
+  const locale = useLocale();
+  const pathname = usePathname();
 
   const services = [
     {
@@ -64,35 +67,33 @@ export default function Pricing() {
   return (
     <section
       id="pricing"
-      className="w-full bg-background text-foreground font-mono border-t border-border"
+      className="w-full bg-background text-foreground"
     >
-      <div className="px-4 sm:px-8 lg:px-12 py-16 lg:py-20">
+      <div className="px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
-          <div className="flex flex-col space-y-3 max-w-3xl mb-10">
-            <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest">
-              <Terminal aria-hidden="true" className="w-3.5 h-3.5" />
-              <span>06 // {t("Pricing.Title")}</span>
-            </div>
-            <h2 className="text-balance text-4xl sm:text-5xl md:text-6xl font-serif tracking-tight leading-none text-foreground">
-              {t("Pricing.Checkout")}
-            </h2>
-            <span className="block h-1 w-14 rounded-full bg-primary/80" />
-            <p className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
-              {t("Pricing.Description")}
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow="Service catalog / 06"
+            title={t("Pricing.Checkout")}
+            titleAs={pathname === `/${locale}/pricing` ? "h1" : "h2"}
+            size="display"
+            description={t("Pricing.Description")}
+            stats={[
+              { label: "Offers", value: "03" },
+              { label: "Response", value: "Available", indicator: true },
+            ]}
+          />
         </BlurFade>
-        <div className="mx-auto grid max-w-6xl grid-cols-1 auto-rows-fr items-stretch gap-4 md:grid-cols-3 md:gap-5">
+        <div className="grid auto-rows-fr grid-cols-1 items-stretch border-l border-t border-border md:grid-cols-3">
           {services.map((service, idx) => {
             const Icon: LucideIcon = service.icon;
 
             return (
               <AnimateWelcomeBack key={service.title} className="h-full">
                 <Card
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-none border-0 border-b border-r bg-card/50 shadow-none ${
                     service.popular
-                      ? "border-primary/50 shadow-primary/5"
-                      : "border-border hover:border-primary/40"
+                      ? "border-primary/50"
+                      : "border-border"
                   }`}
                 >
                   <span
@@ -101,7 +102,7 @@ export default function Pricing() {
                       service.popular ? "bg-primary" : "bg-border"
                     }`}
                   />
-                  <CardHeader className="flex-1 border-b border-border p-5 pt-6 sm:p-6 sm:pt-7">
+                  <CardHeader className="border-b border-border p-5 pt-6 sm:p-6 sm:pt-7 md:min-h-48">
                     <div className="mb-5 flex items-center justify-between">
                       <span
                         className={`grid h-11 w-11 place-items-center rounded-lg border ${
@@ -121,7 +122,7 @@ export default function Pricing() {
                     <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                       0{idx + 1} // {t("Pricing.offerLabel")}
                     </div>
-                    <CardTitle className="text-balance font-serif text-xl leading-snug tracking-tight text-foreground sm:text-2xl">
+                    <CardTitle className="line-clamp-2 min-h-[3.5rem] text-balance font-serif text-xl leading-snug tracking-tight text-foreground sm:text-2xl">
                       {service.title}
                     </CardTitle>
                   </CardHeader>

@@ -80,8 +80,8 @@
     },
     "Pricing": {
       "Title": "Pricing & Services",
-      "Checkout": "Check out our pricing options",
-      "Description": "Explore our competitive pricing and service offerings tailored to your needs.",
+      "Checkout": "Build, audit, accompany",
+      "Description": "Focused engagements that turn ideas or existing projects into reliable, maintainable products built to evolve.",
       "popularLabel": "Most popular",
       "offerLabel": "Offer",
       "priceLabel": "Price",
@@ -98,26 +98,26 @@
         }
       },
       "column2": {
-          "title": "Freelance Product Engineer",
-        "price": "$200/day",
+          "title": "Product accompaniment & delivery",
+        "price": "Per engagement",
         "features": {
-            "feature1": "Structuring and stabilizing Vibe-Coded projects",
-            "feature2": "Architecture review and clarification",
-            "feature3": "Project-specific coding rules and standards",
-            "feature4": "Refactoring and bug fixes",
-            "feature5": "A maintainable foundation for future work"
+            "feature1": "Clarify needs, scope, and product priorities",
+            "feature2": "End-to-end accompaniment from prototype to production",
+            "feature3": "Design and deliver promising web products",
+            "feature4": "Technical choices, architecture, and risk management",
+            "feature5": "Regular deliveries, product follow-up, and decision handover"
         },
         "popular": true
       },
       "column3": {
-          "title": "Consulting & Audit",
+          "title": "Technical audit & structuring",
         "price": "On request",
         "features": {
-            "feature1": "Code audit",
-            "feature2": "Performance optimization",
-            "feature3": "Software architecture advice",
-            "feature4": "Security assessment",
-            "feature5": "Best practices recommendations"
+            "feature1": "Complete code, dependency, and quality audit",
+            "feature2": "Structuring and hardening Vibe-Coded projects",
+            "feature3": "Performance, security, and scalability assessment",
+            "feature4": "Architecture review and prioritized improvement plan",
+            "feature5": "Actionable recommendations, standards, and contribution rules"
         }
       }
     }

@@ -1,52 +1,70 @@
 import { loadPost } from "@/lib/mdx";
-import { Badge } from "@/components/ui/badge";
 import { MdxContent } from "./mdx-component";
-import { Terminal } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { SectionHeading } from "@/components/container/section-heading";
 
 export default async function PageDetailBlog({
   params,
 }: {
-  params: Promise<{ title: string }>;
+  params: Promise<{ locale: string; title: string }>;
 }) {
-  const { title } = await params;
+  const { locale, title } = await params;
   const post = loadPost(title);
 
   const { frontmatter, content } = post;
 
   return (
-    <div className="w-full bg-background text-foreground font-mono">
-      <div className="px-4 sm:px-8 lg:px-12 py-10 lg:py-14 max-w-4xl">
-        <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest mb-3">
-          <Terminal className="w-3.5 h-3.5" />
-          <span>Blog // Dossier</span>
-        </div>
-        <h1 className="font-serif text-4xl sm:text-5xl tracking-tight leading-none">
-          {frontmatter.title}
-        </h1>
-        <p className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed mt-3 max-w-xl">{frontmatter.description}</p>
-        <div className="flex flex-wrap gap-px bg-border border border-border w-fit mt-5">
-          <Badge className="rounded-none border-0">Publié le {frontmatter.created_at}</Badge>
-        </div>
+    <div className="w-full px-5 py-10 text-foreground sm:px-8 lg:px-12 lg:py-14">
+      <article className="mx-auto max-w-7xl">
+        <Link
+          href={`/${locale}/blog`}
+          className="mb-8 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-primary"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Retour aux articles
+        </Link>
+
+        <SectionHeading
+          eyebrow={`Article / ${title}`}
+          title={frontmatter.title}
+          titleAs="h1"
+          size="display"
+          description={frontmatter.description}
+          stats={[
+            { label: "Published", value: frontmatter.created_at, compact: true },
+            { label: "Source", value: "MDX // Live", indicator: true },
+          ]}
+        />
 
         {frontmatter.banner_url && (
-          <div className="mt-6 border border-border bg-card p-2 shadow-sm">
-            <div className="overflow-hidden border border-border">
+          <figure className="mt-8 border border-border bg-card p-2">
+            <div className="relative aspect-[16/8] overflow-hidden border border-border">
               <img
                 src={frontmatter.banner_url}
                 alt={frontmatter.title}
-                className="w-full h-auto object-cover rounded-none"
+                className="h-full w-full object-cover"
               />
             </div>
-          </div>
+            <figcaption className="flex justify-between px-2 pt-2 text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+              <span>Visual / 01</span>
+              <span>System image</span>
+            </figcaption>
+          </figure>
         )}
-        <div className="mt-6 border-t border-border pt-6 font-sans text-sm sm:text-base text-muted-foreground leading-relaxed">
+
+        <div className="mt-10 max-w-5xl pl-5 sm:pl-8 lg:pl-12">
           <MdxContent content={content} />
         </div>
-        <div className="flex items-center justify-between pt-4 mt-8 border-t border-border text-[10px] text-muted-foreground uppercase tracking-widest">
-          <div>Post // Detail</div>
-          <div>System active</div>
-        </div>
-      </div>
+
+        <footer className="mt-12 flex items-center justify-between border-t border-border py-5 text-[9px] uppercase tracking-[0.22em] text-muted-foreground">
+          <span>End of record</span>
+          <span className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+            System active
+          </span>
+        </footer>
+      </article>
     </div>
   );
 }

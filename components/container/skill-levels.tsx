@@ -12,8 +12,20 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
+import { SectionHeading } from "@/components/container/section-heading";
 import { useTranslations } from "next-intl";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+} from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
 
 type SkillLevel = 1 | 2 | 3 | 4 | 5;
 type SkillCategoryId =
@@ -121,182 +133,121 @@ const categoryIds: SkillCategoryId[] = [
 
 export function SkillLevels() {
   const t = useTranslations("SkillLevels");
-  const [activeCategory, setActiveCategory] =
-    useState<SkillCategoryId>("languages");
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-
-  const handleTabKeyDown = (
-    event: KeyboardEvent<HTMLButtonElement>,
-    index: number,
-  ) => {
-    let nextIndex = index;
-
-    if (event.key === "ArrowRight") {
-      nextIndex = (index + 1) % categoryIds.length;
-    } else if (event.key === "ArrowLeft") {
-      nextIndex = (index - 1 + categoryIds.length) % categoryIds.length;
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else if (event.key === "End") {
-      nextIndex = categoryIds.length - 1;
-    } else {
-      return;
-    }
-
-    event.preventDefault();
-    const nextCategory = categoryIds[nextIndex];
-    if (!nextCategory) {
-      return;
-    }
-
-    setActiveCategory(nextCategory);
-    tabRefs.current[nextIndex]?.focus();
-  };
 
   return (
     <section
       id="skill"
-      className="w-full border-t border-border bg-background px-4 py-12 text-foreground sm:px-8 lg:px-12 lg:py-16"
+      className="w-full min-w-0 border-t border-border bg-background px-4 py-12 text-foreground sm:px-8 lg:px-12 lg:py-16"
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-8 space-y-2">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            03 // {t("eyebrow")}
-          </p>
-          <h2 className="font-serif text-3xl tracking-tight sm:text-4xl">
-            {t("title")}
-          </h2>
-          <p className="max-w-2xl font-sans text-sm leading-relaxed text-muted-foreground">
-            {t("description")}
-          </p>
-        </div>
+      <div className="mx-auto min-w-0">
+        <SectionHeading
+          eyebrow={`03 // ${t("eyebrow")}`}
+          title={t("title")}
+          description={t("description")}
+          className="mb-8"
+        />
 
-        <div className="-mx-1 overflow-x-auto px-1 pb-1">
-          <div
+        <Tabs defaultValue="languages" className="min-w-0">
+          <TabsList
             aria-label={t("tabListLabel")}
-            aria-orientation="horizontal"
-            className="flex min-w-max gap-2"
-            role="tablist"
+            className="grid h-auto w-full grid-cols-2 gap-1 rounded-none border border-border bg-card/40 p-1 sm:grid-cols-3 xl:grid-cols-6"
           >
-            {categoryIds.map((category, index) => {
-              const isSelected = activeCategory === category;
-
-              return (
-                <button
-                  key={category}
-                  ref={(element) => {
-                    tabRefs.current[index] = element;
-                  }}
-                  id={`skill-tab-${category}`}
-                  aria-controls={`skill-panel-${category}`}
-                  aria-selected={isSelected}
-                  className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                    isSelected
-                      ? "border-primary/50 bg-primary/[0.08] text-foreground"
-                      : "border-border bg-card/40 text-muted-foreground hover:bg-card hover:text-foreground"
-                  }`}
-                  onClick={() => setActiveCategory(category)}
-                  onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  role="tab"
-                  tabIndex={isSelected ? 0 : -1}
-                  type="button"
+            {categoryIds.map((category) => (
+              <TabsTrigger
+                key={category}
+                value={category}
+                className="h-auto min-h-11 min-w-0 justify-between gap-2 rounded-none border border-transparent px-2 py-2 text-left text-[10px] leading-tight text-muted-foreground shadow-none transition-colors hover:bg-card hover:text-foreground focus-visible:ring-primary data-[state=active]:border-primary/40 data-[state=active]:bg-primary/[0.08] data-[state=active]:text-foreground data-[state=active]:shadow-none sm:px-3 sm:text-xs"
+              >
+                <span className="min-w-0 break-words">
+                  {t(`tabs.${category}`)}
+                </span>
+                <Badge
+                  variant="outline"
+                  className="shrink-0 border-border bg-background/70 px-1.5 py-0.5 text-[9px] text-muted-foreground"
                 >
-                  <span>{t(`tabs.${category}`)}</span>
-                  <span className="rounded-full bg-background/70 px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground">
-                    {skillCategories[category].length}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                  {skillCategories[category].length}
+                </Badge>
+              </TabsTrigger>
+            ))}
+          </TabsList>
 
-        {categoryIds.map((category) => (
-          <div
-            key={category}
-            id={`skill-panel-${category}`}
-            aria-labelledby={`skill-tab-${category}`}
-            className="pt-5 focus-visible:outline-none"
-            hidden={activeCategory !== category}
-            role="tabpanel"
-            tabIndex={0}
-          >
-            <p className="mb-4 font-sans text-xs leading-relaxed text-muted-foreground">
-              {t(`categoryDescriptions.${category}`)}
-            </p>
+          {categoryIds.map((category) => (
+            <TabsContent
+              key={category}
+              value={category}
+              className="mt-5 min-w-0 focus-visible:ring-primary"
+            >
+              <p className="mb-4 max-w-3xl text-xs leading-6 text-muted-foreground sm:text-sm">
+                {t(`categoryDescriptions.${category}`)}
+              </p>
 
-            <ul className="grid list-none grid-cols-1 gap-3 md:grid-cols-2">
-              {skillCategories[category].map((skill) => {
-                const proficiency = t(`levels.${skill.level}`);
-                const level = `${skill.level}/5 · ${proficiency}`;
-                const name = skill.nameKey
-                  ? t(`items.${skill.nameKey}`)
-                  : skill.name;
-                const Icon = skill.icon;
+              <ul className="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
+                {skillCategories[category].map((skill) => {
+                  const proficiency = t(`levels.${skill.level}`);
+                  const name = skill.nameKey
+                    ? t(`items.${skill.nameKey}`)
+                    : skill.name;
+                  const Icon = skill.icon;
 
-                return (
-                  <li
-                    key={skill.name}
-                    className="rounded-xl border border-border bg-card/60 p-4 transition-colors hover:border-primary/40 hover:bg-card"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-border bg-muted/40 p-2.5">
-                        {skill.slug ? (
-                          <Image
-                            src={`https://cdn.simpleicons.org/${skill.slug}`}
-                            alt=""
-                            aria-hidden="true"
-                            width={24}
-                            height={24}
-                            loading="lazy"
-                            decoding="async"
-                            unoptimized
-                            className={`h-full w-full object-contain ${
-                              skill.preserveIconColor ? "" : "dark:invert"
-                            }`}
-                          />
-                        ) : Icon ? (
-                          <Icon
-                            aria-hidden="true"
-                            className="h-5 w-5 text-primary"
-                          />
-                        ) : null}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-                          <h3 className="truncate text-sm font-semibold text-foreground">
-                            {name}
-                          </h3>
-                          <span className="text-xs font-medium text-primary">
-                            {level}
-                          </span>
-                        </div>
-                        <div
-                          role="meter"
-                          aria-label={t("levelLabel", { skill: name })}
-                          aria-valuemin={1}
-                          aria-valuemax={5}
-                          aria-valuenow={skill.level}
-                          aria-valuetext={t("levelValue", {
-                            level: skill.level,
-                            proficiency,
-                          })}
-                          className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="block h-full rounded-full bg-primary"
-                            style={{ width: `${skill.level * 20}%` }}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
+                  return (
+                    <li key={skill.name} className="min-w-0">
+                      <Card className="h-full rounded-none border-border bg-card/50 shadow-none transition-colors hover:border-primary/40 hover:bg-card">
+                        <CardContent className="p-4 sm:p-5">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <span className="grid h-10 w-10 shrink-0 place-items-center border border-border bg-muted/40 p-2 sm:h-11 sm:w-11">
+                              {skill.slug ? (
+                                <Image
+                                  src={`https://cdn.simpleicons.org/${skill.slug}`}
+                                  alt=""
+                                  aria-hidden="true"
+                                  width={24}
+                                  height={24}
+                                  loading="lazy"
+                                  decoding="async"
+                                  unoptimized
+                                  className={`h-full w-full object-contain ${
+                                    skill.preserveIconColor ? "" : "dark:invert"
+                                  }`}
+                                />
+                              ) : Icon ? (
+                                <Icon
+                                  aria-hidden="true"
+                                  className="h-5 w-5 text-primary"
+                                />
+                              ) : null}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                                <h3 className="min-w-0 break-words text-sm font-semibold text-foreground">
+                                  {name}
+                                </h3>
+                                <Badge
+                                  variant="outline"
+                                  className="shrink-0 border-primary/30 text-primary"
+                                >
+                                  {skill.level}/5 · {proficiency}
+                                </Badge>
+                              </div>
+                              <Progress
+                                value={skill.level * 20}
+                                aria-label={t("levelLabel", { skill: name })}
+                                aria-valuetext={t("levelValue", {
+                                  level: skill.level,
+                                  proficiency,
+                                })}
+                                className="mt-3 h-1.5 bg-muted"
+                              />
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </li>
+                  );
+                })}
+              </ul>
+            </TabsContent>
+          ))}
+        </Tabs>
       </div>
     </section>
   );

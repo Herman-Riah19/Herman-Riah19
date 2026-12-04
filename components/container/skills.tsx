@@ -6,6 +6,7 @@ import BlurFade from "@/components/container/blur-fade";
 import { BLUR_FADE_DELAY } from "@/lib/constant";
 import { useSafeMotion } from "@/hooks/useSafeMotion";
 import { cn } from "@/lib/utils";
+import { SectionHeading } from "@/components/container/section-heading";
 import {
   ScrollVelocityContainer,
   ScrollVelocityRow,
@@ -106,21 +107,18 @@ export const Skills = () => {
     <section id="skill" className="w-full bg-background text-foreground font-mono border-t border-border">
       <div className="px-4 sm:px-8 lg:px-12 py-16 lg:py-20">
         <BlurFade delay={BLUR_FADE_DELAY * 3} visibleByDefault={safeMotion}>
-          <div className="flex flex-col space-y-3 max-w-3xl mb-12">
-            <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest">
-              <span className="font-mono w-3.5 h-3.5 shrink-0">_</span>
-              <span>02 // Stack & Skills</span>
-            </div>
-            <h2 className="font-serif text-5xl sm:text-6xl tracking-tight leading-[1.05] text-foreground" data-testid="tech-title">
-              {isFr ? "Compétences" : "Skills"}
-            </h2>
-            <span className="block h-1 w-14 rounded-full bg-primary/80" />
-            <p className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
-              {isFr
+          <SectionHeading
+            eyebrow="02 // Stack & Skills"
+            title={isFr ? "Compétences" : "Skills"}
+            description={
+              isFr
                 ? "Backend en premier, frontend ensuite. Spécialiste TypeScript, Python, Rust, et architectures scalables."
-                : "Backend first, frontend after. TypeScript, Python, Rust specialist, and scalable architectures."}
-            </p>
-          </div>
+                : "Backend first, frontend after. TypeScript, Python, Rust specialist, and scalable architectures."
+            }
+            size="display"
+            titleTestId="tech-title"
+            className="mb-12"
+          />
         </BlurFade>
 
         <ScrollBasedVelocityImagesDemo />

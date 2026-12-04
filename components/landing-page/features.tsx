@@ -2,7 +2,8 @@ import React from "react";
 import { useTranslations } from "next-intl";
 import { BLUR_FADE_DELAY } from "@/lib/constant";
 import BlurFade from "@/components/container/blur-fade";
-import { Brain, Cable, Cloud, Code, Terminal } from "lucide-react";
+import { Brain, Cable, Cloud, Code } from "lucide-react";
+import { SectionHeading } from "@/components/container/section-heading";
 
 export default function Features() {
   const t = useTranslations("Home");
@@ -35,18 +36,14 @@ export default function Features() {
     >
       <div className="px-4 sm:px-8 lg:px-12 py-16 lg:py-20">
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
-          <div className="flex flex-col space-y-3 max-w-3xl mb-10">
-            <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest">
-              <Terminal className="w-3.5 h-3.5" />
-              <span>02 // {t("Features.Title")}</span>
-            </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif tracking-tight leading-none" data-testid="features-checkout">
-              {t("Features.Checkout")}
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl" data-testid="features-description">
-              {t("Features.Description")}
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow={`02 // ${t("Features.Title")}`}
+            title={t("Features.Checkout")}
+            description={t("Features.Description")}
+            size="display"
+            titleTestId="features-checkout"
+            descriptionTestId="features-description"
+          />
         </BlurFade>
 
         <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-px bg-border border border-border">

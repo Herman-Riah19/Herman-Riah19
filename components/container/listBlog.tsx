@@ -5,9 +5,11 @@ import Link from "next/link";
 import React from "react";
 import CardBlog from "@/components/card/card-blog";
 import { useLocale, useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
 import { BLUR_FADE_DELAY } from "@/lib/constant";
 import BlurFade from "./blur-fade";
-import { Terminal } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { SectionHeading } from "@/components/container/section-heading";
 
 interface ListBlogProps {
   blogs: Blog[];
@@ -15,33 +17,37 @@ interface ListBlogProps {
 
 export function ListBlog({ blogs }: ListBlogProps) {
   const locale = useLocale();
+  const pathname = usePathname();
   const t = useTranslations("Blog");
 
   return (
-    <div className="w-full border-t border-border bg-background text-foreground font-mono">
-      <div className="px-4 sm:px-8 lg:px-12 py-16 lg:py-20">
+    <div className="w-full text-foreground">
+      <div className="px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
-          <div className="flex flex-col space-y-3 max-w-3xl mb-10">
-            <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest">
-              <Terminal className="w-3.5 h-3.5" />
-              <span>05 // Blog</span>
-            </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif tracking-tight leading-none" data-testid="features-checkout">
-              {t("Title")}
-            </h2>
-            <span className="block h-1 w-14 rounded-full bg-primary/80" />
-            <p
-              className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl"
-              data-testid="features-description"
-            >
-              {t("Description")}
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow="Knowledge feed / 05"
+            title={t("Title")}
+            titleAs={pathname === `/${locale}/blog` ? "h1" : "h2"}
+            size="display"
+            description={t("Description")}
+            stats={[
+              { label: "Entries", value: String(blogs.length).padStart(2, "0") },
+              { label: "Status", value: "Live", indicator: true },
+            ]}
+          />
         </BlurFade>
-        <section className="grid sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-px bg-border border border-border">
+        <section aria-label="Blog articles" className="grid grid-cols-1 border-l border-t border-border md:grid-cols-2 xl:grid-cols-3">
           {blogs.map((blog, idx) => (
-            <Link key={idx} href={`/${locale}/blog/${blog.fileName}`} className="bg-card">
-              <CardBlog {...blog} />
+            <Link
+              key={blog.fileName}
+              href={`/${locale}/blog/${blog.fileName}`}
+              className="group relative border-b border-r border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
+            >
+              <CardBlog {...blog} index={idx + 1} />
+              <ArrowUpRight
+                aria-hidden="true"
+                className="absolute right-5 top-5 h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary"
+              />
             </Link>
           ))}
         </section>

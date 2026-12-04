@@ -28,6 +28,11 @@ const config = {
   		}
   	},
   	extend: {
+        fontFamily: {
+          sans: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          serif: ['var(--font-display)', 'ui-serif', 'Georgia', 'serif'],
+          mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+        },
   		colors: {
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',

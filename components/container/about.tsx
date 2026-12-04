@@ -9,6 +9,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { BrainCircuit, Code2, Network } from "lucide-react";
+import { SectionHeading } from "@/components/container/section-heading";
 
 export const About = () => {
   const t = useTranslations("Welcome");
@@ -68,21 +69,14 @@ export const About = () => {
           )}
         >
           <BlurFade delay={BLUR_FADE_DELAY * 4} visibleByDefault={safeMotion}>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-                <span>05 // THE MAKER</span>
-                <span className="h-px flex-1 bg-zinc-800" />
-                <span className="text-zinc-600">人</span>
-              </div>
-
-              <h2
-                className="font-serif text-4xl font-normal leading-[1.05] tracking-tight text-zinc-100 sm:text-5xl md:text-6xl"
-                data-testid="about-title"
-              >
-                {t("AboutTitle")}
-              </h2>
-              <span className="block h-1 w-14 rounded-full bg-primary/80" />
-            </div>
+            <SectionHeading
+              eyebrow="05 // THE MAKER"
+              title={t("AboutTitle")}
+              titleAs="h2"
+              size="display"
+              titleTestId="about-title"
+              className="mb-0 border-zinc-800"
+            />
           </BlurFade>
 
           <BlurFade delay={BLUR_FADE_DELAY * 6} visibleByDefault={safeMotion}>

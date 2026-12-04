@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
+import { Chakra_Petch, JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "next-themes";
 import "@/styles/globals.css";
@@ -11,9 +11,16 @@ import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { getMessages } from "next-intl/server";
 
-const fontSans = FontSans({
+const fontDisplay = Chakra_Petch({
   subsets: ["latin"],
-  variable: "--font-sans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+});
+
+const fontMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -81,7 +88,8 @@ export default async function RootLayout({
       <body
         className={cn(
           "bg-background font-sans antialiased overflow-x-hidden",
-          fontSans.variable
+          fontDisplay.variable,
+          fontMono.variable
         )}
         suppressHydrationWarning
       >

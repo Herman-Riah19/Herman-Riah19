@@ -7,7 +7,7 @@ import { CardResume } from "@/components/card/card-resume";
 import { useLocale } from "next-intl";
 import { experiencesEn } from "@/model/resumeModelEn";
 import { useSafeMotion } from "@/hooks/useSafeMotion";
-import { Terminal } from "lucide-react";
+import { SectionHeading } from "@/components/container/section-heading";
 
 // Hook léger pour détecter le mode écran (Mobile < 640px)
 function useIsMobile() {
@@ -73,18 +73,12 @@ export const Resume = () => {
     >
       <div className="p-6 sm:p-8">
         <BlurFade delay={BLUR_FADE_DELAY * 11} visibleByDefault={safeMotion}>
-          <div className="flex flex-col space-y-3 mb-6">
-            <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest">
-              <Terminal className="w-3.5 h-3.5" />
-              <span>04 // Experience</span>
-            </div>
-            <h2
-              className="font-serif text-3xl sm:text-4xl tracking-tight leading-none"
-              data-testid="resume-title"
-            >
-              Experiences
-            </h2>
-          </div>
+          <SectionHeading
+            eyebrow="04 // Experience"
+            title="Experiences"
+            titleTestId="resume-title"
+            className="mb-6"
+          />
         </BlurFade>
         <div
           data-testid="resume-content"

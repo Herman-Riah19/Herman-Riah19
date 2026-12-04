@@ -1,4 +1,3 @@
-import { NeonGradientCard } from "@/components/magicui/neon-gradient-card";
 import type { Metadata } from "next";
 import React from "react";
 
@@ -38,8 +37,18 @@ export default function LayoutBlog({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="py-12 sm:py-16 px-6 max-w-6xl mx-auto">
-      <NeonGradientCard>{children}</NeonGradientCard>
-    </div>
+    <main className="relative min-h-screen w-full overflow-hidden bg-background">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.12]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+          maskImage: "linear-gradient(to bottom, black, transparent 78%)",
+        }}
+      />
+      <div className="relative mx-auto max-w-[1440px]">{children}</div>
+    </main>
   );
 }

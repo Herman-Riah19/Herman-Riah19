@@ -80,8 +80,8 @@
     },
     "Pricing": {
       "Title": "Tarification & Services",
-      "Checkout": "Découvrez nos options de tarification",
-      "Description": "Explorez nos tarifs compétitifs et nos offres de services adaptées à vos besoins.",
+      "Checkout": "Construire, auditer, accompagner",
+      "Description": "Des missions ciblées pour transformer une idée ou un projet existant en produit fiable, maintenable et prêt à évoluer.",
       "popularLabel": "Le plus choisi",
       "offerLabel": "Offre",
       "priceLabel": "Tarif",
@@ -98,26 +98,26 @@
       }
       },
       "column2": {
-      "title": "Ingénieur produit freelance",
-      "price": "200 $/jour",
+      "title": "Accompagnement produit & réalisation",
+      "price": "Sur mission",
       "features": {
-        "feature1": "Structuration et fiabilisation de projets Vibe Coding",
-        "feature2": "Audit et clarification de l’architecture",
-        "feature3": "Règles de code et standards de qualité",
-        "feature4": "Refactorisation du code et correction des bugs",
-        "feature5": "Base saine et maintenable pour évoluer"
+        "feature1": "Clarification du besoin, du périmètre et des priorités produit",
+        "feature2": "Accompagnement de bout en bout, du prototype à la mise en production",
+        "feature3": "Conception et réalisation de projets web à fort potentiel",
+        "feature4": "Choix techniques, architecture et gestion des risques",
+        "feature5": "Livraisons régulières, suivi du produit et transfert des décisions"
       },
       "popular": true
       },
       "column3": {
-      "title": "Consultation & Audit",
+      "title": "Audit technique & structuration",
       "price": "Sur demande",
       "features": {
-        "feature1": "Audit de code",
-        "feature2": "Optimisation des performances",
-        "feature3": "Conseils en architecture logicielle",
-        "feature4": "Évaluation de la sécurité",
-        "feature5": "Recommandations des meilleures pratiques"
+        "feature1": "Audit complet du code, des dépendances et de la qualité",
+        "feature2": "Structuration et fiabilisation des projets issus du Vibe Coding",
+        "feature3": "Analyse des performances, de la sécurité et de la scalabilité",
+        "feature4": "Revue de l’architecture et création d’un plan d’amélioration",
+        "feature5": "Recommandations prioritaires, standards et règles de contribution"
       }
       }
     }

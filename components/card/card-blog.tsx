@@ -9,24 +9,33 @@ import {
 import { Blog } from "@/types/blog-type";
 import Image from "next/image";
 
-export default function CardBlog({ banner_url, title, description }: Blog) {
+type CardBlogProps = Blog & { index: number };
+
+export default function CardBlog({ banner_url, title, description, created_at, index }: CardBlogProps) {
   return (
-    <Card className="rounded-none border border-border bg-card shadow-sm font-mono overflow-hidden h-full group">
-      <CardHeader className="p-2 border-b border-border bg-background">
-        <div className="relative overflow-hidden border border-border">
+    <Card className="h-full overflow-hidden rounded-none border-0 bg-transparent shadow-none">
+      <CardHeader className="p-4">
+        <div className="relative aspect-[16/10] overflow-hidden border border-border bg-card">
           <Image
             src={banner_url}
             alt={title}
-            width={300}
-            height={200}
-            className="w-full h-44 object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] rounded-none"
+            width={640}
+            height={400}
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            className="h-full w-full object-cover object-top grayscale-[20%] transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
           />
+          <div className="absolute left-3 top-3 border border-border bg-background/90 px-2 py-1 text-[9px] uppercase tracking-[0.2em] text-primary backdrop-blur">
+            #{String(index).padStart(3, "0")}
+          </div>
         </div>
       </CardHeader>
-      <CardContent className="p-5 space-y-2">
-        <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Post // Blog</div>
-        <CardTitle className="font-serif text-xl tracking-tight leading-none" data-testid={`blog-card-title-${title}`}>{title}</CardTitle>
-        <CardDescription className="font-sans text-sm text-muted-foreground leading-relaxed" data-testid={`blog-card-description-${title}`}>
+      <CardContent className="px-5 pb-6 pt-2">
+        <div className="mb-3 flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-muted-foreground">
+          <span>Article / MDX</span>
+          {created_at && <time>{created_at}</time>}
+        </div>
+        <CardTitle className="font-serif text-2xl leading-[1.05] tracking-tight" data-testid={`blog-card-title-${title}`}>{title}</CardTitle>
+        <CardDescription className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground" data-testid={`blog-card-description-${title}`}>
           {description}
         </CardDescription>
       </CardContent>

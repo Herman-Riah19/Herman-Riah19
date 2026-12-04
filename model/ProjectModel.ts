@@ -21,6 +21,8 @@ export let ProjectModelFrReversed: Array<Model> = [
     link: "https://github.com/Herman-Riah19/TryInc",
     description:
       "Cette application est un réseau social destiné aux dessinateurs numériques et générateurs d'images par IA, mettant en avant leur talent.",
+    longDescription:
+      "TryInk est un réseau social pensé pour les artistes et les créateurs d'images. Les membres peuvent publier leurs œuvres, découvrir le travail d'autres artistes et interagir avec leurs publications en les aimant. Chaque artiste peut également créer un portfolio afin de rassembler et présenter ses réalisations sur la plateforme.",
     date: "Septembre 2022 - Mai 2023",
     technology: ["AdonisJS", "ReactJS", "MaterialUI", "Sqlite"],
   },
@@ -33,6 +35,8 @@ export let ProjectModelFrReversed: Array<Model> = [
     link: "",
     description:
       "Un page d'accueil pour une entreprise qui vise à fournir une plateforme efficace et optimisée permettant à l'entreprise de gérer ses prestations, d'attirer de nouveaux clients et d'améliorer son processus de développement.",
+    longDescription:
+      "Ce projet consiste à concevoir et intégrer le site d'accueil de Webmaster. La page présente l'entreprise et ses prestations dans une interface web conçue pour faciliter la découverte de ses services et soutenir sa présence en ligne.",
     date: "Août 2024",
     technology: ["Next JS", "ReactJS", "Shadcn UI", "Tailwind"],
   },
@@ -45,6 +49,8 @@ export let ProjectModelFrReversed: Array<Model> = [
     link: "",
     description:
       "C'est un application web qui sert à achéter/transferer des forfaits et aussi les transferts d'argent avec les Mobile Money",
+    longDescription:
+      "Sur Jupiter, j'ai développé un pipeline d'appels USSD destiné à automatiser des opérations depuis l'application. Il permet d'initier des paiements et transferts via Mobile Money, notamment pour régler des abonnements Canal+ et Jirama, acheter des forfaits téléphoniques et effectuer des transferts d'argent.",
     date: "Juillet 2023 - Aout 2023",
     technology: ["Flask", "ReactJs", "MaterialUI", "Firebase"],
   },
@@ -57,6 +63,8 @@ export let ProjectModelFrReversed: Array<Model> = [
     link: "",
     description:
       "C'est un application web qui permet de générer des images et aussi modifier certains images à partir d'un Intelligence Artificiel de génération",
+    longDescription:
+      "Image Upscaler est une application web consacrée à la génération et à la modification d'images à l'aide de l'intelligence artificielle. Elle propose une interface pour soumettre une image ou une demande et obtenir un résultat généré ou retravaillé par le service d'IA.",
     date: "Mars 2024 - Mai 2024",
     technology: ["Flask", "ReactJs", "Shadcn UI", "Prisma", "Postgre SQL"],
   },
@@ -70,7 +78,7 @@ export let ProjectModelFrReversed: Array<Model> = [
     description:
       "Open Myst est une plateforme de visualisation 3D qui rassemble les données les plus fiables disponibles sur la vie de Jésus.",
     longDescription:
-      "OpenMyst est une application immersive de visualisation cartographique 3D construite avec Next.js, Mapbox GL et Firebase. Elle rassemble et structure des données historiques et géographiques complexes pour offrir une exploration interactive temporelle et spatiale. Grâce à l'intégration de la 3D, les utilisateurs peuvent suivre des itinéraires historiques et consulter des contextes détaillés.",
+      "Sur OpenMyst, j'ai intégré et personnalisé une carte 3D avec Mapbox afin de rendre explorables les lieux et itinéraires associés à l'époque de Jésus. La carte met en évidence les différences entre les sites archéologiques visibles et leur contexte historique. J'ai également ajouté un modèle 3D reconstitué de la ville de Jérusalem et de ses temples de l'époque, ainsi qu'une interface d'arbre généalogique en 3D représentant Jésus et ses compagnons. L'application rassemble ces expériences autour de données historiques et géographiques consultables de manière interactive.",
     date: "Mai 2024 - Décembre 2024",
     technology: ["NextJS", "ReactJs", "Shadcn UI", "Firebase", "Mapbox"],
   },
@@ -83,6 +91,8 @@ export let ProjectModelFrReversed: Array<Model> = [
     link: "",
     description:
       "Didache est une application de chat immersive et multi-utilisateurs alimentée par l'IA qui explore les Pères de l'Église, les personnalités chrétiennes, les conciles, les événements chrétiens.",
+    longDescription:
+      "Pour Didache, j'ai contribué à la collecte et à l'organisation d'informations sur les Pères de l'Église catholique, les conciles et l'histoire de l'Église. Ces contenus sont exploités dans un système de génération augmentée par récupération (RAG), qui alimente une interface de chat permettant d'interroger l'IA sur les personnages historiques et les événements. Une frise chronologique présentée en haut de l'interface aide à situer les récits dans le temps.",
     date: "Janvier 2025 - Février 2025",
     technology: ["NextJS", "ReactJs", "Shadcn UI", "Firebase", "Mapbox"],
   },
@@ -95,6 +105,8 @@ export let ProjectModelFrReversed: Array<Model> = [
     link: "",
     description:
       "Riah market est une plateforme de marché NFT alimentée par l'IA, permettant aux utilisateurs d'explorer et d'acheter des œuvres d'art numériques uniques.",
+    longDescription:
+      "Sur Riah Market, j'ai ajouté un flux de création d'images à partir de l'API Stable Diffusion, puis leur conversion en NFT. Les créations peuvent être mises en vente et présentées sur la plateforme afin que les utilisateurs puissent les découvrir. J'ai également travaillé sur la connexion de l'application à la plateforme Alchemy pour ses interactions avec l'écosystème blockchain.",
     date: "Mai 2025 - Juin 2025",
     technology: [
       "Next.js",
@@ -114,6 +126,8 @@ export let ProjectModelFrReversed: Array<Model> = [
     link: "",
     description:
       "Développement et intégration du site vitrine de Web Compagnie France, filiale de l'agence d'origine mauricienne, marquant son implantation sur le marché français.",
+    longDescription:
+      "Ce projet porte sur le développement et l'intégration du site vitrine de Web Compagnie France. Le site présente l'agence et accompagne son implantation sur le marché français, en mettant en valeur son identité et ses activités.",
     date: "Juillet 2025 - Août 2025",
     technology: ["Next.js", "React.js", "Shadcn UI", "Drupal"],
   },
@@ -126,6 +140,8 @@ export let ProjectModelFrReversed: Array<Model> = [
     link: "",
     description:
       "Développement et intégration du site vitrine de Aetheris LTD et DNA qui offres des service de gestion ERP et configuration des modules Odoo au sein des entreprise B2B. Cette application se relie avec le CRM Odoo pour dinamyser ses conténune",
+    longDescription:
+      "J'ai participé au développement et à l'intégration du site vitrine d'Aetheris LTD et DNA, qui présentent leurs services de gestion ERP et de configuration de modules Odoo pour les entreprises B2B. Le site est relié au CRM Odoo afin d'alimenter et de mettre à jour son contenu.",
     date: "Décembre 2025 - Juin 2026",
     technology: ["Next.js", "React.js", "Shadcn UI", "Odoo"],
   },
@@ -205,8 +221,35 @@ export let ProjectModelFrReversed: Array<Model> = [
     link: "",
     description:
       "Landing page et portfolio du studio Digital Studio, mettant en avant le travail d'un cameraman et réalisateur à travers une présentation élégante de ses prestations, projets et réalisations.",
+    longDescription:
+      "Ce site vitrine présente Digital Studio, un studio de caméra et de réalisation. Il met en avant ses prestations ainsi que ses projets et réalisations dans un portfolio conçu pour valoriser son travail.",
     date: "Juin 2026 - Août 2026",
     technology: ["Next.js", "React.js", "Shadcn UI", "Tailwind CSS"],
+  },
+  {
+    id: 14,
+    href: "https://github.com/Herman-Riah19/riah_code",
+    title: "Riah Code",
+    type: "Application IA",
+    img: "/assets/image/riah-code.png",
+    link: "https://github.com/Herman-Riah19/riah_code",
+    description:
+      "Plateforme expérimentale pour collecter et préparer des corpus, entraîner des tokenizers BPE et des modèles Transformer, puis tester leur inférence via une API Flask et un tableau de bord React.",
+    longDescription:
+      "Riah Code réunit la préparation de corpus textuels (collecte, nettoyage, déduplication et génération de shards), l'entraînement de tokenizers BPE et de modèles Transformer, ainsi que l'inférence et le chat REST/WebSocket. La plateforme expose une API de complétion compatible OpenAI, un tableau de bord React pour gérer les corpus et les entraînements, et une observabilité Prometheus/Grafana. Le projet est en développement actif.",
+    date: "En cours",
+    technology: [
+      "Python",
+      "Flask",
+      "PyTorch",
+      "Transformers",
+      "React 19",
+      "TypeScript",
+      "SQLite",
+      "Docker",
+      "Prometheus",
+      "Grafana",
+    ],
   },
 ];
 
@@ -220,6 +263,8 @@ export const ProjectModelEnReversed: Array<Model> = [
     link: "https://github.com/Herman-Riah19/TryInc",
     description:
       "This application is a social network designed for digital illustrators and AI image generators, showcasing their talent.",
+    longDescription:
+      "TryInk is a social network for artists and image creators. Members can publish their work, discover other artists, and interact with posts by liking them. Artists can also build a portfolio to bring together and showcase their work on the platform.",
     date: "September 2022 - May 2023",
     technology: ["AdonisJS", "ReactJS", "MaterialUI", "Sqlite"],
   },
@@ -232,6 +277,8 @@ export const ProjectModelEnReversed: Array<Model> = [
     link: "",
     description:
       "A landing page for a company that aims to provide an efficient and optimized platform for the company to manage its services, attract new clients, and improve its development process.",
+    longDescription:
+      "This project focuses on designing and integrating Webmaster's landing page. It introduces the company and its services through a web interface intended to make those services easier to discover and support the company's online presence.",
     date: "August 2024",
     technology: ["Next JS", "ReactJS", "Shadcn UI", "Tailwind"],
   },
@@ -244,6 +291,8 @@ export const ProjectModelEnReversed: Array<Model> = [
     link: "",
     description:
       "This is a web application for buying/transferring plans and also for transferring money using Mobile Money.",
+    longDescription:
+      "For Jupiter, I developed a USSD-calling pipeline to automate operations initiated from the application. It supports payments and transfers through Mobile Money, including Canal+ and Jirama subscriptions, mobile plan purchases, and money transfers.",
     date: "July 2023 - August 2023",
     technology: ["Flask", "ReactJs", "MaterialUI", "Firebase"],
   },
@@ -256,6 +305,8 @@ export const ProjectModelEnReversed: Array<Model> = [
     link: "",
     description:
       "This is a web application that allows you to generate images and also modify certain images using an AI generation system.",
+    longDescription:
+      "Image Upscaler is a web application for generating and editing images with artificial intelligence. It provides an interface for submitting an image or a prompt and receiving an AI-generated or edited result.",
     date: "March 2024 - May 2024",
     technology: ["Flask", "ReactJs", "Shadcn UI", "Prisma", "Postgre SQL"],
   },
@@ -268,6 +319,8 @@ export const ProjectModelEnReversed: Array<Model> = [
     link: "",
     description:
       "Open Myst is a 3D visualization platform that brings together the most reliable data available on the life of Jesus.",
+    longDescription:
+      "On OpenMyst, I integrated and customized a 3D Mapbox map to explore locations and routes associated with the time of Jesus. The map highlights differences between visible archaeological sites and their historical context. I also added a reconstructed 3D model of Jerusalem and temples from that period, along with a 3D family-tree interface representing Jesus and his companions. These features bring historical and geographical information together in an interactive experience.",
     date: "May 2024 - December 2024",
     technology: ["NextJS", "ReactJs", "Shadcn UI", "Firebase", "Mapbox"],
   },
@@ -280,6 +333,8 @@ export const ProjectModelEnReversed: Array<Model> = [
     link: "",
     description:
       "Didache is an immersive, multi-user chat application powered by AI that explores the Church Fathers, Christian figures, councils, and Christian events.",
+    longDescription:
+      "For Didache, I contributed to collecting and organizing information about the Catholic Church Fathers, councils, and Church history. This material is used in a retrieval-augmented generation (RAG) system that powers a chat interface for asking the AI about historical figures and events. A timeline at the top of the interface helps place these stories in historical context.",
     date: "January 2025 - February 2025",
     technology: ["NextJS", "ReactJs", "Shadcn UI", "Firebase", "Mapbox"],
   },
@@ -292,6 +347,8 @@ export const ProjectModelEnReversed: Array<Model> = [
     link: "",
     description:
       "Riah market is an AI-powered NFT marketplace platform, allowing users to explore and purchase unique digital artworks.",
+    longDescription:
+      "For Riah Market, I added an image-generation workflow using the Stable Diffusion API, followed by conversion of the images into NFTs. These creations can be listed for sale and displayed on the platform for users to discover. I also worked on connecting the application to the Alchemy platform for its blockchain ecosystem interactions.",
     date: "May 2025 - June 2025",
     technology: [
       "Next.js",
@@ -311,6 +368,8 @@ export const ProjectModelEnReversed: Array<Model> = [
     link: "",
     description:
       "Development and integration of the showcase website for Web Compagnie France, a subsidiary of the original Mauritius-based agency, marking its entry into the French market.",
+    longDescription:
+      "This project covers the development and integration of the Web Compagnie France showcase website. It presents the agency and supports its entry into the French market by highlighting its identity and activities.",
     date: "July 2025 - August 2025",
     technology: ["Next.js", "React.js", "Shadcn UI", "Drupal"],
   },
@@ -323,6 +382,8 @@ export const ProjectModelEnReversed: Array<Model> = [
     link: "",
     description:
       "Development and integration of the Aetheris LTD and DNA showcase website, which offers ERP management services and Odoo module configuration for B2B companies. The application is connected to the Odoo CRM to dynamically manage and update its content.",
+    longDescription:
+      "I contributed to the development and integration of the Aetheris LTD and DNA showcase website, presenting their ERP management and Odoo module configuration services for B2B companies. The website connects to Odoo CRM to provide and update its content.",
     date: "December 2025 - June 2026",
     technology: ["Next.js", "React.js", "Shadcn UI", "Odoo"],
   },
@@ -395,10 +456,38 @@ export const ProjectModelEnReversed: Array<Model> = [
     link: "",
     description:
       "Landing page and portfolio for Digital Studio, showcasing the work of a cameraman and director through an elegant presentation of services, projects, and productions.",
+    longDescription:
+      "This showcase website presents Digital Studio, a camera and filmmaking studio. It highlights the studio's services, projects, and productions in a portfolio designed to showcase its work.",
     date: "June 2026 - August 2026",
     technology: ["Next.js", "React.js", "Shadcn UI", "Tailwind CSS"],
+  },
+  {
+    id: 14,
+    href: "https://github.com/Herman-Riah19/riah_code",
+    title: "Riah Code",
+    type: "AI Application",
+    img: "/assets/image/riah-code.png",
+    link: "https://github.com/Herman-Riah19/riah_code",
+    description:
+      "An experimental platform for collecting and preparing text corpora, training BPE tokenizers and Transformer models, and testing inference through a Flask API and React dashboard.",
+    longDescription:
+      "Riah Code brings together text corpus preparation (collection, cleaning, deduplication, and shard generation), BPE tokenizer and Transformer model training, and REST/WebSocket chat inference. It provides an OpenAI-compatible chat completions API, a React dashboard for corpus and training workflows, and Prometheus/Grafana observability. The project is under active development.",
+    date: "In development",
+    technology: [
+      "Python",
+      "Flask",
+      "PyTorch",
+      "Transformers",
+      "React 19",
+      "TypeScript",
+      "SQLite",
+      "Docker",
+      "Prometheus",
+      "Grafana",
+    ],
   },
 ];
 
 export const ProjectModelFr: Array<Model> = [...ProjectModelFrReversed].reverse();
 export const ProjectModelEn: Array<Model> = [...ProjectModelEnReversed].reverse();
+export const featuredProjectIds = [12, 14, 5] as const;

@@ -7,7 +7,6 @@ import {
   Code2,
   Server,
   Cloud,
-  Terminal as TerminalIcon,
   ArrowUpRight,
   Pause,
   Play,
@@ -24,6 +23,7 @@ import {
   type ServicePreviewData,
 } from "@/components/container/service-preview-panels";
 import { cn } from "@/lib/utils";
+import { SectionHeading } from "@/components/container/section-heading";
 
 const SERVICE_ROTATION_DELAY = 7000;
 
@@ -240,28 +240,14 @@ export const ServicesSection = () => {
     >
       <div className="mx-auto flex min-h-[calc(100svh+4rem)] max-w-[90rem] flex-col justify-center px-4 py-4 md:px-8 md:py-6 lg:px-12 lg:py-8">
         <BlurFade delay={BLUR_FADE_DELAY * 3} visibleByDefault={safeMotion}>
-          <div className="flex flex-col space-y-3 max-w-3xl mb-12">
-            <div className="flex items-center gap-2 text-xs uppercase text-muted-foreground tracking-widest">
-              <TerminalIcon
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5 text-primary"
-                />
-                <span>03 // {t("Title")}</span>
-            </div>
-           <h2
-              className="text-balance font-serif text-2xl leading-tight tracking-tight text-foreground sm:text-3xl"
-              data-testid="features-checkout"
-            >
-              {t("Checkout")}
-            </h2>
-            <span className="block h-1 w-14 rounded-full bg-primary/80" />
-            <p
-              className="font-sans text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl"
-              data-testid="features-description"
-            >
-              {t("Description")}
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow={`03 // ${t("Title")}`}
+            title={t("Checkout")}
+            description={t("Description")}
+            titleTestId="features-checkout"
+            descriptionTestId="features-description"
+            className="mb-12"
+          />
         </BlurFade>
 
         <BlurFade
