@@ -51,7 +51,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         >
           {project.img && (
             <div className="relative w-full border-b border-border bg-background p-2">
-              <div className="relative h-56 w-full overflow-hidden rounded-lg border border-border sm:h-72">
+              <div className="relative h-56 w-full overflow-hidden rounded-lg border border-border sm:h-[50vh]">
                 <Image
                   src={project.img}
                   alt={project.title}

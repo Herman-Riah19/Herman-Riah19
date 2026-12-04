@@ -1,18 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
-  <defs>
-    <linearGradient id="gold" x1="103" y1="102" x2="412" y2="411" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F2C878"/>
-      <stop offset="1" stop-color="#D7962F"/>
-    </linearGradient>
-    <linearGradient id="shine" x1="159" y1="134" x2="353" y2="385" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFF1CE"/>
-      <stop offset="1" stop-color="#E9AE4D"/>
-    </linearGradient>
-  </defs>
-  <rect x="28" y="28" width="456" height="456" rx="128" fill="#111318"/>
-  <rect x="29" y="29" width="454" height="454" rx="127" stroke="url(#gold)" stroke-opacity=".72" stroke-width="2"/>
-  <path d="m164 182-58 74 58 74" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round" stroke-width="22"/>
-  <path d="m348 182 58 74-58 74" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round" stroke-width="22"/>
-  <path d="M209 350V164h59c43 0 68 23 68 59 0 25-13 43-36 52l47 75h-49l-39-67h-7v67h-43Zm43-103h14c17 0 26-8 26-23s-9-23-26-23h-14v46Z" fill="url(#shine)"/>
-  <circle cx="382" cy="130" r="13" fill="#F2C878"/>
+  <circle cx="256" cy="256" r="228" fill="#0D0F12"/>
+  <circle cx="256" cy="256" r="227" stroke="#E5A83B" stroke-opacity=".62" stroke-width="2"/>
+  <text
+    x="256"
+    y="322"
+    fill="#E5A83B"
+    font-family="Chakra Petch, sans-serif"
+    font-size="198"
+    font-weight="500"
+    letter-spacing="-16"
+    text-anchor="middle"
+  >RH</text>
 </svg>
