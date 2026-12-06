@@ -12,9 +12,7 @@ import {
   Linkedin,
   MapPin,
   Terminal,
-  Bot,
-  Sparkles,
-  Activity,
+  Bot
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import BlurFade from "@/components/container/blur-fade";

@@ -30,8 +30,8 @@ ul {
     --card-foreground: 210 20% 98%;
     --popover: 220 16% 14%;
     --popover-foreground: 210 20% 98%;
-    --primary: 38 75% 58%;           /* Accents dorés / ambre comme le texte japonais */
-    --primary-foreground: 220 20% 8%;
+    --primary: 175 100% 29%;
+    --primary-foreground: 223 16% 91%;
     --secondary: 217 19% 18%;
     --secondary-foreground: 210 20% 98%;
     --muted: 217 19% 18%;
@@ -54,8 +54,8 @@ ul {
     --card-foreground: 210 15% 95%;
     --popover: 222 18% 11%;
     --popover-foreground: 210 15% 95%;
-    --primary: 38 80% 55%;           /* Couleur dorée / ambre (#e5a83b) */
-    --primary-foreground: 222 20% 7%;
+    --primary: 175 100% 29%;
+    --primary-foreground: 223 16% 91%;
     --secondary: 217 16% 16%;        /* Éléments secondaires / boutons sombres */
     --secondary-foreground: 210 15% 90%;
     --muted: 217 16% 16%;
