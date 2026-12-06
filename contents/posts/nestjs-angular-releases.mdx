@@ -20,17 +20,115 @@ Les packages principaux de NestJS sont désormais publiés en **ESM**. Une appli
 
 Avant de mettre à niveau, vérifiez la version de Node utilisée localement, dans les conteneurs et dans l'intégration continue. Une application qui fonctionne sur le poste d'un développeur peut échouer au déploiement si son serveur utilise une version trop ancienne.
 
+```bash
+# 1. Mettre à jour la CLI (elle embarque la commande de migration)
+npm i -g @nestjs/cli@latest
+
+# 2. Examiner les changements sans toucher aux fichiers
+nest upgrade --dry-run
+
+# 3. Appliquer la migration
+nest upgrade
+```
+
+`nest upgrade` aligne les packages `@nestjs/*` sur la v12 et applique les changements mécaniques. Il ne bascule **pas** votre projet vers ESM, Vitest ou oxlint : ce sont les défauts des nouveaux projets, pas une migration forcée.
+
 ### Validation avec Standard Schema
 
 Les décorateurs de paramètres comme `@Body()`, `@Query()` et `@Param()` peuvent utiliser des schémas compatibles avec **Standard Schema**. Cela permet de réutiliser les schémas de bibliothèques comme Zod, Valibot ou ArkType pour valider les entrées, sans imposer l'abandon de `class-validator`.
 
 NestJS propose aussi un intercepteur de sérialisation compatible avec ces schémas. La validation des entrées et la forme des réponses peuvent donc s'appuyer sur le même contrat lorsque le projet le justifie.
 
+```ts
+// users.schema.ts
+import { z } from 'zod';
+
+export const createUserSchema = z.object({
+  email: z.email(),
+  name: z.string().min(2),
+});
+```
+
+```ts
+@Post()
+create(@Body({ schema: createUserSchema }) body: CreateUserDto) {
+  return this.usersService.create(body);
+}
+
+@Get(':id')
+findOne(@Param('id', { schema: z.coerce.number().int().positive() }) id: number) {
+  return this.usersService.findOne(id);
+}
+```
+
+Les décorateurs n'attachent que des métadonnées : il faut enregistrer le pipe pour que la validation s'exécute.
+
+```ts
+app.useGlobalPipes(new StandardSchemaValidationPipe());
+```
+
+Côté sortie, le même schéma peut décrire la forme de la réponse :
+
+```ts
+@UseInterceptors(StandardSchemaSerializerInterceptor)
+@SerializeOptions({ schema: userResponseSchema })
+@Get(':id')
+findOne(@Param('id') id: string) {
+  return this.usersService.findOne(id);
+}
+```
+
+Le flux d'une requête NestJS devient alors :
+
+```flow
+title: Flux d'une requête NestJS
+lane client: Client | HTTP
+lane app: NestJS | controllers · providers
+
+node req start client 1 : HTTP request
+node controller step app 1 : Controller | @Body({ schema })
+node pipe decision app 2 : ValidationPipe
+node bad error client 2 : 400 | Bad Request
+node service step app 3 : Service
+node repo step app 4 : Repository
+node postgres db app 5 : PostgreSQL
+
+req -> controller
+controller -> pipe
+pipe -> bad : non
+pipe -> service : oui
+service -> repo
+repo -> postgres
+```
+
 ### Observabilité et CLI
 
 Le SDK optionnel `@nestjs/observe` s'intègre au cycle de vie NestJS pour instrumenter les requêtes, les erreurs, les tâches et les traces. Cette approche donne des informations liées aux contrôleurs et aux providers, plutôt qu'uniquement aux requêtes HTTP.
 
+```ts
+export const { ObserveModule, ObserveInstrument } = createObserveModule();
+
+const app = await NestFactory.create(AppModule, {
+  instrument: ObserveInstrument,
+});
+```
+
 La CLI a également évolué : les nouveaux projets peuvent adopter des outils comme Rspack, Vitest ou oxlint. Il ne faut toutefois pas supposer qu'une mise à niveau transforme automatiquement un ancien dépôt. Les changements de bundler, de testeur ou de lint doivent être évalués séparément.
+
+Deux options récentes aident au diagnostic : la détection des routes en conflit et les codes d'erreur stables côté client.
+
+```ts
+const app = await NestFactory.create(AppModule, {
+  routeConflictPolicy: { duplicate: 'error', shadow: 'warn' },
+  routeResolutionStrategy: 'specificity',
+});
+```
+
+```ts
+throw new BadRequestException('Password is too weak', {
+  errorCode: 'WEAK_PASSWORD',
+});
+```
 
 ### Ce qu'apporte NestJS 12.6.3
 
@@ -52,11 +150,113 @@ Angular 22 utilise `OnPush` par défaut pour les composants. Cette stratégie li
 
 Pour une application existante, relisez les composants qui reposent sur la mutation d'objets ou sur des mises à jour implicites. Les migrations peuvent ajouter explicitement `Eager` lorsqu'un composant doit conserver l'ancien comportement, mais il reste important de tester les interactions et les changements d'état après la mise à niveau.
 
+Un composant à signaux, sans `changeDetection` explicite :
+
+```ts
+import { Component, computed, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-counter',
+  template: `
+    <p>{{ count() }} vues — {{ label() }}</p>
+    <button (click)="increment()">+1</button>
+  `,
+})
+export class CounterComponent {
+  readonly count = signal(0);
+  readonly label = computed(() =>
+    this.count() > 10 ? 'populaire' : 'nouveau',
+  );
+
+  increment() {
+    this.count.update((value) => value + 1);
+  }
+}
+```
+
+Avec Angular 22, `OnPush` est la stratégie par défaut : ce composant n'a pas besoin de la déclarer pour bénéficier d'une détection ciblée.
+
 ### Signal Forms passent dans l'API publique
 
 Les formulaires basés sur les signaux progressent vers une API publique stable. Angular 22 améliore notamment la validation asynchrone, avec des possibilités de temporisation pour éviter de lancer une validation à chaque frappe.
 
 Cela ouvre une voie intéressante pour construire des formulaires réactifs et limiter le code de synchronisation, mais les projets existants peuvent continuer à utiliser les formulaires réactifs classiques. Une migration n'est pas obligatoire.
+
+```ts
+import { Component, signal } from '@angular/core';
+import { email, form, FormField, required, submit } from '@angular/forms/signals';
+
+interface LoginData {
+  email: string;
+  password: string;
+}
+
+@Component({
+  selector: 'app-login',
+  templateUrl: 'app.html',
+  imports: [FormField],
+})
+export class LoginComponent {
+  loginModel = signal<LoginData>({ email: '', password: '' });
+
+  loginForm = form(this.loginModel, (schemaPath) => {
+    required(schemaPath.email, { message: "L'email est requis" });
+    email(schemaPath.email, { message: "Format d'email invalide" });
+    required(schemaPath.password, { message: 'Le mot de passe est requis' });
+  });
+
+  onSubmit(event: Event) {
+    event.preventDefault();
+    submit(this.loginForm, {
+      action: async () => {
+        await this.auth.login(this.loginModel());
+      },
+    });
+  }
+}
+```
+
+```html
+<form (submit)="onSubmit($event)">
+  <label>
+    Email
+    <input type="email" [formField]="loginForm.email" />
+  </label>
+
+  @if (loginForm.email().touched() && loginForm.email().invalid()) {
+    <ul>
+      @for (error of loginForm.email().errors(); track error) {
+        <li>{{ error.message }}</li>
+      }
+    </ul>
+  }
+
+  <button type="submit" [disabled]="loginForm().invalid()">
+    Se connecter
+  </button>
+</form>
+```
+
+Le parcours des données repose sur un seul flux réactif :
+
+```flow
+title: Flux réactif Angular
+lane view: View | template · SSR
+lane state: Reactive state | signals
+
+node input start view 1 : événement utilisateur | input
+node model step state 1 : loginModel | signal
+node rules step state 2 : validation | required · email
+node field step state 3 : état du champ | valid · invalid · touched
+node template step view 4 : template | OnPush par défaut
+node ssr end view 5 : rendu SSR + hydratation
+
+input -> model
+model -> rules
+rules -> field
+field -> template
+template -> ssr
+```
 
 ### Correctifs de la version 22.3.2
 
@@ -71,6 +271,15 @@ La préversion **22.4.0-next.0** permet d'explorer les changements à venir. Pou
 3. Pour NestJS, lancez d'abord la commande de migration en mode simulation et relisez les changements proposés.
 4. Pour Angular, suivez le guide de mise à jour officiel et vérifiez les composants concernés par `OnPush`.
 5. Lancez les tests, le build et les parcours principaux avant de déployer.
+
+```bash
+# NestJS
+npm i -g @nestjs/cli@latest
+nest upgrade --dry-run
+
+# Angular (branche stable)
+ng update @angular/core@22 @angular/cli@22
+```
 
 ## En résumé
 

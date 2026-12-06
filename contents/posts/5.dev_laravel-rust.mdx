@@ -1,111 +1,455 @@
 ---
-title: "Laravel et Rust : réunir productivité et performance"
-description: "Comment Laravel et Rust peuvent se compléter dans une architecture, avec leurs avantages, leurs compromis et une approche progressive pour les faire collaborer."
+title: "Laravel Rust : le framework Laravel réécrit en Rust"
+description: "Laravel Rust arrive en beta : routing, validation typée, modèles, queues, workflows durables, mail, broadcasting et Inertia, en Rust idiomatique sur Axum et Tokio."
 created_at: "2026-12-03"
-display_order: 6
+display_order: 3
 banner_url: "/assets/blog/laravel-rust.svg"
 ---
 
-# Laravel et Rust : réunir productivité et performance
+# Laravel Rust : le framework Laravel réécrit en Rust
 
-Laravel et Rust sont deux technologies conçues avec des priorités différentes. **Laravel** permet de développer rapidement des applications web et des API en PHP grâce à son écosystème et à ses conventions. **Rust** met l'accent sur les performances et la sécurité mémoire, avec un typage strict et une gestion explicite de la concurrence.
+Le 1er décembre 2026, Taylor Otwell a annoncé la première beta de **Laravel Rust**. Il ne s'agit pas d'un projet Laravel développé en PHP qui appellerait quelques bibliothèques Rust, ni d'un simple portage ligne par ligne : c'est le framework Laravel repensé en **Rust idiomatique**, avec la même philosophie full-stack, mais sur une base technique différente, pensée pour la performance et pour le développement assisté par agents IA.
 
-Il ne s'agit pas forcément de choisir l'un contre l'autre. Dans certains projets, Laravel peut porter l'application principale et Rust prendre en charge une partie isolée qui bénéficie réellement de ses caractéristiques. Cette combinaison apporte des possibilités, mais aussi des coûts qu'il faut évaluer.
+Laravel Rust se présente comme proche de la parité fonctionnelle avec Laravel PHP. Les derniers écarts doivent être comblés dans les semaines qui suivent la beta. Le framework embarque aussi des *agent skills* dès la création d'un projet, afin de guider les agents de codage vers du code Laravel Rust idiomatique et testé.
 
-## Le rôle de Laravel
+## Laravel, mais pas en PHP
 
-Laravel convient bien à la logique d'application web : routes, authentification, validation des données, accès à la base de données, notifications, tâches en arrière-plan et intégrations avec d'autres services.
+L'objectif annoncé est de retrouver l'expérience Laravel : conventions, batteries incluses, productivité, mais dans un tout autre runtime. On y trouve le routing, les middlewares, les sessions, l'authentification, les modèles de base de données, les queues, le mail, les workflows, le broadcasting, les helpers de test, le stockage de fichiers, l'ordonnancement de tâches, les commandes console et le développement de packages.
 
-Il offre une base productive pour construire des fonctionnalités métier. Les équipes PHP peuvent s'appuyer sur un écosystème mature, sur les conventions du framework et sur des outils connus pour maintenir l'application.
+Le framework est construit de bout en bout sur **Axum** et **Tokio**. Toute la pile est asynchrone : handlers HTTP, middlewares, requêtes base de données, client HTTP, Redis, queues, S3, SQS et WebSockets sont non bloquants. Les opérations bloquantes, comme le hachage de mot de passe avec bcrypt ou les lectures disque locales, sont déléguées au pool de threads bloquants de Tokio.
 
-## Le rôle de Rust
+Cette architecture change la manière dont on raisonne sur la charge. Quand une requête attend une requête SQL lente, un webhook tiers ou un appel à une API d'IA, les threads continuent de servir les autres requêtes, les tâches de fond et les jobs de queue.
 
-Rust est pertinent pour des composants où les performances, le contrôle des ressources ou la concurrence sont des contraintes importantes. On peut par exemple l'envisager pour :
+## Performance et typage fort
 
-- un traitement de données coûteux en CPU ;
-- un moteur de calcul ou une transformation de fichiers ;
-- un service à faible latence ;
-- un outil en ligne de commande ou un worker spécialisé.
+Dans les benchmarks internes publiés par Laravel sur Laravel Cloud, Laravel Rust serait environ **18 fois plus rapide** que Laravel PHP, avec une consommation CPU et mémoire nettement inférieure. Ces chiffres viennent de l'éditeur et portent sur ses propres scénarios : ils donnent un ordre de grandeur, pas une garantie pour toutes les applications.
 
-Rust ne rend pas automatiquement un système plus rapide. Il apporte surtout davantage de contrôle, en échange d'une courbe d'apprentissage et d'un développement souvent plus explicite.
+Le vrai apport du langage se situe ailleurs : le système de types de Rust permet de vérifier à la compilation des éléments qui sont habituellement contrôlés à l'exécution ou par des tests. Les noms de colonnes, les relations, les entrées de formulaire validées, les contrôles d'autorisation et les valeurs secrètes peuvent être vérifiés avant même que le code n'arrive en production.
 
-## Une architecture possible
+## Routing et handlers
 
-Une façon pragmatique de les faire collaborer est de conserver Laravel comme application principale et d'extraire un traitement précis dans un service Rust. Laravel gère la requête, les règles métier et les données persistantes ; il transmet ensuite au composant Rust uniquement le travail spécialisé.
+Les routes se déclarent dans `src/routes/web.rs` et `src/routes/api.rs`. On peut commencer avec des closures inline, utiliser le *route model binding* pour charger automatiquement un enregistrement à partir d'un segment d'URL, puis déplacer les endpoints plus volumineux dans des modules de handlers sous `src/http/handlers/`.
 
-```text
-Navigateur
-    |
-    v
-Application Laravel
-    |-- Authentification et règles métier
-    |-- Base de données
-    |-- Mise en file des traitements longs
-    |
-    v
-Service ou worker Rust
-    |-- Calcul intensif / traitement spécialisé
-    |
-    v
-Résultat renvoyé à Laravel
+Une requête sur `/users/42` charge l'utilisateur correspondant et le passe à la route, ou renvoie une réponse `404` s'il n'existe pas. Les URL peuvent être générées à partir des fonctions de handler avec des macros comme `route!(posts::show, &post)` et `redirect!(posts::show, &post)`. Renommer un chemin ne laisse donc pas traîner d'URL en chaîne de caractères : le lien est vérifié à la compilation.
+
+Voici le fichier de routes d'une petite application :
+
+```rust
+// src/routes/web.rs
+use laravel::prelude::*;
+
+use crate::http::handlers::posts;
+use crate::models::User;
+
+pub fn routes(route: &mut Router) {
+    route.get("/greeting", async || "Hello World");
+
+    // Route model binding : `user` est chargé depuis l'URL, ou 404.
+    route.get("/users/{user}", async |user: User| user.name);
+
+    route.get("/posts", posts::index);
+    route.get("/posts/{post}", posts::show);
+    route.post("/posts", posts::store);
+}
 ```
 
-La communication peut se faire par HTTP ou par une file de messages, selon les besoins. Une API HTTP est souvent plus simple pour commencer. Une file convient mieux à un travail asynchrone ou long qui ne doit pas bloquer la requête de l'utilisateur.
+Le trajet d'une requête reste linéaire et lisible :
 
-Par exemple, une commande Laravel peut envoyer un travail à une queue, puis un worker Rust traiter les données et publier le résultat. Il faut alors définir clairement le format des messages, la gestion des erreurs, les tentatives et la manière de suivre l'état du traitement.
+```flow
+title: Cycle d'une requête
+lane client: Client | HTTP
+lane app: Application | Axum · Laravel
+lane data: Data | PostgreSQL
 
-## Les avantages de cette combinaison
+node req start client 1 : GET /posts/42
+node router step app 1 : Router | route.get("/posts/{post}")
+node middleware step app 2 : Middleware | auth · sessions
+node handler step app 3 : Handler | typed input
+node model db data 4 : Post | SELECT … WHERE id = $1
+node redirect end app 5 : 303 | redirect!(show, &post)
 
-### Garder Laravel au centre du produit
+req -> router
+router -> middleware
+middleware -> handler
+handler -> model : load
+model -> redirect
+```
 
-Il n'est pas nécessaire de réécrire toute une application pour introduire Rust. Laravel peut conserver les responsabilités qu'il gère déjà bien, tandis qu'un composant isolé est écrit dans un langage mieux adapté à un besoin précis.
+## Validation typée et structs de formulaire
 
-### Optimiser seulement les points coûteux
+Les payloads JSON et les formulaires entrants sont décrits par des structs Rust annotés avec `#[laravel::input]` et des règles de champ via `#[validate(...)]`. L'option `fills = Post` transforme le struct en *fill struct* pour un modèle `Post`.
 
-Il est souvent plus raisonnable de mesurer d'abord l'application, puis d'extraire un goulot d'étranglement confirmé, plutôt que de réécrire préventivement des fonctionnalités entières. Cette approche limite le risque et permet de comparer les résultats.
+Plusieurs garanties sont portées directement par les types :
 
-### Déployer les responsabilités séparément
+- **Autorisation explicite** : chaque struct d'entrée doit déclarer qui peut l'envoyer (`anyone`, `authenticated` ou une fonction `authorize` personnalisée), sinon le code ne compile pas.
+- **Validation avant le handler** : le handler ne s'exécute qu'une fois la requête conforme au struct et à toutes les règles. En cas d'échec, les navigateurs sont redirigés vers le formulaire avec les erreurs, et les clients API reçoivent une réponse `422`.
+- **Pas de mass assignment accidentel** : `..input` ne remplit que les colonnes déclarées sur le struct, les champs supplémentaires envoyés par un client sont ignorés.
+- **Mises à jour partielles et secrets masqués** : `Sometimes<T>` distingue un champ absent d'un `null` explicite sur les formulaires `PATCH` et Inertia ; les types `Password` et `PasswordHash` empêchent les mots de passe en clair d'apparaître dans les logs et les hash d'être sérialisés par erreur.
 
-Un worker Rust peut être dimensionné et déployé indépendamment du serveur web Laravel. Cette séparation peut être utile si la charge CPU est différente de la charge des requêtes HTTP.
+Un struct d'entrée et son handler complet ressemblent à ceci :
 
-## Les inconvénients à ne pas sous-estimer
+```rust
+// src/http/handlers/posts.rs
+use laravel::model::create;
+use laravel::prelude::*;
 
-### Deux chaînes d'outils à maintenir
+use crate::models::{Post, User};
 
-L'équipe doit gérer l'environnement PHP et celui de Rust, les dépendances, les compilations, les images de conteneur et les pipelines de déploiement. Il faut aussi s'assurer que les développeurs savent diagnostiquer les deux côtés.
+#[laravel::input(fills = Post)]
+#[validate(authenticated)]
+pub struct StorePost {
+    #[validate(required, max_length = 255, unique(Post::title))]
+    pub title: String,
+    #[validate(required)]
+    pub body: String,
+}
 
-### Une frontière de communication à concevoir
+pub async fn store(
+    Authenticated(user): Authenticated<User>,
+    Valid(input): Valid<StorePost>,
+) -> laravel::Result<Redirect> {
+    let post = create!(Post { user: &user, ..input }).await?;
 
-Une communication entre deux services introduit des délais réseau, des erreurs et des contrats de données. Il faut décider des formats, des versions, des délais d'attente et des comportements en cas d'indisponibilité.
+    Ok(redirect!(show, &post))
+}
+```
 
-### Une complexité opérationnelle supplémentaire
+Le framework enchaîne les étapes dans cet ordre, avant même d'exécuter `store` :
 
-Un service de plus signifie davantage de journaux, de métriques, de déploiements et de surveillance. Si le besoin de performance est faible, cette complexité peut coûter plus cher que le gain obtenu.
+```flow
+title: Validation avant le handler
+lane client: Client | HTTP
+lane app: Application | Laravel Rust
 
-### La sécurité et la validation restent nécessaires
+node req start client 1 : POST /posts | title · body
+node storepost step app 1 : StorePost | #[laravel::input]
+node authorized step app 2 : Authenticated<User> | garde d'authentification
+node valid decision app 3 : champs valides ?
+node invalid error client 3 : 422 | JSON / formulaire
+node store step app 4 : store() | Valid<StorePost>
+node insert db app 5 : posts | INSERT
+node done end client 5 : 303 | redirect!(show, &post)
 
-Le code Rust ne remplace pas la validation métier dans Laravel ni les contrôles d'accès. Il faut authentifier les échanges entre services, limiter les données transmises et gérer explicitement les erreurs.
+req -> storepost
+storepost -> authorized
+authorized -> valid
+valid -> invalid : non
+valid -> store : oui
+store -> insert
+insert -> done
+```
 
-## Et l'extension native PHP ?
+## Modèles, relations et eager loading
 
-Il est aussi possible d'intégrer une bibliothèque Rust plus directement à PHP, par exemple via une interface native ou FFI. Cela peut réduire certains coûts de communication, mais rend la compilation, la compatibilité des environnements et le débogage plus exigeants.
+Les modèles sont des structs Rust annotés `#[model]`. Chaque champ correspond à une colonne, et les relations se déclarent avec `#[belongs_to]` et `#[has_many]`. Le framework gère aussi les colonnes enum typées (`db::Enum`), les colonnes JSON typées (`db::Json`) et les objets de valeur embarqués sur plusieurs colonnes (`db::Embed`).
 
-Cette approche est à réserver aux cas où une frontière de service ne convient pas et où l'équipe peut maintenir cette intégration. Pour beaucoup de projets, commencer avec un worker ou un service indépendant est plus simple à comprendre et à faire évoluer.
+Lors d'une requête, les noms de colonnes, les opérateurs et les types de valeurs sont vérifiés par le compilateur. Les conditions peuvent se combiner avec `&`, `|` et `!` au lieu d'empiler des closures `where`. Laravel compile ce filtre en SQL paramétré et correctement parenthésé, ce qui préserve la précédence des `AND` et `OR`.
 
-## Une démarche progressive
+Point important : les relations ne sont jamais chargées paresseusement en arrière-plan. On charge ce dont la page a besoin avec `with`, ce qui évite les requêtes N+1 par construction plutôt que par discipline.
 
-Avant d'ajouter Rust à une application Laravel, je suivrais ces étapes :
+Un modèle et une requête typée côte à côte :
 
-1. Mesurer l'application et identifier un traitement réellement coûteux.
-2. Définir précisément les entrées, les sorties et les erreurs attendues.
-3. Créer un composant Rust indépendant et le tester sans Laravel.
-4. Choisir une communication adaptée : HTTP pour un échange synchrone simple, ou une queue pour les traitements asynchrones.
-5. Mesurer le gain réel et le coût de maintenance après intégration.
+```rust
+// src/models/post.rs
+use laravel::model::{BelongsTo, HasMany, model};
+use laravel::time::Timestamp;
 
-Cette démarche évite d'introduire un second langage uniquement par curiosité technologique. La meilleure architecture est celle qui résout un problème mesuré sans créer une complexité disproportionnée.
+use crate::models::{Comment, User};
+
+#[model]
+pub struct Post {
+    pub id: i64,
+    pub user_id: i64,
+    pub title: String,
+    pub body: String,
+    #[default]
+    pub votes: i64,
+    pub published_at: Option<Timestamp>,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
+
+    #[belongs_to]
+    pub user: BelongsTo<User>,
+    #[has_many]
+    pub comments: HasMany<Comment>,
+}
+```
+
+```rust
+let posts = Post::query()
+    .filter(
+        Post::published_at.is_not_null()
+            & (Post::votes.ge(10) | Post::user_id.eq(user.id)),
+    )
+    .order_by(Post::published_at.desc())
+    .with((Post::user, Post::comments))
+    .limit(10)
+    .get()
+    .await?;
+```
+
+Le filtre Rust est compilé en SQL paramétré, avec la précédence correcte :
+
+```sql
+where "published_at" is not null and ("votes" >= $1 or "user_id" = $2)
+```
+
+Le diagramme de chargement reste volontairement explicite :
+
+```flow
+title: Chargement explicite
+lane builder: Query builder | Post::query()
+
+node query start builder 1 : Post::query()
+node filter step builder 2 : filter(...) | WHERE typé, paramétré
+node order step builder 3 : order_by(...) | ORDER BY
+node with step builder 4 : with(user, comments) | eager loading
+node limit step builder 5 : limit(10) | LIMIT
+node result end builder 6 : Vec<Post> | aucune requête N+1
+
+query -> filter
+filter -> order
+order -> with
+with -> limit
+limit -> result
+```
+
+## Migrations, schéma et SQL brut
+
+Les migrations sont des fichiers Rust dans `database/migrations/`, compilés directement dans le binaire de l'application. Un serveur déployé peut donc lancer `migrate` sans embarquer les sources. Le *schema builder* génère le SQL adapté à PostgreSQL, MySQL, MariaDB ou SQLite, et les migrations s'exécutent dans une transaction sur PostgreSQL et SQLite. Les tables du framework (queues, cache, feature flags, workflows) se créent avec une seule ligne de macro, par exemple `laravel::queue::tables!()`.
+
+Pour un rapport complexe ou une fonctionnalité propre à un moteur, la macro `db::query!` permet d'écrire du SQL directement tout en capturant des variables, des champs et des collections Rust. Même si la syntaxe ressemble à de l'interpolation de chaîne, la macro transforme chaque capture en paramètre lié au moment de la compilation. Les listes deviennent un paramètre par élément, et les structs peuvent être développés en inserts `VALUES` en masse, ce qui empêche l'injection SQL par construction.
+
+```rust
+// database/migrations/2026_10_27_143000_create_posts_table.rs
+use laravel::db::AnyTransaction;
+
+pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
+    tx.schema()
+        .create("posts", |table| {
+            table.id();
+            table.foreign_id("user_id").constrained().cascade_on_delete();
+            table.string("title");
+            table.timestamp("published_at").nullable();
+            table.timestamps();
+
+            table.index(["user_id", "published_at"]);
+        })
+        .await
+}
+```
+
+```rust
+use laravel::db;
+
+let roles = vec!["admin", "editor"];
+
+let users = db::query!(
+    "SELECT id, name FROM users WHERE active = {active} AND role IN ({...roles})"
+)
+.select_as::<UserSummary>()
+.await?;
+```
+
+Ici, `{active}` et `{...roles}` ne sont pas concaténés dans la chaîne SQL : ils deviennent des paramètres liés, et la liste `roles` est étendue en un paramètre par élément.
+
+## Concurrence asynchrone et tâches
+
+Quand un handler a besoin de plusieurs données indépendantes, les exécuter en série gaspille du temps. Le module `laravel::task` fournit des helpers pour lancer ces opérations en parallèle tout en propageant le contexte applicatif et le span de tracing. On y trouve `task::try_join!`, `task::select!` pour les appels concurrents, `task::spawn_blocking` pour le travail CPU intensif et `task::background` pour les tâches légères qui peuvent s'exécuter après la réponse HTTP.
+
+Pour l'état qui vit dans chaque processus, comme des métriques bufferisées ou des compteurs de vues, il est possible d'enregistrer des *ticks* répétés à intervalle, exécutés une dernière fois lors de l'arrêt gracieux.
+
+## Queues
+
+Pour le travail qui doit s'exécuter de manière fiable en dehors du cycle de requête, on définit un struct qui dérive `Queueable` et on implémente `handle` dans un bloc `#[job]`. Laravel découvre les jobs automatiquement : rien à enregistrer.
+
+Le job peut stocker directement un modèle, par exemple `ProcessPodcast` avec un `Podcast`. Au dispatch, seul la clé primaire du modèle est sérialisée, puis un enregistrement frais est rechargé avant l'exécution de `handle`. Les queues partagent une API unifiée entre base de données, Redis, Amazon SQS et les queues managées de Laravel Cloud, avec injection de services, retries, middlewares de job, chaînes et batches.
+
+```rust
+// src/jobs/process_podcast.rs
+use laravel::container::Inject;
+use laravel::queue::{Queueable, job};
+
+use crate::models::Podcast;
+use crate::services::AudioProcessor;
+
+#[derive(Queueable)]
+pub struct ProcessPodcast {
+    pub podcast: Podcast,
+}
+
+#[job]
+impl ProcessPodcast {
+    async fn handle(self, processor: Inject<AudioProcessor>) -> laravel::Result<()> {
+        processor.process(&self.podcast).await?;
+
+        Ok(())
+    }
+}
+```
+
+```rust
+ProcessPodcast { podcast }.dispatch().await?;
+```
+
+```flow
+title: Cycle d'un job de queue
+lane web: Request | HTTP
+lane app: Application | dispatch
+lane queue: Queue | database · Redis · SQS
+lane worker: Worker | Laravel queue
+
+node req start web 1 : requête HTTP
+node dispatch step app 1 : dispatch() | ProcessPodcast { podcast }
+node serialize note app 2 : sérialise la clé primaire
+node job queue queue 2 : job | ProcessPodcast
+node worker step worker 3 : worker | recharge le Podcast
+node handle tool worker 4 : handle() | Inject<AudioProcessor>
+node process end worker 5 : AudioProcessor::process()
+
+req -> dispatch
+dispatch -> serialize
+serialize -> job
+job -> worker
+worker -> handle
+handle -> process
+```
+
+## Workflows durables
+
+Les workflows durables sont une nouveauté apportée par Laravel Rust. Certains parcours d'application s'étalent sur des jours ou des semaines : un onboarding peut envoyer un mail de bienvenue, attendre trois jours, puis envoyer des conseils si l'utilisateur n'a pas encore créé de projet. Avec de simples jobs différés, il faudrait chaîner les jobs, suivre l'avancement dans des colonnes de statut et écrire des commandes de nettoyage pour les exécutions bloquées.
+
+Un workflow permet d'écrire tout ce parcours dans une seule fonction `async`. Les workflows tournent sur les workers de queue existants, sans orchestrateur séparé. Laravel exécute chaque étape une seule fois, sauvegarde son résultat et suspend l'exécution pendant une attente ou un appel à un webhook externe. Un workflow qui attend deux semaines ne consomme aucun worker pendant ce temps et reprend proprement après un déploiement ou un redémarrage.
+
+```rust
+// src/workflows/onboard_user.rs
+use laravel::queue::Queueable;
+use laravel::time::ToSpan;
+use laravel::workflow::{Run, workflow};
+
+#[derive(Queueable)]
+pub struct OnboardUser {
+    pub user_id: i64,
+}
+
+#[workflow]
+impl OnboardUser {
+    async fn handle(self, run: &Run) -> laravel::Result<()> {
+        run.step("send welcome email", self.send_welcome_email()).await?;
+
+        run.sleep(3.days()).await?;
+
+        if run.step("count projects", self.count_projects()).await? == 0 {
+            run.step("send tips", self.send_tips()).await?;
+        }
+
+        Ok(())
+    }
+}
+```
+
+```flow
+title: Workflow durable
+lane app: Workflow | OnboardUser
+lane worker: Queue worker
+
+node start start app 1 : OnboardUser | #[workflow]
+node welcome step worker 1 : send welcome email | exécuté une fois
+node sleep note worker 2 : sleep(3.days()) | aucun worker consommé
+node count step worker 3 : count projects | reprend après déploiement
+node decision decision worker 4 : 0 projet ?
+node tips end worker 5 : send tips
+node done end app 4 : terminé
+
+start -> welcome
+welcome -> sleep
+sleep -> count
+count -> decision
+decision -> tips : oui
+decision -> done : non
+```
+
+## Mail
+
+Les emails transactionnels utilisent des structs `Mailable` typés. Chaque champ est passé directement au template, et Laravel génère automatiquement la version HTML et la version texte correspondante. On peut envoyer ou mettre en queue un mailable en une ligne, ou le retourner depuis une route de développement pour prévisualiser le rendu dans le navigateur.
+
+Le framework inclut les transports first-party Resend et Amazon SES, le failover entre mailers, les pièces jointes et un mailer `log` local pour le développement.
+
+## Broadcasting et WebSockets
+
+Quand une commande change d'état, qu'un déploiement se termine ou qu'un coéquipier rejoint une page, l'application peut pousser la mise à jour au navigateur plutôt que de faire du polling. N'importe quel événement peut être diffusé en WebSocket en ajoutant `#[event(broadcast(..))]`.
+
+Au dispatch, Laravel diffuse les champs publics vers le canal privé correspondant, par exemple `private-orders.{order_id}`, tandis que les champs privés et `pub(crate)` ne partent pas sur le réseau. Les canaux privés et de présence s'autorisent dans `src/routes/channels.rs` avec les mêmes mécanismes de binding et d'extracteurs que les handlers HTTP.
+
+Côté frontend, Laravel Echo expose un hook React `useEcho` pour s'abonner au canal et traiter les événements. Un serveur Reverb écrit en Rust est inclus dans le framework : la feature `reverb` et la commande `laravel reverb:start` permettent de développer en local, puis de basculer vers Reverb managé sur Laravel Cloud en production.
+
+## Inertia et vues serveur
+
+Laravel Rust inclut un support complet d'Inertia pour construire des frontends React, Vue ou Svelte sans maintenir une API JSON séparée : props différées, live props, prefetch, polling, données flash, chiffrement de l'historique et rendu côté serveur.
+
+Les live props couplent Inertia au broadcasting : une page se rafraîchit automatiquement quand un événement correspondant est diffusé. Les props différées évitent que des données secondaires coûteuses retardent le rendu initial. Et si l'application préfère du HTML rendu côté serveur, le framework fournit aussi des vues et templates avec layouts, composants et intégration Vite.
+
+## Les outils inclus
+
+Au-delà du cœur du framework, Laravel Rust embarque plusieurs outils attendus par une application moderne :
+
+- **Tracing OpenTelemetry automatique** : requêtes entrantes, requêtes base de données, cache, appels HTTP sortants, jobs et commandes console émettent des spans. Il suffit de pointer `.env` vers un endpoint OTLP pour envoyer les traces vers Sentry, Grafana ou Jaeger.
+- **Login social, feature flags et métadonnées `<head>`** : OAuth pour Google, GitHub et Microsoft, feature flags persistants pour des déploiements progressifs, et balises `<head>` rendues côté serveur pour les vues comme pour Inertia.
+- **Tests full-stack isolés** : chaque `#[laravel::test]` démarre une application en mémoire, un cache et une horloge contrôlable, ce qui permet de tester toute la pile HTTP, les fakes et la logique dépendante du temps sans lancer de serveur.
+
+```rust
+use laravel::testing::prelude::*;
+
+#[laravel::test]
+async fn guests_cannot_publish_posts(app: Application) {
+    app.post("/posts")
+        .form([("title", "Hello"), ("body", "World")])
+        .await
+        .assert_redirect_to("/login");
+}
+```
+
+## Démarrer avec Laravel Rust
+
+L'installation passe par le nouveau CLI Laravel, puis par la création d'une application Laravel Rust. Le binaire compilé peut être déployé sur ses propres serveurs, ou poussé vers Laravel Cloud for Rust pour bénéficier de bases PostgreSQL et MySQL managées, de caches Valkey, de compute scale-to-zero, de queues, de WebSockets et de stockage objet.
+
+```bash
+curl -fsSL https://laravel.com/install.sh | sh
+
+laravel new example-app --rust
+cd example-app
+cargo run
+```
+
+Une application générée ressemble à cette arborescence :
+
+```tree
+example-app/
+├── src/
+│   ├── routes/          web.rs · api.rs · channels.rs
+│   ├── http/handlers/   posts.rs
+│   ├── models/          post.rs
+│   ├── jobs/            process_podcast.rs
+│   └── workflows/       onboard_user.rs
+├── database/migrations/
+├── tests/
+└── Cargo.toml
+```
+
+Les migrations sont compilées dans le binaire : en production, `migrate` fonctionne sans embarquer les sources. Le reste se déploie comme un service Rust classique, avec un seul binaire à faire tourner.
+
+La documentation officielle couvre l'installation, le routing, la validation, les modèles, les relations, les migrations, les queues, les workflows, le mail, le broadcasting, Inertia, les tests et le déploiement. C'est le point de départ à privilégier avant de transposer des habitudes issues de Laravel PHP.
+
+## Ce qu'il faut garder en tête
+
+Laravel Rust reste une **beta**. La parité fonctionnelle est proche, mais les derniers écarts, les retours d'expérience et l'outillage de production vont encore évoluer. Les benchmarks sont ceux de l'éditeur, sur son infrastructure, et ne remplacent pas une mesure sur son propre cas d'usage.
+
+Il faut aussi accepter un changement de langage : le système de types, les durées de compilation, la gestion des lifetimes et l'écosystème de crates demandent un apprentissage réel. Côté opérationnel, on gagne un binaire unique et une pile asynchrone performante, mais on quitte une partie de la familiarité de l'écosystème PHP et de ses hébergements historiques.
+
+Enfin, l'orientation « AI-first » du framework est assumée : les agent skills intégrés et les garde-fous du compilateur visent explicitement un monde où les agents écrivent une partie du code. C'est un choix de conception cohérent, mais qui ne dispense ni de relire, ni de tester, ni de comprendre ce qui part en production.
 
 ## Conclusion
 
-Laravel et Rust peuvent former une combinaison efficace : Laravel apporte une grande productivité pour l'application web, tandis que Rust peut prendre en charge des composants spécialisés où ses propriétés sont utiles.
+Laravel Rust n'est pas un Laravel PHP compilé en Rust : c'est une réimplémentation complète, idiomatique et asynchrone du framework, avec les mêmes conventions et une bonne partie des mêmes outils. Le résultat promet beaucoup de performance et de sûreté, au prix d'un nouveau langage et d'un écosystème encore jeune.
 
-Le compromis est clair : on gagne une option de performance et de contrôle, mais on ajoute un langage, une frontière d'intégration et du travail opérationnel. Je commencerais donc par Laravel, je mesurerais les besoins, puis j'introduirais Rust uniquement là où le bénéfice est concret.
+Pour une nouvelle application Rust full-stack, ou une équipe déjà à l'aise avec Rust qui veut la productivité de Laravel, c'est une piste sérieuse. Pour une application Laravel PHP existante, la question n'est pas de tout réécrire, mais de suivre la beta, de tester les briques qui correspondent à un vrai besoin, et d'attendre que l'écosystème se stabilise avant d'engager la production.

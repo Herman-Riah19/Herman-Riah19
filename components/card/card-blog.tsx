@@ -6,6 +6,7 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
+import { HexagonPattern } from "@/components/magicui/hexagon-pattern";
 import { Blog } from "@/types/blog-type";
 import Image from "next/image";
 
@@ -16,15 +17,20 @@ export default function CardBlog({ banner_url, title, description, created_at, i
     <Card className="h-full overflow-hidden rounded-none border-0 bg-transparent shadow-none">
       <CardHeader className="p-4">
         <div className="relative aspect-[16/10] overflow-hidden border border-border bg-card">
+          <HexagonPattern
+            radius={28}
+            gap={12}
+            className="fill-primary/30 stroke-primary/30 opacity-40"
+          />
           <Image
             src={banner_url}
             alt={title}
             width={640}
             height={400}
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-            className="h-full w-full object-cover object-top grayscale-[20%] transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
+            className="relative z-10 h-full w-full object-cover object-top grayscale-[20%] transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
           />
-          <div className="absolute left-3 top-3 border border-border bg-background/90 px-2 py-1 text-[9px] uppercase tracking-[0.2em] text-primary backdrop-blur">
+          <div className="absolute left-3 top-3 z-20 border border-border bg-background/90 px-2 py-1 text-[9px] uppercase tracking-[0.2em] text-primary backdrop-blur">
             #{String(index).padStart(3, "0")}
           </div>
         </div>

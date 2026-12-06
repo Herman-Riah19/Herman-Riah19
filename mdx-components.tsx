@@ -2,6 +2,8 @@ import type { MDXComponents } from 'mdx/types'
 import Image, { type ImageProps } from 'next/image'
 import { isValidElement, type ComponentProps, type ReactNode } from 'react'
 import { Terminal } from './components/magicui/terminal'
+import { FlowDiagram } from './components/mdx/flow-diagram'
+import { FileTree } from './components/mdx/file-tree'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneDark } from 'react-syntax-highlighter/dist/cjs/styles/prism'
 
@@ -102,6 +104,16 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       const className = codeElement?.props.className ?? ''
       const code = codeElement?.props.children ?? children
       const language = /language-([\w+-]+)/.exec(className)?.[1] ?? 'text'
+
+      // Dedicated renderers for structural content, so it does not look like a
+      // code terminal. Regular code keeps the Terminal + Prism treatment below.
+      if (typeof code === 'string' && language === 'flow') {
+        return <FlowDiagram source={code} />
+      }
+
+      if (typeof code === 'string' && language === 'tree') {
+        return <FileTree source={code} />
+      }
 
       if (typeof code !== 'string') {
         return (

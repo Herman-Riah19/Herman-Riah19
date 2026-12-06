@@ -1,56 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
   <defs>
-    <linearGradient id="bg" x1="240" y1="35" x2="1400" y2="860" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1A1424"/>
-      <stop offset=".52" stop-color="#10111B"/>
-      <stop offset="1" stop-color="#090B11"/>
+    <linearGradient id="accent" x1="917" y1="226" x2="1374" y2="671" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9FD8E6"/>
+      <stop offset=".5" stop-color="#6FB6D2"/>
+      <stop offset="1" stop-color="#3D8FB8"/>
     </linearGradient>
-    <linearGradient id="violet" x1="917" y1="226" x2="1374" y2="671" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F0ABFC"/>
-      <stop offset=".52" stop-color="#A78BFA"/>
-      <stop offset="1" stop-color="#6366F1"/>
-    </linearGradient>
-    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.5" fill="#C4B5FD" fill-opacity=".12"/>
-    </pattern>
-    <filter id="glow" x="808" y="104" width="660" height="695" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur stdDeviation="52"/>
-    </filter>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(1180 450) rotate(90) scale(340 360)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDCF" stop-opacity=".20"/>
+      <stop offset=".55" stop-color="#1D7F9C" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#1D7F9C" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
-  <path fill="url(#dots)" d="M0 0h1600v900H0z"/>
-  <circle cx="1138" cy="462" r="206" fill="#8B5CF6" fill-opacity=".28" filter="url(#glow)"/>
-  <circle cx="1176" cy="456" r="203" stroke="#A78BFA" stroke-opacity=".13" stroke-width="2"/>
-  <circle cx="1176" cy="456" r="153" stroke="#A78BFA" stroke-opacity=".18" stroke-width="2" stroke-dasharray="7 12"/>
-  <g stroke="url(#violet)" stroke-opacity=".72" stroke-width="3">
+
+  <circle cx="1180" cy="450" r="360" fill="url(#glow)"/>
+
+  <circle cx="1176" cy="456" r="203" stroke="#9FD8E6" stroke-opacity=".14" stroke-width="2"/>
+  <circle cx="1176" cy="456" r="153" stroke="#9FD8E6" stroke-opacity=".18" stroke-width="2" stroke-dasharray="7 12"/>
+  <g stroke="url(#accent)" stroke-opacity=".62" stroke-width="3">
     <path d="M1176 456 1001 315m175 141 194-134m-194 134 206 151m-206-151-180 170"/>
     <path d="M1001 315v-72m369-62v72m15 354v69m-379-46v-65"/>
   </g>
+
   <g>
-    <rect x="1098" y="378" width="156" height="156" rx="34" fill="#1A1830" stroke="url(#violet)" stroke-width="3"/>
-    <path d="m1150 423-36 33 36 33m51-66 36 33-36 33m-16-83-24 100" stroke="#E9D5FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
-    <rect x="927" y="259" width="148" height="84" rx="18" fill="#151625" stroke="#8B5CF6"/>
-    <text x="1001" y="295" fill="#E9D5FF" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">REPO</text>
-    <text x="1001" y="321" fill="#A78BFA" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle">explore()</text>
-    <rect x="1297" y="235" width="148" height="84" rx="18" fill="#151625" stroke="#8B5CF6"/>
-    <text x="1371" y="271" fill="#E9D5FF" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">TOOLS</text>
-    <text x="1371" y="297" fill="#A78BFA" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle">edit · test</text>
-    <rect x="1324" y="604" width="148" height="84" rx="18" fill="#151625" stroke="#8B5CF6"/>
-    <text x="1398" y="640" fill="#E9D5FF" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">REVIEW</text>
-    <text x="1398" y="666" fill="#A78BFA" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle">verify()</text>
-    <rect x="925" y="619" width="148" height="84" rx="18" fill="#151625" stroke="#8B5CF6"/>
-    <text x="999" y="655" fill="#E9D5FF" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">HUMAN</text>
-    <text x="999" y="681" fill="#A78BFA" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle">decide()</text>
+    <rect x="1098" y="378" width="156" height="156" rx="34" fill="#0C1A23" fill-opacity=".94" stroke="url(#accent)" stroke-width="3"/>
+    <path d="m1150 423-36 33 36 33m51-66 36 33-36 33m-16-83-24 100" stroke="#CDECF3" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+
+    <rect x="927" y="259" width="148" height="84" rx="18" fill="#10262F" fill-opacity=".95" stroke="#6FB6D2"/>
+    <text x="1001" y="295" fill="#DCEDF2" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">REPO</text>
+    <text x="1001" y="321" fill="#85BFD1" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle">explore()</text>
+
+    <rect x="1297" y="235" width="148" height="84" rx="18" fill="#10262F" fill-opacity=".95" stroke="#6FB6D2"/>
+    <text x="1371" y="271" fill="#DCEDF2" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">TOOLS</text>
+    <text x="1371" y="297" fill="#85BFD1" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle">edit · test</text>
+
+    <rect x="1324" y="604" width="148" height="84" rx="18" fill="#10262F" fill-opacity=".95" stroke="#6FB6D2"/>
+    <text x="1398" y="640" fill="#DCEDF2" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">REVIEW</text>
+    <text x="1398" y="666" fill="#85BFD1" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle">verify()</text>
+
+    <rect x="925" y="619" width="148" height="84" rx="18" fill="#10262F" fill-opacity=".95" stroke="#6FB6D2"/>
+    <text x="999" y="655" fill="#DCEDF2" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">HUMAN</text>
+    <text x="999" y="681" fill="#85BFD1" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle">decide()</text>
   </g>
+
   <g>
-    <text x="144" y="242" fill="#D8B4FE" font-family="ui-monospace,monospace" font-size="18" letter-spacing="5">FIELD NOTES / 01</text>
-    <text x="140" y="355" fill="#FAF5FF" font-family="Georgia,serif" font-size="72" font-weight="700">Coding with</text>
-    <text x="140" y="446" fill="#FAF5FF" font-family="Georgia,serif" font-size="72" font-weight="700">AI agents</text>
-    <text x="144" y="511" fill="#B6A9C9" font-family="ui-monospace,monospace" font-size="21">OPENCODE · HUMAN IN THE LOOP</text>
-    <path d="M144 566h92" stroke="#C084FC" stroke-linecap="round" stroke-width="6"/>
-    <rect x="141" y="612" width="512" height="72" rx="14" fill="#141320" stroke="#5B3D7C"/>
-    <circle cx="168" cy="648" r="6" fill="#C084FC"/>
-    <text x="190" y="655" fill="#DDD6FE" font-family="ui-monospace,monospace" font-size="18">scope → explore → implement → verify</text>
+    <text x="144" y="242" fill="#9AD6E6" font-family="ui-monospace,monospace" font-size="18" letter-spacing="5">FIELD NOTES / 01</text>
+    <text x="140" y="355" fill="#EFF9FC" font-family="Georgia,serif" font-size="72" font-weight="700">Coding with</text>
+    <text x="140" y="446" fill="#EFF9FC" font-family="Georgia,serif" font-size="72" font-weight="700">AI agents</text>
+    <text x="144" y="511" fill="#8AA8B4" font-family="ui-monospace,monospace" font-size="21">OPENCODE · QWEN 4 · HUMAN IN THE LOOP</text>
+    <path d="M144 566h92" stroke="url(#accent)" stroke-linecap="round" stroke-width="6"/>
   </g>
-  <text x="144" y="810" fill="#726785" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3">HERMAN RIAH / ENGINEERING JOURNAL</text>
+
+  <g>
+    <rect x="140" y="612" width="150" height="52" rx="14" fill="#0B1820" fill-opacity=".85" stroke="#2A4A59"/>
+    <g transform="translate(156 626)"><path d="M22 24H2V0h20zM17 4.8H7v14.4h10z" fill="#E4EDEF"/></g>
+    <text x="194" y="644" fill="#D6E6EC" font-family="ui-monospace,monospace" font-size="14">OpenCode</text>
+
+    <rect x="300" y="612" width="132" height="52" rx="14" fill="#0B1820" fill-opacity=".85" stroke="#2A4A59"/>
+    <g transform="translate(316 626)"><path d="M23.919 14.545 20.817 9.17l1.47-2.544a.56.56 0 0 0 0-.566l-1.633-2.83a.57.57 0 0 0-.49-.283h-6.207L12.487.402a.57.57 0 0 0-.49-.284H8.732a.56.56 0 0 0-.49.284L5.139 5.775h-2.94a.56.56 0 0 0-.49.284L.077 8.887a.56.56 0 0 0 0 .567L3.18 14.83l-1.47 2.545a.56.56 0 0 0 0 .566l1.634 2.83a.57.57 0 0 0 .49.283h6.205l1.47 2.545a.57.57 0 0 0 .49.284h3.266a.57.57 0 0 0 .49-.284l3.104-5.375h2.94a.57.57 0 0 0 .49-.283l1.634-2.828a.55.55 0 0 0-.004-.568M8.733.686l1.634 2.828-1.634 2.828H21.8L20.164 9.17H7.425L5.63 6.06Zm1.306 19.801-6.205-.002 1.634-2.83h3.265L2.201 6.344h3.267q3.182 5.517 6.367 11.032zm10.124-5.66L18.53 12l-6.532 11.315-1.634-2.83c2.129-3.673 4.25-7.351 6.373-11.028h3.592l3.102 5.374z" fill="#9A8CFF"/></g>
+    <text x="354" y="644" fill="#D6E6EC" font-family="ui-monospace,monospace" font-size="14">Qwen 4</text>
+
+    <rect x="442" y="612" width="164" height="52" rx="14" fill="#0B1820" fill-opacity=".85" stroke="#2A4A59"/>
+    <g transform="translate(458 626)"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z" fill="#3178C6"/></g>
+    <text x="496" y="644" fill="#D6E6EC" font-family="ui-monospace,monospace" font-size="14">TypeScript</text>
+
+    <rect x="616" y="612" width="104" height="52" rx="14" fill="#0B1820" fill-opacity=".85" stroke="#2A4A59"/>
+    <g transform="translate(632 626)"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z" fill="#F03C2E"/></g>
+    <text x="670" y="644" fill="#D6E6EC" font-family="ui-monospace,monospace" font-size="14">Git</text>
+  </g>
+
+  <text x="144" y="706" fill="#85BFD1" font-family="ui-monospace,monospace" font-size="16">scope → explore → implement → verify</text>
+  <text x="144" y="810" fill="#5A7682" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3">HERMAN RIAH / ENGINEERING JOURNAL</text>
 </svg>

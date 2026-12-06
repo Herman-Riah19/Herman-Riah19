@@ -1,49 +1,100 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
   <defs>
-    <linearGradient id="bg" x1="100" y1="45" x2="1500" y2="865" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#201415"/>
-      <stop offset=".52" stop-color="#141114"/>
-      <stop offset="1" stop-color="#0A0B0E"/>
+    <linearGradient id="accent" x1="915" y1="210" x2="1401" y2="666" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9FD8E6"/>
+      <stop offset=".5" stop-color="#6FB6D2"/>
+      <stop offset="1" stop-color="#3D8FB8"/>
     </linearGradient>
-    <linearGradient id="warm" x1="915" y1="210" x2="1401" y2="666" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FCA5A5"/>
-      <stop offset=".5" stop-color="#FB923C"/>
-      <stop offset="1" stop-color="#FDBA74"/>
-    </linearGradient>
-    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
-      <path d="M46 0H0V46" stroke="#FDA4AF" stroke-opacity=".07"/>
-    </pattern>
-    <filter id="glow" x="799" y="106" width="673" height="694" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur stdDeviation="48"/>
-    </filter>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(1180 430) rotate(90) scale(330 360)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDCF" stop-opacity=".18"/>
+      <stop offset=".55" stop-color="#1D7F9C" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#1D7F9C" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
-  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
-  <circle cx="1135" cy="452" r="211" fill="#EA580C" fill-opacity=".24" filter="url(#glow)"/>
-  <path d="M1001 420h94m242 0h89" stroke="url(#warm)" stroke-width="5"/>
-  <path d="m1080 406 15 14-15 14m331-28 15 14-15 14" stroke="#FDBA74" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+
+  <circle cx="1180" cy="430" r="360" fill="url(#glow)"/>
+
+  <!-- Code window -->
   <g>
-    <rect x="893" y="301" width="203" height="238" rx="26" fill="#1C1417" stroke="#9F3847" stroke-width="2"/>
-    <path d="M942 379c0-31 25-56 56-56s56 25 56 56v78c0 31-25 56-56 56s-56-25-56-56v-78Z" fill="#7F1D2D" fill-opacity=".4" stroke="#FB7185" stroke-width="5"/>
-    <path d="M971 381h54m-54 32h54m-54 32h54m-54 32h54" stroke="#FDA4AF" stroke-linecap="round" stroke-width="7"/>
-    <text x="994" y="581" fill="#FDA4AF" font-family="ui-monospace,monospace" font-size="18" text-anchor="middle">LARAVEL</text>
-    <rect x="1294" y="301" width="203" height="238" rx="26" fill="#1B1713" stroke="#A34A1A" stroke-width="2"/>
-    <circle cx="1395" cy="417" r="77" fill="#7C2D12" fill-opacity=".36" stroke="#FB923C" stroke-width="5"/>
-    <path d="M1355 441c22 8 54 8 80 0m-71-35c20-12 44-12 64 0m-45-39c14-7 29-7 43 0" stroke="#FDBA74" stroke-linecap="round" stroke-width="7"/>
-    <text x="1395" y="581" fill="#FDBA74" font-family="ui-monospace,monospace" font-size="18" text-anchor="middle">RUST</text>
-    <rect x="1106" y="363" width="180" height="112" rx="22" fill="#11151B" stroke="url(#warm)" stroke-width="2"/>
-    <text x="1196" y="405" fill="#FFF7ED" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">HTTP / QUEUE</text>
-    <path d="M1133 437h126" stroke="url(#warm)" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="1152" cy="437" r="7" fill="#FB7185"/>
-    <circle cx="1196" cy="437" r="7" fill="#FDBA74"/>
-    <circle cx="1240" cy="437" r="7" fill="#FB7185"/>
+    <rect x="842" y="96" width="632" height="336" rx="24" fill="#0C1A23" fill-opacity=".94" stroke="#2D4C5B" stroke-width="2"/>
+    <path d="M842 120a24 24 0 0 1 24-24h584a24 24 0 0 1 24 24v40H842v-40Z" fill="#122833"/>
+    <circle cx="872" cy="128" r="7" fill="#82C6DA"/>
+    <circle cx="896" cy="128" r="7" fill="#3A5866"/>
+    <circle cx="920" cy="128" r="7" fill="#3A5866"/>
+    <text x="946" y="134" fill="#85BFD1" font-family="ui-monospace,monospace" font-size="14">src/routes/web.rs</text>
+    <rect x="1398" y="114" width="56" height="26" rx="8" fill="#123540" stroke="#2C7B8C"/>
+    <text x="1426" y="132" fill="#A7D9E7" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" letter-spacing="1">BETA</text>
+
+    <g font-family="ui-monospace,monospace" font-size="17">
+      <text x="872" y="190"><tspan fill="#8FD0E3">#[model]</tspan></text>
+      <text x="872" y="218"><tspan fill="#6FA9C0">pub struct</tspan><tspan fill="#E7F4F7"> Post</tspan><tspan fill="#7A98A4"> {</tspan></text>
+      <text x="886" y="246"><tspan fill="#A7D9E7">pub id</tspan><tspan fill="#7A98A4">: </tspan><tspan fill="#B6E3EF">i64</tspan><tspan fill="#7A98A4">,</tspan></text>
+      <text x="886" y="274"><tspan fill="#A7D9E7">pub title</tspan><tspan fill="#7A98A4">: </tspan><tspan fill="#B6E3EF">String</tspan><tspan fill="#7A98A4">,</tspan></text>
+      <text x="872" y="302"><tspan fill="#7A98A4">}</tspan></text>
+      <text x="872" y="344"><tspan fill="#8FD0E3">#[laravel::input(fills = Post)]</tspan></text>
+      <text x="872" y="372"><tspan fill="#8FD0E3">#[validate(title, length(min = 3))]</tspan></text>
+      <text x="872" y="400"><tspan fill="#6FA9C0">pub struct</tspan><tspan fill="#E7F4F7"> StorePost</tspan><tspan fill="#7A98A4">;</tspan></text>
+    </g>
   </g>
+
+  <!-- Architecture diagram -->
   <g>
-    <text x="144" y="242" fill="#FDBA74" font-family="ui-monospace,monospace" font-size="18" letter-spacing="5">FIELD NOTES / 06</text>
-    <text x="140" y="359" fill="#FFF7ED" font-family="Georgia,serif" font-size="75" font-weight="700">Laravel + Rust</text>
-    <text x="140" y="447" fill="#FFF7ED" font-family="Georgia,serif" font-size="67" font-weight="700">A pragmatic bridge</text>
-    <text x="144" y="512" fill="#A8A29E" font-family="ui-monospace,monospace" font-size="21">PRODUCTIVITY · PERFORMANCE · TRADE-OFFS</text>
-    <path d="M144 566h92" stroke="#FB923C" stroke-linecap="round" stroke-width="6"/>
+    <rect x="842" y="458" width="632" height="320" rx="20" fill="#0C1A23" fill-opacity=".6" stroke="#24424F"/>
+    <text x="870" y="494" fill="#85A5B1" font-family="ui-monospace,monospace" font-size="12" letter-spacing="3">REQUEST LIFECYCLE · LARAVEL RUST</text>
+
+    <rect x="868" y="522" width="150" height="78" rx="14" fill="#10262F" stroke="#356073"/>
+    <text x="943" y="556" fill="#DCEDF2" font-family="ui-monospace,monospace" font-size="15" text-anchor="middle">AXUM</text>
+    <text x="943" y="578" fill="#85A5B1" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle">HTTP · routing</text>
+
+    <path d="M1018 561h36" stroke="#5FA3B8" stroke-width="2.5"/>
+    <path d="m1048 555 8 6-8 6" stroke="#5FA3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1062" y="522" width="160" height="78" rx="14" fill="#10262F" stroke="#356073"/>
+    <text x="1142" y="556" fill="#DCEDF2" font-family="ui-monospace,monospace" font-size="15" text-anchor="middle">MIDDLEWARE</text>
+    <text x="1142" y="578" fill="#85A5B1" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle">auth · sessions</text>
+
+    <path d="M1222 561h36" stroke="#5FA3B8" stroke-width="2.5"/>
+    <path d="m1252 555 8 6-8 6" stroke="#5FA3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1266" y="522" width="178" height="78" rx="14" fill="#0B2A31" stroke="#2C7B8C"/>
+    <text x="1355" y="556" fill="#CDECF3" font-family="ui-monospace,monospace" font-size="15" text-anchor="middle">HANDLER</text>
+    <text x="1355" y="578" fill="#85BFD1" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle">typed input</text>
+
+    <path d="M1355 600v20m0 0H1106v24M1355 620v30" stroke="#5FA3B8" stroke-width="2.5"/>
+    <path d="m1100 638 6 8 6-8m243-8 6 8 6-8" stroke="#5FA3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1006" y="650" width="200" height="78" rx="14" fill="#10262F" stroke="#356073"/>
+    <text x="1106" y="684" fill="#DCEDF2" font-family="ui-monospace,monospace" font-size="15" text-anchor="middle">MODELS</text>
+    <text x="1106" y="706" fill="#85A5B1" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle">PostgreSQL · typed</text>
+
+    <rect x="1253" y="650" width="200" height="78" rx="14" fill="#10262F" stroke="#356073"/>
+    <text x="1353" y="684" fill="#DCEDF2" font-family="ui-monospace,monospace" font-size="15" text-anchor="middle">QUEUES</text>
+    <text x="1353" y="706" fill="#85A5B1" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle">jobs · workflows</text>
+
+    <text x="870" y="762" fill="#5F7D89" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">TOKIO · ASYNC CORE · NON-BLOCKING I/O</text>
   </g>
-  <text x="144" y="810" fill="#78716C" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3">HERMAN RIAH / ENGINEERING JOURNAL</text>
+
+  <g>
+    <text x="144" y="242" fill="#9AD6E6" font-family="ui-monospace,monospace" font-size="18" letter-spacing="5">FIELD NOTES / 06</text>
+    <text x="140" y="359" fill="#EFF9FC" font-family="Georgia,serif" font-size="75" font-weight="700">Laravel Rust</text>
+    <text x="140" y="447" fill="#EFF9FC" font-family="Georgia,serif" font-size="50" font-weight="700">The framework, in Rust</text>
+    <text x="144" y="512" fill="#8AA8B4" font-family="ui-monospace,monospace" font-size="21">AXUM · TOKIO · FULL-STACK</text>
+    <path d="M144 566h92" stroke="url(#accent)" stroke-linecap="round" stroke-width="6"/>
+  </g>
+
+  <g>
+    <rect x="140" y="612" width="152" height="52" rx="14" fill="#0B1820" fill-opacity=".85" stroke="#2A4A59"/>
+    <g transform="translate(156 626)"><path d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z" fill="#FF2D20"/></g>
+    <text x="194" y="644" fill="#D6E6EC" font-family="ui-monospace,monospace" font-size="14">Laravel</text>
+
+    <rect x="302" y="612" width="128" height="52" rx="14" fill="#0B1820" fill-opacity=".85" stroke="#2A4A59"/>
+    <g transform="translate(318 626)"><path d="M23.8346 11.7033l-1.0073-.6236a13.7268 13.7268 0 00-.0283-.2936l.8656-.8069a.3483.3483 0 00-.1154-.578l-1.1066-.414a8.4958 8.4958 0 00-.087-.2856l.6904-.9587a.3462.3462 0 00-.2257-.5446l-1.1663-.1894a9.3574 9.3574 0 00-.1407-.2622l.49-1.0761a.3437.3437 0 00-.0274-.3361.3486.3486 0 00-.3006-.154l-1.1845.0416a6.7444 6.7444 0 00-.1873-.2268l.2723-1.153a.3472.3472 0 00-.417-.4172l-1.1532.2724a14.0183 14.0183 0 00-.2278-.1873l.0415-1.1845a.3442.3442 0 00-.49-.328l-1.076.491c-.0872-.0476-.1742-.0952-.2623-.1407l-.1903-1.1673A.3483.3483 0 0016.256.955l-.9597.6905a8.4867 8.4867 0 00-.2855-.086l-.414-1.1066a.3483.3483 0 00-.5781-.1154l-.8069.8666a9.2936 9.2936 0 00-.2936-.0284L12.2946.1683a.3462.3462 0 00-.5892 0l-.6236 1.0073a13.7383 13.7383 0 00-.2936.0284L9.9803.3374a.3462.3462 0 00-.578.1154l-.4141 1.1065c-.0962.0274-.1903.0567-.2855.086L7.744.955a.3483.3483 0 00-.5447.2258L7.009 2.348a9.3574 9.3574 0 00-.2622.1407l-1.0762-.491a.3462.3462 0 00-.49.328l.0416 1.1845a7.9826 7.9826 0 00-.2278.1873L3.8413 3.425a.3472.3472 0 00-.4171.4171l.2713 1.1531c-.0628.075-.1255.1509-.1863.2268l-1.1845-.0415a.3462.3462 0 00-.328.49l.491 1.0761a9.167 9.167 0 00-.1407.2622l-1.1662.1894a.3483.3483 0 00-.2258.5446l.6904.9587a13.303 13.303 0 00-.087.2855l-1.1065.414a.3483.3483 0 00-.1155.5781l.8656.807a9.2936 9.2936 0 00-.0283.2935l-1.0073.6236a.3442.3442 0 000 .5892l1.0073.6236c.008.0982.0182.1964.0283.2936l-.8656.8079a.3462.3462 0 00.1155.578l1.1065.4141c.0273.0962.0567.1914.087.2855l-.6904.9587a.3452.3452 0 00.2268.5447l1.1662.1893c.0456.088.0922.1751.1408.2622l-.491 1.0762a.3462.3462 0 00.328.49l1.1834-.0415c.0618.0769.1235.1528.1873.2277l-.2713 1.1541a.3462.3462 0 00.4171.4161l1.153-.2713c.075.0638.151.1255.2279.1863l-.0415 1.1845a.3442.3442 0 00.49.327l1.0761-.49c.087.0486.1741.0951.2622.1407l.1903 1.1662a.3483.3483 0 00.5447.2268l.9587-.6904a9.299 9.299 0 00.2855.087l.414 1.1066a.3452.3452 0 00.5781.1154l.8079-.8656c.0972.0111.1954.0203.2936.0294l.6236 1.0073a.3472.3472 0 00.5892 0l.6236-1.0073c.0982-.0091.1964-.0183.2936-.0294l.8069.8656a.3483.3483 0 00.578-.1154l.4141-1.1066a8.4626 8.4626 0 00.2855-.087l.9587.6904a.3452.3452 0 00.5447-.2268l.1903-1.1662c.088-.0456.1751-.0931.2622-.1407l1.0762.49a.3472.3472 0 00.49-.327l-.0415-1.1845a6.7267 6.7267 0 00.2267-.1863l1.1531.2713a.3472.3472 0 00.4171-.416l-.2713-1.1542c.0628-.0749.1255-.1508.1863-.2278l1.1845.0415a.3442.3442 0 00.328-.49l-.49-1.076c.0475-.0872.0951-.1742.1407-.2623l1.1662-.1893a.3483.3483 0 00.2258-.5447l-.6904-.9587.087-.2855 1.1066-.414a.3462.3462 0 00.1154-.5781l-.8656-.8079c.0101-.0972.0202-.1954.0283-.2936l1.0073-.6236a.3442.3442 0 000-.5892zm-6.7413 8.3551a.7138.7138 0 01.2986-1.396.714.714 0 11-.2997 1.396zm-.3422-2.3142a.649.649 0 00-.7715.5l-.3573 1.6685c-1.1035.501-2.3285.7795-3.6193.7795a8.7368 8.7368 0 01-3.6951-.814l-.3574-1.6684a.648.648 0 00-.7714-.499l-1.473.3158a8.7216 8.7216 0 01-.7613-.898h7.1676c.081 0 .1356-.0141.1356-.088v-2.536c0-.074-.0536-.0881-.1356-.0881h-2.0966v-1.6077h2.2677c.2065 0 1.1065.0587 1.394 1.2088.0901.3533.2875 1.5044.4232 1.8729.1346.413.6833 1.2381 1.2685 1.2381h3.5716a.7492.7492 0 00.1296-.0131 8.7874 8.7874 0 01-.8119.9526zM6.8369 20.024a.714.714 0 11-.2997-1.396.714.714 0 01.2997 1.396zM4.1177 8.9972a.7137.7137 0 11-1.304.5791.7137.7137 0 011.304-.579zm-.8352 1.9813l1.5347-.6824a.65.65 0 00.33-.8585l-.3158-.7147h1.2432v5.6025H3.5669a8.7753 8.7753 0 01-.2834-3.348zm6.7343-.5437V8.7836h2.9601c.153 0 1.0792.1772 1.0792.8697 0 .575-.7107.7815-1.2948.7815zm10.7574 1.4862c0 .2187-.008.4363-.0243.651h-.9c-.09 0-.1265.0586-.1265.1477v.413c0 .973-.5487 1.1846-1.0296 1.2382-.4576.0517-.9648-.1913-1.0275-.4717-.2704-1.5186-.7198-1.8436-1.4305-2.4034.8817-.5599 1.799-1.386 1.799-2.4915 0-1.1936-.819-1.9458-1.3769-2.3153-.7825-.5163-1.6491-.6195-1.883-.6195H5.4682a8.7651 8.7651 0 014.907-2.7699l1.0974 1.151a.648.648 0 00.9182.0213l1.227-1.1743a8.7753 8.7753 0 016.0044 4.2762l-.8403 1.8982a.652.652 0 00.33.8585l1.6178.7188c.0283.2875.0425.577.0425.8717zm-9.3006-9.5993a.7128.7128 0 11.984 1.0316.7137.7137 0 01-.984-1.0316zm8.3389 6.71a.7107.7107 0 01.9395-.3625.7137.7137 0 11-.9405.3635z" fill="#EDE6E0"/></g>
+    <text x="356" y="644" fill="#D6E6EC" font-family="ui-monospace,monospace" font-size="14">Rust</text>
+
+    <rect x="440" y="612" width="118" height="52" rx="14" fill="#0B1820" fill-opacity=".85" stroke="#2A4A59"/>
+    <g transform="translate(456 626)"><path d="M7.01 10.207h-.944l-.515 2.648h.838c.556 0 .97-.105 1.242-.314.272-.21.455-.559.55-1.049.092-.47.05-.802-.124-.995-.175-.193-.523-.29-1.047-.29zM12 5.688C5.373 5.688 0 8.514 0 12s5.373 6.313 12 6.313S24 15.486 24 12c0-3.486-5.373-6.312-12-6.312zm-3.26 7.451c-.261.25-.575.438-.917.551-.336.108-.765.164-1.285.164H5.357l-.327 1.681H3.652l1.23-6.326h2.65c.797 0 1.378.209 1.744.628.366.418.476 1.002.33 1.752a2.836 2.836 0 0 1-.305.847c-.143.255-.33.49-.561.703zm4.024.715l.543-2.799c.063-.318.039-.536-.068-.651-.107-.116-.336-.174-.687-.174H11.46l-.704 3.625H9.388l1.23-6.327h1.367l-.327 1.682h1.218c.767 0 1.295.134 1.586.401s.378.7.263 1.299l-.572 2.944h-1.389zm7.597-2.265a2.782 2.782 0 0 1-.305.847c-.143.255-.33.49-.561.703a2.44 2.44 0 0 1-.917.551c-.336.108-.765.164-1.286.164h-1.18l-.327 1.682h-1.378l1.23-6.326h2.649c.797 0 1.378.209 1.744.628.366.417.477 1.001.331 1.751zM17.766 10.207h-.943l-.516 2.648h.838c.557 0 .971-.105 1.242-.314.272-.21.455-.559.551-1.049.092-.47.049-.802-.125-.995s-.524-.29-1.047-.29z" fill="#777BB4"/></g>
+    <text x="494" y="644" fill="#D6E6EC" font-family="ui-monospace,monospace" font-size="14">PHP</text>
+  </g>
+
+  <text x="144" y="810" fill="#5A7682" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3">HERMAN RIAH / ENGINEERING JOURNAL</text>
 </svg>

@@ -1,16 +1,16 @@
 ---
-title: "OpenCode et les agents IA : ma façon de coder avec eux"
-description: "Mon retour d'expérience sur OpenCode, le fonctionnement des agents de développement et une méthode concrète pour collaborer avec l'IA sans perdre la maîtrise du code."
+title: "OpenCode et Qwen 4 : coder avec des agents IA"
+description: "Mon retour d'expérience sur OpenCode et les agents de développement, avec Qwen 4 (Qwen4-Max et Qwen4-35B-A3B) : méthode, contexte, tool calling et limites."
 created_at: "2026-12-03"
 display_order: 1
 banner_url: "/assets/blog/opencode-agents.svg"
 ---
 
-# OpenCode et les agents IA : ma façon de coder avec eux
+# OpenCode et Qwen 4 : coder avec des agents IA
 
 L'intelligence artificielle a changé ma manière d'aborder le développement. Je ne vois pas un agent comme un bouton qui produit une application parfaite à ma place. Je le vois plutôt comme un coéquipier technique : il peut explorer un dépôt, proposer une solution, modifier des fichiers et lancer des vérifications, mais c'est toujours à moi de définir le cap et de valider le résultat.
 
-Dans cet article, je partage ce que j'apprécie dans **OpenCode**, les bases de son fonctionnement et la méthode que j'applique pour obtenir des changements utiles, compréhensibles et vérifiables.
+Dans cet article, je partage ce que j'apprécie dans **OpenCode**, les bases de son fonctionnement, la méthode que j'applique pour obtenir des changements utiles, et pourquoi **Qwen 4** est aujourd'hui un bon candidat pour piloter l'agent.
 
 ## OpenCode, c'est quoi ?
 
@@ -25,6 +25,21 @@ Un agent de code repose généralement sur plusieurs éléments :
 
 L'agent ne connaît pas automatiquement toutes les décisions prises dans un projet. Il ne voit que le contexte disponible : les fichiers consultés, les instructions, la conversation et les résultats des outils. Plus la tâche est cadrée, plus il a de chances de produire une réponse pertinente.
 
+### Installer et lancer OpenCode
+
+```bash
+# macOS / Linux
+curl -fsSL https://opencode.ai/v2/install | bash
+
+# ou via npm
+npm install -g @opencode/cli
+
+# puis, à la racine du dépôt
+opencode
+```
+
+Sous Windows, un binaire autonome est disponible en téléchargement sur le site d'OpenCode ; les gestionnaires de paquets Windows ne sont pas pris en charge. Une fois lancé, l'interface permet d'ouvrir une session, de choisir un modèle avec `/models` et de connecter un fournisseur avec `/connect`.
+
 ## Pourquoi ce projet m'enthousiasme
 
 Ce qui me plaît, ce n'est pas seulement de gagner quelques minutes en écrivant du code. C'est de pouvoir consacrer davantage de temps aux décisions qui comptent : comprendre le besoin, choisir une architecture simple, repérer les effets de bord et vérifier que l'expérience reste cohérente.
@@ -32,6 +47,125 @@ Ce qui me plaît, ce n'est pas seulement de gagner quelques minutes en écrivant
 OpenCode est particulièrement intéressant dans un dépôt existant, car le travail ne se limite pas à générer un nouveau fichier. L'agent peut d'abord chercher les conventions du projet et les réutiliser. Je peux ainsi lui demander d'ajouter une fonctionnalité tout en gardant les patterns, le formatage et le comportement déjà en place.
 
 Cela ne rend pas le développement automatique. Cela rend la collaboration différente : je formule un objectif, l'agent m'aide à explorer et à exécuter, puis je reste responsable des décisions et du résultat.
+
+## Qwen 4, un modèle taillé pour les agents
+
+En décembre 2026, la famille **Qwen 4** est devenue une option crédible pour piloter un agent de code. Deux modèles méritent d'être distingués :
+
+- **Qwen4-Max**, publié le 16 novembre 2026 : le modèle phare d'Alibaba, accessible via l'API Qwen Cloud. Environ 2,4 billions de paramètres dont 71 milliards activés, une fenêtre de 1 million de tokens, la vision native, le tool calling et les sorties structurées. Il est compatible avec les API OpenAI et Anthropic, ce qui simplifie son branchement dans un outil existant.
+- **Qwen4-35B-A3B**, publié les 3 et 4 décembre 2026 sous licence Apache 2.0 : un modèle MoE de 35 milliards de paramètres dont environ 3 milliards activés par token, complété par des embeddings n-gram. Il accepte texte, images et vidéo, gère 1 million de tokens de contexte et expose des niveaux de raisonnement (`xhigh`, `high`, `low`, `off`). Ses poids ouverts permettent de le faire tourner en local.
+
+Pour un agent de développement, ces caractéristiques comptent à plusieurs titres. Un grand contexte aide à explorer un dépôt et à garder les conventions en mémoire. Le tool calling et les sorties structurées sont indispensables pour lire, modifier et vérifier des fichiers de façon fiable. Et la possibilité de faire tourner un modèle ouvert en local offre une alternative intéressante quand le code ne peut pas sortir de la machine ou que le coût des tokens devient un sujet.
+
+Il faut néanmoins rester prudent. Les benchmarks mis en avant par les éditeurs ne remplacent pas une évaluation sur ses propres tâches. Le raisonnement activé par défaut (`high`) peut produire des réponses longues et coûteuses, et il faut vérifier que le modèle appelle correctement les outils plutôt que de supposer qu'il le fera. Enfin, Qwen4-35B-A3B n'est pas Qwen4-Max : les deux n'ont ni le même coût, ni les mêmes performances.
+
+## Brancher Qwen 4 dans OpenCode
+
+Le branchement reste classique, puisqu'OpenCode sépare le modèle des outils et du contexte :
+
+1. **Avec Qwen4-Max**, créer une clé sur Qwen Cloud, déclarer un provider compatible OpenAI dans la configuration d'OpenCode (URL de base et clé), puis sélectionner le modèle `qwen4-max`.
+2. **Avec Qwen4-35B-A3B en local**, démarrer un serveur compatible OpenAI (llama.cpp, vLLM, SGLang ou MLX selon la machine), déclarer ce serveur comme provider local, puis choisir `Qwen/Qwen4-35B-A3B`.
+3. **Vérifier le tool calling** sur une tâche courte avant de lancer un refactor : l'agent doit pouvoir chercher dans le dépôt, modifier un fichier et exécuter une vérification.
+4. **Ajuster l'effort de raisonnement** : `low` pour une modification simple, `high` ou `xhigh` pour un diagnostic complexe, en surveillant les tokens consommés.
+
+Un modèle local demande aussi de la mémoire et du temps d'inférence. Sur un laptop, la version quantifiée est souvent le seul moyen réaliste de tester ; sur un serveur, il faut dimensionner le GPU en fonction du contexte souhaité. Dans les deux cas, je garde les permissions de l'agent limitées et je ne place pas de secrets dans le contexte.
+
+### La configuration, concrètement
+
+OpenCode se configure dans `opencode.json` (ou `opencode.jsonc`). Voici un provider Qwen Cloud compatible OpenAI :
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "qwen/qwen4-max",
+  "providers": {
+    "qwen": {
+      "name": "Qwen Cloud",
+      "env": ["QWEN_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://votre-endpoint-qwen/v1"
+      },
+      "models": {
+        "qwen4-max": { "name": "Qwen4-Max" }
+      }
+    }
+  }
+}
+```
+
+```bash
+export QWEN_API_KEY="sk-..."
+opencode
+# puis /models pour sélectionner qwen/qwen4-max
+```
+
+Pour Qwen4-35B-A3B en local, le même mécanisme pointe vers un serveur vLLM compatible OpenAI :
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "qwen-local/qwen4-35b-a3b",
+  "providers": {
+    "qwen-local": {
+      "name": "Qwen local (vLLM)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8000/v1"
+      },
+      "models": {
+        "qwen4-35b-a3b": {
+          "name": "Qwen4-35B-A3B",
+          "modelID": "Qwen/Qwen4-35B-A3B"
+        }
+      }
+    }
+  }
+}
+```
+
+```bash
+vllm serve Qwen/Qwen4-35B-A3B --max-model-len 131072
+```
+
+L'effort de raisonnement se règle au niveau du modèle, dans le corps de la requête :
+
+```json
+{
+  "providers": {
+    "qwen": {
+      "models": {
+        "qwen4-max": {
+          "name": "Qwen4-Max",
+          "body": { "reasoning_effort": "high" }
+        }
+      }
+    }
+  }
+}
+```
+
+Le cycle de travail ressemble alors à ceci :
+
+```flow
+title: Boucle d'un agent de code
+lane user: Human
+lane agent: OpenCode | Qwen 4
+lane repo: Repository
+
+node prompt start user 1 : prompt + AGENTS.md
+node qwen step agent 1 : Qwen 4 | raisonnement
+node read tool repo 2 : read / search | contexte du dépôt
+node edit tool repo 3 : edit | diff proposé
+node bash tool repo 4 : bash | tests · lint · build
+node review end user 4 : revue humaine | itération
+
+prompt -> qwen
+qwen -> read
+read -> edit
+edit -> bash
+bash -> review : relance
+```
 
 ## Ma méthode de travail avec un agent IA
 
@@ -44,6 +178,27 @@ Par exemple :
 > Ajoute un filtre par statut à la liste des commandes. Réutilise les composants et conventions déjà présents. Ne modifie pas le comportement de la pagination. Ajoute des tests pour le filtre et lance les vérifications ciblées.
 
 L'agent sait ainsi ce qu'il doit faire, mais aussi ce qu'il doit préserver.
+
+Pour les règles qui valent pour tout le dépôt, je les place dans un fichier `AGENTS.md` à la racine. OpenCode le charge automatiquement au démarrage de la session.
+
+```md
+# Projet — conventions
+
+- Lancer `pnpm test` et `pnpm typecheck` après chaque modification.
+- Garder les composants dans `components/`, les appels API dans `lib/`.
+- Ne jamais éditer les fichiers générés dans `generated/`.
+- Réutiliser les composants existants plutôt que d'en créer de nouveaux.
+```
+
+```text
+$ opencode
+
+> Ajoute un filtre par statut à la liste des commandes.
+  Réutilise les composants existants, ne touche pas à la pagination,
+  puis lance les tests ciblés.
+```
+
+Les fichiers `AGENTS.md` peuvent aussi être plus spécifiques : un fichier dans un sous-dossier affine les règles pour la zone qu'il couvre, et OpenCode combine les instructions du plus général au plus proche du code.
 
 ### 2. Comprendre avant de modifier
 
@@ -98,4 +253,4 @@ La compréhension du produit, les arbitrages, la qualité des exigences et la re
 
 OpenCode m'enthousiasme parce qu'il rend la collaboration avec un agent de code concrète et proche du travail quotidien dans un projet. On peut explorer, raisonner, modifier et vérifier dans le même environnement, tout en adaptant les modèles et les outils à ses besoins.
 
-Ma règle reste simple : **cadrer avant d'agir, avancer par étapes, puis vérifier le résultat**. L'agent peut écrire vite ; c'est la qualité de notre collaboration et de notre relecture qui transforme cette vitesse en logiciel fiable.
+Ma règle reste simple : **cadrer avant d'agir, avancer par étapes, puis vérifier le résultat**. Le choix du modèle compte, mais il ne remplace pas cette méthode : Qwen 4 rend l'agent plus capable sur de longs contextes et le tool calling, pas plus responsable du résultat. L'agent peut écrire vite ; c'est la qualité de notre collaboration et de notre relecture qui transforme cette vitesse en logiciel fiable.

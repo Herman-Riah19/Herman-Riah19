@@ -3,6 +3,7 @@ import { MdxContent } from "./mdx-component";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { SectionHeading } from "@/components/container/section-heading";
+import { HexagonPattern } from "@/components/magicui/hexagon-pattern";
 
 export default async function PageDetailBlog({
   params,
@@ -39,11 +40,16 @@ export default async function PageDetailBlog({
 
         {frontmatter.banner_url && (
           <figure className="mt-8 border border-border bg-card p-2">
-            <div className="relative aspect-[16/8] overflow-hidden border border-border">
+            <div className="relative aspect-[16/8] overflow-hidden border border-border bg-background">
+              <HexagonPattern
+                radius={32}
+                gap={14}
+                className="fill-primary/30 stroke-primary/30 opacity-40"
+              />
               <img
                 src={frontmatter.banner_url}
                 alt={frontmatter.title}
-                className="h-full w-full object-cover"
+                className="relative z-10 h-full w-full object-cover"
               />
             </div>
             <figcaption className="flex justify-between px-2 pt-2 text-[9px] uppercase tracking-[0.2em] text-muted-foreground">

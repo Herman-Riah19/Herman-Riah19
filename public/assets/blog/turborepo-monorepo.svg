@@ -1,52 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
   <defs>
-    <linearGradient id="bg" x1="110" y1="30" x2="1450" y2="860" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#201811"/>
-      <stop offset=".5" stop-color="#14110F"/>
-      <stop offset="1" stop-color="#0B0B0D"/>
+    <linearGradient id="accent" x1="888" y1="204" x2="1394" y2="683" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9FD8E6"/>
+      <stop offset=".5" stop-color="#6FB6D2"/>
+      <stop offset="1" stop-color="#3D8FB8"/>
     </linearGradient>
-    <linearGradient id="orange" x1="888" y1="204" x2="1394" y2="683" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FDE68A"/>
-      <stop offset=".45" stop-color="#FB923C"/>
-      <stop offset="1" stop-color="#EA580C"/>
-    </linearGradient>
-    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
-      <path d="M42 0H0V42" stroke="#FDBA74" stroke-opacity=".07"/>
-    </pattern>
-    <filter id="glow" x="803" y="110" width="669" height="692" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur stdDeviation="48"/>
-    </filter>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(1180 430) rotate(90) scale(340 380)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDCF" stop-opacity=".20"/>
+      <stop offset=".55" stop-color="#1D7F9C" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#1D7F9C" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
-  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
-  <circle cx="1140" cy="456" r="205" fill="#F97316" fill-opacity=".24" filter="url(#glow)"/>
-  <g stroke="url(#orange)" stroke-opacity=".75" stroke-width="4">
+
+  <circle cx="1180" cy="430" r="380" fill="url(#glow)"/>
+
+  <g stroke="url(#accent)" stroke-opacity=".7" stroke-width="4">
     <path d="M1215 316v72m-176 0h352m-352 0v52m176-52v52m176-52v52"/>
     <path d="M1039 506v62h176v-62m0 62h176v-62"/>
   </g>
+
   <g>
-    <rect x="1040" y="235" width="350" height="82" rx="18" fill="#211910" stroke="#C2410C"/>
-    <text x="1215" y="269" fill="#FDBA74" font-family="ui-monospace,monospace" font-size="15" text-anchor="middle">TASK GRAPH</text>
-    <text x="1215" y="297" fill="#FFF7ED" font-family="ui-monospace,monospace" font-size="20" text-anchor="middle">turbo run build</text>
-    <rect x="950" y="440" width="178" height="68" rx="14" fill="#1A1715" stroke="#9A3412"/>
-    <rect x="1126" y="440" width="178" height="68" rx="14" fill="#1A1715" stroke="#9A3412"/>
-    <rect x="1302" y="440" width="178" height="68" rx="14" fill="#1A1715" stroke="#9A3412"/>
-    <text x="1039" y="481" fill="#FFEDD5" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">apps/web</text>
-    <text x="1215" y="481" fill="#FFEDD5" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">packages/ui</text>
-    <text x="1391" y="481" fill="#FFEDD5" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">packages/db</text>
-    <rect x="1023" y="568" width="384" height="82" rx="17" fill="#1C1917" stroke="#7C2D12"/>
-    <path d="M1050 608h38" stroke="#FB923C" stroke-width="5" stroke-linecap="round"/>
-    <path d="m1078 597 12 11-12 11" stroke="#FB923C" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-    <text x="1110" y="614" fill="#FDBA74" font-family="ui-monospace,monospace" font-size="18">CACHE HIT</text>
-    <rect x="1039" y="675" width="352" height="12" rx="6" fill="#29211C"/>
-    <rect x="1039" y="675" width="270" height="12" rx="6" fill="url(#orange)"/>
+    <rect x="1040" y="235" width="350" height="82" rx="18" fill="#0C1A23" fill-opacity=".93" stroke="#2D4C5B"/>
+    <text x="1215" y="269" fill="#A7D9E7" font-family="ui-monospace,monospace" font-size="15" text-anchor="middle">TASK GRAPH</text>
+    <text x="1215" y="297" fill="#E7F4F7" font-family="ui-monospace,monospace" font-size="20" text-anchor="middle">turbo run build</text>
+    <rect x="950" y="440" width="178" height="68" rx="14" fill="#10262F" fill-opacity=".93" stroke="#356073"/>
+    <rect x="1126" y="440" width="178" height="68" rx="14" fill="#10262F" fill-opacity=".93" stroke="#356073"/>
+    <rect x="1302" y="440" width="178" height="68" rx="14" fill="#10262F" fill-opacity=".93" stroke="#356073"/>
+    <text x="1039" y="481" fill="#DCEDF2" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">apps/web</text>
+    <text x="1215" y="481" fill="#DCEDF2" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">packages/ui</text>
+    <text x="1391" y="481" fill="#DCEDF2" font-family="ui-monospace,monospace" font-size="17" text-anchor="middle">packages/db</text>
+    <rect x="1023" y="568" width="384" height="82" rx="17" fill="#10262F" fill-opacity=".93" stroke="#2D4C5B"/>
+    <path d="M1050 608h38" stroke="#6FB6D2" stroke-width="5" stroke-linecap="round"/>
+    <path d="m1078 597 12 11-12 11" stroke="#6FB6D2" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <text x="1110" y="614" fill="#A7D9E7" font-family="ui-monospace,monospace" font-size="18">CACHE HIT</text>
+    <rect x="1039" y="675" width="352" height="12" rx="6" fill="#223B46"/>
+    <rect x="1039" y="675" width="270" height="12" rx="6" fill="url(#accent)"/>
   </g>
+
   <g>
-    <text x="144" y="242" fill="#FDBA74" font-family="ui-monospace,monospace" font-size="18" letter-spacing="5">FIELD NOTES / 03</text>
-    <text x="140" y="359" fill="#FFF7ED" font-family="Georgia,serif" font-size="76" font-weight="700">Turborepo</text>
-    <text x="140" y="447" fill="#FFF7ED" font-family="Georgia,serif" font-size="68" font-weight="700">Monorepo workflow</text>
-    <text x="144" y="512" fill="#A8A29E" font-family="ui-monospace,monospace" font-size="21">DEPENDENCY GRAPH · REMOTE CACHE</text>
-    <path d="M144 566h92" stroke="#FB923C" stroke-linecap="round" stroke-width="6"/>
+    <text x="144" y="242" fill="#9AD6E6" font-family="ui-monospace,monospace" font-size="18" letter-spacing="5">FIELD NOTES / 03</text>
+    <text x="140" y="359" fill="#EFF9FC" font-family="Georgia,serif" font-size="76" font-weight="700">Turborepo</text>
+    <text x="140" y="447" fill="#EFF9FC" font-family="Georgia,serif" font-size="68" font-weight="700">Monorepo workflow</text>
+    <text x="144" y="512" fill="#8AA8B4" font-family="ui-monospace,monospace" font-size="21">DEPENDENCY GRAPH · REMOTE CACHE</text>
+    <path d="M144 566h92" stroke="url(#accent)" stroke-linecap="round" stroke-width="6"/>
   </g>
-  <text x="144" y="810" fill="#78716C" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3">HERMAN RIAH / ENGINEERING JOURNAL</text>
+
+  <g>
+    <rect x="140" y="612" width="166" height="52" rx="14" fill="#0B1820" fill-opacity=".85" stroke="#2A4A59"/>
+    <g transform="translate(156 626)"><path d="M11.9906 4.1957c-4.2998 0-7.7981 3.501-7.7981 7.8043s3.4983 7.8043 7.7981 7.8043c4.2999 0 7.7982-3.501 7.7982-7.8043s-3.4983-7.8043-7.7982-7.8043m0 11.843c-2.229 0-4.0356-1.8079-4.0356-4.0387s1.8065-4.0387 4.0356-4.0387S16.0262 9.7692 16.0262 12s-1.8065 4.0388-4.0356 4.0388m.6534-13.1249V0C18.9726.3386 24 5.5822 24 12s-5.0274 11.66-11.356 12v-2.9139c4.7167-.3372 8.4516-4.2814 8.4516-9.0861s-3.735-8.749-8.4516-9.0861M5.113 17.9586c-1.2502-1.4446-2.0562-3.2845-2.2-5.3046H0c.151 2.8266 1.2808 5.3917 3.051 7.3668l2.0606-2.0622zM11.3372 24v-2.9139c-2.02-.1439-3.8584-.949-5.3019-2.2018l-2.0606 2.0623c1.975 1.773 4.538 2.9022 7.361 3.0534z" fill="#FF1E56"/></g>
+    <text x="194" y="644" fill="#D6E6EC" font-family="ui-monospace,monospace" font-size="14">Turborepo</text>
+
+    <rect x="316" y="612" width="158" height="52" rx="14" fill="#0B1820" fill-opacity=".85" stroke="#2A4A59"/>
+    <g transform="translate(332 626)"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z" fill="#F4F8FA"/></g>
+    <text x="370" y="644" fill="#D6E6EC" font-family="ui-monospace,monospace" font-size="14">Next.js</text>
+
+    <rect x="484" y="612" width="128" height="52" rx="14" fill="#0B1820" fill-opacity=".85" stroke="#2A4A59"/>
+    <g transform="translate(500 626)"><path d="M0 0v7.5h7.5V0zm8.25 0v7.5h7.498V0zm8.25 0v7.5H24V0zM2 2h3.5v3.5H2zm8.25 0h3.498v3.5H10.25zm8.25 0H22v3.5h-3.5zM8.25 8.25v7.5h7.498v-7.5zm8.25 0v7.5H24v-7.5zm2 2H22v3.5h-3.5zM0 16.5V24h7.5v-7.5zm8.25 0V24h7.498v-7.5zm8.25 0V24H24v-7.5z" fill="#F69220"/></g>
+    <text x="538" y="644" fill="#D6E6EC" font-family="ui-monospace,monospace" font-size="14">pnpm</text>
+  </g>
+
+  <text x="144" y="810" fill="#5A7682" font-family="ui-monospace,monospace" font-size="16" letter-spacing="3">HERMAN RIAH / ENGINEERING JOURNAL</text>
 </svg>
