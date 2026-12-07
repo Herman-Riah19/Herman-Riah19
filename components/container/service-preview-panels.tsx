@@ -408,9 +408,6 @@ const WebPreview = ({ service, labels }: PreviewProps) => (
   </div>
 );
 
-/* ---------------------------------------------------------------- */
-/*  3. Backend — API topology                                       */
-/* ---------------------------------------------------------------- */
 
 const BACKEND_SERVICES = ["NestJS", "FastAPI", "Rust"];
 const BACKEND_DATA = ["PostgreSQL", "Redis"];
