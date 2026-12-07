@@ -7,9 +7,6 @@ import {
   Code2,
   Server,
   Cloud,
-  ArrowUpRight,
-  Pause,
-  Play,
   type LucideIcon,
 } from "lucide-react";
 import BlurFade from "@/components/container/blur-fade";
@@ -17,7 +14,6 @@ import { BLUR_FADE_DELAY } from "@/lib/constant";
 import { useSafeMotion } from "@/hooks/useSafeMotion";
 import { Terminal } from "@/components/magicui/terminal";
 import { HexagonPattern } from "@/components/magicui/hexagon-pattern";
-import { BorderBeam } from "@/components/magicui/border-beam";
 import {
   ServicePreviewPanel,
   type ServicePreviewData,
@@ -51,9 +47,10 @@ const ServiceChoices = ({
   onSelect,
   isAutoRotateEnabled,
 }: ServiceChoicesProps) => (
-  <div className="relative z-10 grid grid-cols-2 border-t border-white/10 bg-black/10 lg:grid-cols-4">
+  <div className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
     {services.map((service, index) => {
       const isActive = index === activeServiceIndex;
+      const Icon = service.icon;
 
       return (
         <button
@@ -62,37 +59,45 @@ const ServiceChoices = ({
           aria-pressed={isActive}
           onClick={() => onSelect(index)}
           className={cn(
-            "group relative min-h-24 min-w-0 touch-manipulation border-b border-white/10 p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0",
+            "group relative flex min-h-[4.5rem] min-w-0 touch-manipulation flex-col overflow-hidden rounded-xl border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
             isActive
-              ? "bg-white/[0.06] text-white"
-              : "text-white/50 hover:bg-white/[0.04] hover:text-white/80",
+              ? "border-primary/40 bg-primary/[0.06] text-foreground"
+              : "border-border/80 bg-card/30 text-muted-foreground hover:border-border hover:bg-card/60 hover:text-foreground",
           )}
         >
           <div className="flex items-center justify-between gap-3">
-            <span className="line-clamp-2 text-xs font-medium md:text-sm">
-              {service.title}
+            <span
+              className={cn(
+                "font-mono text-[9px] uppercase tracking-[0.2em]",
+                isActive ? "text-primary" : "text-muted-foreground/70",
+              )}
+            >
+              0{index + 1}
             </span>
-            <ArrowUpRight
+            <Icon
               aria-hidden="true"
               className={cn(
-                "h-4 w-4 shrink-0 transition-transform",
+                "h-3.5 w-3.5 shrink-0 transition-colors",
                 isActive
-                  ? "text-rose-300"
-                  : "opacity-40 group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
+                  ? "text-primary"
+                  : "text-muted-foreground/70 group-hover:text-foreground",
               )}
             />
           </div>
-          <p className="mt-1 hidden line-clamp-1 text-xs leading-relaxed opacity-60 md:block">
+          <span className="mt-1.5 line-clamp-2 text-[11px] font-medium text-current md:text-xs">
+            {service.title}
+          </span>
+          <p className="mt-0.5 hidden line-clamp-1 text-[10px] leading-4 text-muted-foreground md:block">
             {service.description}
           </p>
           <span
-            className="absolute inset-x-4 bottom-0 h-1 overflow-hidden rounded-full bg-white/10"
+            className="absolute inset-x-0 bottom-0 h-0.5 bg-border/70"
             aria-hidden="true"
           >
             {isActive && isAutoRotateEnabled && (
               <span
                 key={service.id}
-                className="service-progress block h-full origin-left rounded-full bg-primary"
+                className="service-progress block h-full origin-left bg-primary"
                 style={{
                   animation: `service-progress ${SERVICE_ROTATION_DELAY}ms linear forwards`,
                 }}
@@ -180,7 +185,6 @@ export const ServicesSection = () => {
   ];
 
   const activeService = services[activeServiceIndex];
-  const ActiveIcon = activeService.icon;
 
   useEffect(() => {
     const motionPreference = window.matchMedia(
@@ -231,6 +235,23 @@ export const ServicesSection = () => {
     build: t("preview.build"),
     test: t("preview.test"),
     release: t("preview.release"),
+    requests: t("preview.requests"),
+    duration: t("preview.duration"),
+    checks: t("preview.checks"),
+    alerts: t("preview.alerts"),
+    slos: t("preview.slos"),
+    issues: t("preview.issues"),
+    quiet: t("preview.quiet"),
+    open: t("preview.open"),
+    operational: t("preview.operational"),
+    gateway: t("preview.gateway"),
+    live: t("preview.live"),
+    context: t("preview.context"),
+    toolCalls: t("preview.toolCalls"),
+    latency: t("preview.latency"),
+    uptime: t("preview.uptime"),
+    throughput: t("preview.throughput"),
+    recentRequests: t("preview.recentRequests"),
   };
 
   return (
@@ -259,10 +280,10 @@ export const ServicesSection = () => {
             mode="window"
             title="HERMAN / ENGINEERING"
             status={`WORKSPACE / ${activeService.eyebrow}`}
-            className="mx-auto h-auto max-w-7xl rounded-2xl border-white/10 bg-[#101114] text-white shadow-2xl shadow-black/30"
+            className="mx-auto h-auto max-w-7xl rounded-2xl border-border bg-[#101114] text-white shadow-2xl shadow-black/30 md:h-[35rem]"
             contentClassName="relative overflow-hidden rounded-b-2xl p-0 text-white"
           >
-            <div className="relative min-h-[22rem] md:min-h-[26rem] lg:min-h-[28rem]">
+            <div className="relative flex h-full min-h-0 flex-col">
               <HexagonPattern
                 hexagons={[
                   [1, 1],
@@ -274,60 +295,28 @@ export const ServicesSection = () => {
                   [6, 3],
                   [8, 5],
                 ]}
-                className="pointer-events-none absolute inset-0 opacity-25 [mask-image:linear-gradient(to_bottom_right,white,transparent,transparent)]"
+                className="pointer-events-none absolute inset-0 opacity-20 [mask-image:linear-gradient(to_bottom_right,white,transparent,transparent)]"
               />
-              {isAutoRotateEnabled && !prefersReducedMotion && (
-                <BorderBeam
-                  size={160}
-                  duration={12}
-                  colorFrom="#fb7185"
-                  colorTo="#a855f7"
-                />
-              )}
 
               <div
                 aria-live={isAutoRotateEnabled ? "off" : "polite"}
-                className="relative z-10 grid gap-4 p-4 md:gap-6 md:p-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-8"
+                className="relative z-10 flex min-h-0 flex-1 flex-col p-4 md:p-6 lg:p-7"
               >
-                <div className="space-y-3">
-                  <div className="flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white/60">
-                    <ActiveIcon
-                      aria-hidden="true"
-                      className="h-3.5 w-3.5 text-rose-300"
-                    />
-                    {activeService.eyebrow}
-                  </div>
-                  <h3
-                    className="text-balance font-serif text-lg tracking-tight text-white md:text-2xl"
-                    data-testid={`feature-${activeServiceIndex}-title`}
-                  >
-                    {activeService.title}
-                  </h3>
-                  <p
-                    className="font-sans text-xs leading-relaxed text-white/70 md:text-sm"
-                    data-testid={`feature-${activeServiceIndex}-content`}
-                  >
-                    {activeService.description}
-                  </p>
-                </div>
-
-                <div className="relative z-10 min-w-0 overflow-hidden rounded-xl border border-white/10 bg-black/20 p-4 md:p-6">
-                  <ServicePreviewPanel
-                    service={activeService}
-                    chartNote={t("chartNote")}
-                    labels={previewLabels}
-                  />
-                </div>
+                <ServicePreviewPanel
+                  service={activeService}
+                  chartNote={t("chartNote")}
+                  labels={previewLabels}
+                />
               </div>
-
-              <ServiceChoices
-                services={services}
-                activeServiceIndex={activeServiceIndex}
-                onSelect={setActiveServiceIndex}
-                isAutoRotateEnabled={isAutoRotateEnabled}
-              />
             </div>
           </Terminal>
+
+          <ServiceChoices
+            services={services}
+            activeServiceIndex={activeServiceIndex}
+            onSelect={setActiveServiceIndex}
+            isAutoRotateEnabled={isAutoRotateEnabled}
+          />
         </BlurFade>
       </div>
     </section>

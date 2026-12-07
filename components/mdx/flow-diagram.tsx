@@ -216,8 +216,17 @@ const longestSegmentMidpoint = (points: Pt[]): Pt | undefined => {
 
 type Drawing = { width: number; height: number; edges: DrawnEdge[] };
 
-export function FlowDiagram({ source }: { source: string }) {
+export function FlowDiagram({
+  source,
+  compact = false,
+}: {
+  source: string;
+  compact?: boolean;
+}) {
   const { title, lanes, nodes, edges } = useMemo(() => parse(source), [source]);
+  const rowHeight = compact ? 68 : ROW_HEIGHT;
+  const laneMinWidth = compact ? 200 : LANE_MIN_WIDTH;
+  const nodeMaxWidth = compact ? 190 : NODE_MAX_WIDTH;
 
   const canvasRef = useRef<HTMLDivElement | null>(null);
   const nodeRefs = useRef(new Map<string, HTMLDivElement>());
@@ -376,14 +385,21 @@ export function FlowDiagram({ source }: { source: string }) {
   if (!nodes.length) return null;
 
   return (
-    <figure className="my-6 overflow-hidden rounded-xl border border-border bg-card/30">
-      <div className="flex items-center gap-2 border-b border-border bg-muted/20 px-4 py-2.5">
-        <span className="flex h-6 w-6 items-center justify-center rounded-md border border-primary/30 bg-primary/10 text-primary">
-          <GitBranch className="h-3.5 w-3.5" />
-        </span>
-        <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Flow</span>
-        {title ? <span className="ml-auto text-xs text-foreground/80">{title}</span> : null}
-      </div>
+    <figure
+      className={cn(
+        "overflow-hidden rounded-xl border border-border bg-card/30",
+        compact ? "my-0 border-0 bg-transparent" : "my-6",
+      )}
+    >
+      {!compact ? (
+        <div className="flex items-center gap-2 border-b border-border bg-muted/20 px-4 py-2.5">
+          <span className="flex h-6 w-6 items-center justify-center rounded-md border border-primary/30 bg-primary/10 text-primary">
+            <GitBranch className="h-3.5 w-3.5" />
+          </span>
+          <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Flow</span>
+          {title ? <span className="ml-auto text-xs text-foreground/80">{title}</span> : null}
+        </div>
+      ) : null}
 
       <div className="overflow-x-auto">
         <div
@@ -392,7 +408,7 @@ export function FlowDiagram({ source }: { source: string }) {
           style={{
             width: "100%",
             maxWidth: lanes.length === 1 ? 420 : undefined,
-            minWidth: lanes.length * LANE_MIN_WIDTH,
+            minWidth: lanes.length * laneMinWidth,
           }}
         >
           <svg
@@ -457,7 +473,7 @@ export function FlowDiagram({ source }: { source: string }) {
 
                 <div
                   className="relative"
-                  style={{ height: rowCount * ROW_HEIGHT + 28 }}
+                  style={{ height: rowCount * rowHeight + 28 }}
                 >
                   {(nodesByLane.get(lane.id) ?? []).map((node) => (
                     <div
@@ -468,9 +484,9 @@ export function FlowDiagram({ source }: { source: string }) {
                       }}
                       className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2"
                       style={{
-                        top: (node.row - 0.5) * ROW_HEIGHT + 16,
+                        top: (node.row - 0.5) * rowHeight + 16,
                         width: node.type === "decision" ? 136 : "calc(100% - 32px)",
-                        maxWidth: node.type === "decision" ? undefined : NODE_MAX_WIDTH,
+                        maxWidth: node.type === "decision" ? undefined : nodeMaxWidth,
                       }}
                     >
                       <NodeView node={node} />

@@ -1,18 +1,14 @@
 import {
   ArrowRight,
   Bot,
-  Braces,
-  Cloud,
   Code2,
   Database,
-  GitBranch,
+  Globe,
   Monitor,
-  Network,
   Server,
-  ShieldCheck,
-  Smartphone,
-  Tablet,
+  type LucideIcon,
 } from "lucide-react";
+import { FlowDiagram } from "@/components/mdx/flow-diagram";
 
 export type ServicePreviewId = "agentic" | "web" | "backend" | "operations";
 
@@ -38,6 +34,23 @@ export interface ServicePreviewLabels {
   build: string;
   test: string;
   release: string;
+  requests: string;
+  duration: string;
+  checks: string;
+  alerts: string;
+  slos: string;
+  issues: string;
+  quiet: string;
+  open: string;
+  operational: string;
+  gateway: string;
+  live: string;
+  context: string;
+  toolCalls: string;
+  latency: string;
+  uptime: string;
+  throughput: string;
+  recentRequests: string;
 }
 
 interface PreviewProps {
@@ -45,12 +58,42 @@ interface PreviewProps {
   labels: ServicePreviewLabels;
 }
 
+/* ---------------------------------------------------------------- */
+/*  Shared building blocks                                          */
+/* ---------------------------------------------------------------- */
+
+const PanelHeader = ({
+  service,
+  icon: Icon,
+  badge,
+}: {
+  service: ServicePreviewData;
+  icon: LucideIcon;
+  badge: string;
+}) => (
+  <div className="flex shrink-0 items-start justify-between gap-3">
+    <div className="min-w-0">
+      <div className="flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+        <Icon aria-hidden="true" className="h-3.5 w-3.5 text-primary" />
+        {service.eyebrow}
+      </div>
+      <h3 className="mt-1 line-clamp-2 font-serif text-lg tracking-tight text-foreground md:text-2xl">
+        {service.title}
+      </h3>
+    </div>
+    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.16em] text-primary">
+      <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+      {badge}
+    </span>
+  </div>
+);
+
 const StackChips = ({ technologies }: { technologies: string[] }) => (
-  <div className="flex flex-wrap gap-2">
+  <div className="mt-3 flex shrink-0 flex-wrap gap-1.5">
     {technologies.map((technology) => (
       <span
         key={technology}
-        className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] text-white/55"
+        className="rounded border border-border/70 bg-card/40 px-2 py-0.5 text-[9px] text-muted-foreground"
       >
         {technology}
       </span>
@@ -58,271 +101,523 @@ const StackChips = ({ technologies }: { technologies: string[] }) => (
   </div>
 );
 
+const MicroStat = ({ label, value }: { label: string; value: string }) => (
+  <div className="min-w-0 rounded-md border border-border/60 bg-card/40 px-2 py-1.5">
+    <div className="truncate text-[8px] uppercase tracking-[0.12em] text-muted-foreground">
+      {label}
+    </div>
+    <div className="mt-0.5 truncate font-mono text-[11px] font-semibold text-foreground">
+      {value}
+    </div>
+  </div>
+);
+
+const HighlightTiles = ({
+  highlights,
+  label,
+}: {
+  highlights: string[];
+  label: string;
+}) => (
+  <div className="grid content-start gap-2 md:h-full md:auto-rows-fr md:content-stretch">
+    {highlights.map((highlight, index) => (
+      <div
+        key={highlight}
+        className="flex flex-col justify-between rounded-lg border border-border/70 bg-card/40 p-2.5"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-primary/80">
+            {label} 0{index + 1}
+          </span>
+          <span
+            aria-hidden="true"
+            className="h-1 w-1 rounded-full bg-primary/60"
+          />
+        </div>
+        <p className="mt-1 text-[10px] leading-4 text-foreground/85 md:text-[11px]">
+          {highlight}
+        </p>
+      </div>
+    ))}
+  </div>
+);
+
+/* ---------------------------------------------------------------- */
+/*  1. Agentic — orchestration flow                                 */
+/* ---------------------------------------------------------------- */
+
+const AGENTIC_FLOW = `
+lane user: User | input
+lane agent: OpenCode | planner
+lane tool: Tools | MCP · repo
+
+node prompt start user 1 : Prompt
+node plan step agent 1 : Orchestrator | plan tools
+node mcp step tool 1 : Read · Edit · Bash | context
+node answer end user 2 : Response | diff · tests
+
+prompt -> plan
+plan -> mcp
+mcp -> answer
+`;
+
+const AGENT_STEPS = [
+  { label: "Prompt", detail: "user input" },
+  { label: "Orchestrator", detail: "plan · tools" },
+  { label: "MCP tools", detail: "read · edit · bash" },
+  { label: "Response", detail: "diff · tests" },
+];
+
 const AgenticPreview = ({ service, labels }: PreviewProps) => (
-  <div className="space-y-3">
-    <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-white/45">
-      <Bot aria-hidden="true" className="h-3.5 w-3.5 text-rose-300" />
-      {labels.agentOrchestration}
-    </div>
+  <div className="flex h-full min-h-0 flex-col">
+    <PanelHeader service={service} icon={Bot} badge={labels.live} />
 
-    <div className="flex items-center justify-center gap-3 rounded-lg border border-rose-300/20 bg-rose-300/[0.06] px-4 py-2.5">
-      <Network aria-hidden="true" className="h-4 w-4 text-rose-300" />
-      <span className="text-xs font-medium text-white/85">{labels.orchestrator}</span>
-      <span className="font-mono text-[10px] text-white/35">MCP</span>
-    </div>
+    <div className="mt-3 grid min-h-0 flex-1 gap-3 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      <div className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-border/70 bg-card/30 p-3">
+        <div className="flex shrink-0 items-center justify-between pb-2">
+          <span className="text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+            {labels.agentOrchestration}
+          </span>
+          <span className="font-mono text-[9px] text-primary">
+            5 {labels.agent}s
+          </span>
+        </div>
 
-    <div className="grid gap-2 md:grid-cols-3">
-      {service.highlights.map((highlight, index) => {
-        const AgentIcon = [Bot, Braces, ShieldCheck][index % 3];
-
-        return (
-          <div
-            key={highlight}
-            className="rounded-lg border border-white/10 bg-white/[0.03] p-3"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[9px] uppercase tracking-widest text-white/35">
-                {labels.agent} 0{index + 1}
-              </span>
-              <AgentIcon aria-hidden="true" className="h-4 w-4 text-rose-300/80" />
-            </div>
-            <p className="mt-2 text-xs leading-relaxed text-white/80">
-              {highlight}
-            </p>
+        <div className="hidden min-h-0 flex-1 items-center md:flex">
+          <div className="w-full">
+            <FlowDiagram source={AGENTIC_FLOW} compact />
           </div>
-        );
-      })}
+        </div>
+
+        <ol className="space-y-1.5 md:hidden">
+          {AGENT_STEPS.map((step, index) => (
+            <li
+              key={step.label}
+              className="relative flex items-center gap-2 rounded-md border border-border/60 bg-card/40 px-2 py-1.5"
+            >
+              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-primary/10 font-mono text-[8px] text-primary">
+                {index + 1}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[10px] font-medium text-foreground">
+                  {step.label}
+                </p>
+                <p className="truncate text-[8px] text-muted-foreground">
+                  {step.detail}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-2 hidden shrink-0 grid-cols-3 gap-1.5 border-t border-border/60 pt-2 md:grid">
+          <MicroStat label={labels.context} value="128k" />
+          <MicroStat label={labels.toolCalls} value="12" />
+          <MicroStat label={labels.latency} value="1.4s" />
+        </div>
+      </div>
+
+      <HighlightTiles highlights={service.highlights} label={labels.agent} />
     </div>
 
     <StackChips technologies={service.stack} />
   </div>
 );
 
+/* ---------------------------------------------------------------- */
+/*  2. Web — browser / product preview                              */
+/* ---------------------------------------------------------------- */
+
+const WEB_BARS = [36, 58, 44, 72, 52, 66, 46, 78, 60, 88, 68, 82];
+
 const WebPreview = ({ service, labels }: PreviewProps) => (
-  <div className="space-y-3 font-sans">
-    <div className="flex items-center justify-between gap-3">
-      <div className="flex min-w-0 items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-        <Code2 aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />
-        <span className="truncate">{labels.responsiveWeb}</span>
+  <div className="flex h-full min-h-0 flex-col">
+    <PanelHeader service={service} icon={Code2} badge={labels.live} />
+
+    <div className="mt-3 grid min-h-0 flex-1 gap-3 md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+      <div className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-border/70 bg-background/50">
+        <div className="flex shrink-0 items-center gap-2 border-b border-border/60 bg-card/60 px-3 py-2">
+          <span className="flex gap-1" aria-hidden="true">
+            <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/40" />
+            <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/30" />
+            <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/20" />
+          </span>
+          <span className="mx-auto min-w-0 flex-1 truncate rounded-full border border-border/60 bg-background/70 px-3 py-0.5 text-center text-[9px] text-muted-foreground">
+            herman.dev
+          </span>
+          <Globe aria-hidden="true" className="h-3 w-3 text-muted-foreground" />
+        </div>
+
+        <div className="flex min-h-0 flex-1 flex-col gap-2.5 p-3">
+          <div className="flex shrink-0 items-start justify-between gap-3">
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="h-2 w-28 max-w-full rounded-sm bg-foreground/75" />
+              <div className="h-1.5 w-40 max-w-full rounded-sm bg-muted-foreground/30" />
+              <div className="h-1.5 w-32 max-w-full rounded-sm bg-muted-foreground/20" />
+            </div>
+            <span className="shrink-0 rounded-md bg-primary px-2.5 py-1 text-[8px] font-medium text-white">
+              Get started
+            </span>
+          </div>
+
+          <div className="grid shrink-0 grid-cols-3 gap-2">
+            {[
+              { value: "99", label: "Lighthouse" },
+              { value: "1.2s", label: "LCP" },
+              { value: "A+", label: "A11y" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-md border border-border/60 bg-card/40 px-2 py-1.5"
+              >
+                <div className="font-mono text-[11px] font-semibold text-primary">
+                  {stat.value}
+                </div>
+                <div className="text-[8px] uppercase tracking-[0.12em] text-muted-foreground">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex min-h-0 flex-1 items-end gap-1.5 rounded-md border border-border/60 bg-card/30 p-2">
+            {WEB_BARS.map((height, index) => (
+              <span
+                key={`${height}-${index}`}
+                className="flex-1 rounded-sm bg-primary/70"
+                style={{ height: `${height}%` }}
+              />
+            ))}
+          </div>
+        </div>
       </div>
-      <div
-        aria-hidden="true"
-        className="flex shrink-0 items-center gap-2 text-muted-foreground/60"
-      >
-        <Monitor className="h-3.5 w-3.5 text-primary" />
-        <Tablet className="h-3.5 w-3.5" />
-        <Smartphone className="h-3.5 w-3.5" />
-      </div>
+
+      <HighlightTiles highlights={service.highlights} label="0" />
     </div>
 
-    <div className="overflow-hidden rounded-xl border border-border bg-card/70 p-2 md:p-3">
-      <div className="relative min-h-[10rem] overflow-hidden rounded-lg border border-border bg-background/70 p-3 md:min-h-[12rem]">
-        <div className="flex items-center justify-between border-b border-border/80 pb-3">
-          <div className="flex items-center gap-2">
-            <span className="grid h-6 w-6 place-items-center rounded-md bg-primary/15 text-primary">
-              <Code2 aria-hidden="true" className="h-3.5 w-3.5" />
-            </span>
-            <span className="text-[9px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-              {service.eyebrow}
-            </span>
-          </div>
-          <div aria-hidden="true" className="flex items-center gap-1.5">
-            <span className="h-1 w-6 rounded-full bg-muted-foreground/30" />
-            <span className="h-1 w-4 rounded-full bg-primary/60" />
-          </div>
+    <StackChips technologies={service.stack} />
+  </div>
+);
+
+/* ---------------------------------------------------------------- */
+/*  3. Backend — API topology                                       */
+/* ---------------------------------------------------------------- */
+
+const BACKEND_SERVICES = ["NestJS", "FastAPI", "Rust"];
+const BACKEND_DATA = ["PostgreSQL", "Redis"];
+const BACKEND_REQUESTS = [
+  { method: "GET", path: "/api/projects", status: "200", duration: "12ms" },
+  { method: "POST", path: "/api/auth", status: "201", duration: "34ms" },
+  { method: "GET", path: "/api/users", status: "200", duration: "8ms" },
+];
+
+const TopologyArrow = () => (
+  <ArrowRight
+    aria-hidden="true"
+    className="mx-auto hidden h-4 w-4 shrink-0 text-primary/60 md:block"
+  />
+);
+
+const BackendPreview = ({ service, labels }: PreviewProps) => (
+  <div className="flex h-full min-h-0 flex-col">
+    <PanelHeader service={service} icon={Server} badge={labels.operational} />
+
+    <div className="mt-3 flex min-h-0 flex-1 flex-col gap-3">
+      <div className="grid shrink-0 grid-cols-3 gap-2">
+        <MicroStat label={labels.latency} value="42 ms" />
+        <MicroStat label={labels.uptime} value="99.98%" />
+        <MicroStat label={labels.throughput} value="1.2k rps" />
+      </div>
+
+      <div className="grid min-h-0 flex-1 gap-2 md:grid-cols-[minmax(0,0.85fr)_auto_minmax(0,1.35fr)_auto_minmax(0,1fr)] md:items-center">
+        <div className="flex flex-col items-center justify-center gap-1 rounded-lg border border-border/70 bg-card/40 p-3 text-center">
+          <Code2 aria-hidden="true" className="h-4 w-4 text-primary" />
+          <span className="text-[8px] uppercase tracking-[0.16em] text-muted-foreground">
+            {labels.clientApi}
+          </span>
+          <span className="text-[10px] text-foreground/80">React · Next.js</span>
         </div>
 
-        <div className="relative grid min-h-[6rem] grid-cols-[minmax(0,1fr)_5rem] items-center gap-2 py-2 md:min-h-[8rem] md:grid-cols-[minmax(0,1fr)_10rem]">
-          <div className="relative z-10 min-w-0">
-            <p className="text-[9px] uppercase tracking-[0.15em] text-primary">
-              {labels.responsiveWeb}
-            </p>
-            <h4 className="mt-1.5 line-clamp-2 font-serif text-sm font-semibold leading-snug text-foreground md:text-base">
-              {service.highlights[0]}
-            </h4>
-            <div aria-hidden="true" className="mt-2 flex items-center gap-2">
-              <span className="h-4 w-16 rounded-full bg-primary/80" />
-              <span className="h-4 w-9 rounded-full border border-border" />
-            </div>
-          </div>
-          <div
-            aria-hidden="true"
-            className="relative h-16 overflow-hidden rounded-lg border border-primary/15 bg-gradient-to-br from-primary/20 via-card to-muted md:h-32"
-          >
-            <span className="absolute -right-6 -top-5 h-24 w-24 rounded-full border border-primary/30" />
-            <span className="absolute right-2 top-5 h-14 w-14 rounded-full border border-primary/30" />
-            <span className="absolute bottom-3 left-2 h-5 w-8 rounded-sm border border-primary/40 bg-primary/10" />
-            <span className="absolute bottom-3 right-2 h-8 w-5 rounded-sm border border-primary/25 bg-background/40" />
-          </div>
-        </div>
+        <TopologyArrow />
 
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
-          {service.highlights.map((highlight, index) => (
-            <div
-              key={highlight}
-              className="min-w-0 rounded-lg border border-primary/15 bg-primary/[0.04] p-2"
-            >
-              <div className="mb-1.5 flex items-center gap-1.5">
-                <span className="h-1 w-4 rounded-full bg-primary/70" />
-                <span className="text-[9px] font-medium tabular-nums text-primary">
+        <div className="min-w-0 rounded-lg border border-primary/20 bg-primary/[0.04] p-2">
+          <div className="mb-1.5 flex items-center justify-between gap-2 px-1">
+            <span className="text-[8px] uppercase tracking-[0.16em] text-muted-foreground">
+              {labels.apiTopology}
+            </span>
+            <span className="font-mono text-[8px] text-primary">
+              {labels.gateway}
+            </span>
+          </div>
+          <div className="grid gap-1">
+            {BACKEND_SERVICES.map((name, index) => (
+              <div
+                key={name}
+                className="flex items-center gap-2 rounded-md border border-border/60 bg-card/50 px-2 py-1.5"
+              >
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                <span className="min-w-0 truncate text-[10px] text-foreground/85">
+                  {name}
+                </span>
+                <span className="ml-auto font-mono text-[8px] text-muted-foreground">
                   0{index + 1}
                 </span>
               </div>
-              <p className="text-[10px] leading-relaxed text-foreground/80">
-                {highlight}
-              </p>
+            ))}
+          </div>
+        </div>
+
+        <TopologyArrow />
+
+        <div className="flex flex-col items-center justify-center gap-1 rounded-lg border border-border/70 bg-card/40 p-3 text-center">
+          <Database aria-hidden="true" className="h-4 w-4 text-primary" />
+          <span className="text-[8px] uppercase tracking-[0.16em] text-muted-foreground">
+            {labels.dataLayer}
+          </span>
+          <span className="text-[10px] leading-4 text-foreground/80">
+            {BACKEND_DATA.join(" · ")}
+          </span>
+        </div>
+      </div>
+
+      <div className="shrink-0 rounded-lg border border-border/70 bg-card/30 p-2">
+        <div className="mb-1.5 flex items-center justify-between gap-2 px-1">
+          <span className="text-[8px] uppercase tracking-[0.16em] text-muted-foreground">
+            {labels.recentRequests}
+          </span>
+          <span className="flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.1em] text-primary">
+            <span className="h-1 w-1 rounded-full bg-primary" aria-hidden="true" />
+            {labels.live}
+          </span>
+        </div>
+        <div className="grid gap-1">
+          {BACKEND_REQUESTS.map((request) => (
+            <div
+              key={`${request.method}-${request.path}`}
+              className="flex items-center gap-2 rounded-md border border-border/60 bg-card/40 px-2 py-1"
+            >
+              <span className="font-mono text-[8px] uppercase text-primary">
+                {request.method}
+              </span>
+              <span className="min-w-0 flex-1 truncate font-mono text-[9px] text-foreground/80">
+                {request.path}
+              </span>
+              <span className="rounded border border-primary/25 bg-primary/10 px-1.5 py-0.5 font-mono text-[8px] text-primary">
+                {request.status}
+              </span>
+              <span className="font-mono text-[8px] text-muted-foreground">
+                {request.duration}
+              </span>
             </div>
           ))}
         </div>
       </div>
+    </div>
 
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {service.stack.map((technology) => (
-          <span
-            key={technology}
-            className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[9px] text-white/60"
-          >
-            {technology}
-          </span>
+    <StackChips technologies={service.stack} />
+  </div>
+);
+
+/* ---------------------------------------------------------------- */
+/*  4. Operations — monitoring dashboard (primary, no gradients)    */
+/* ---------------------------------------------------------------- */
+
+const OPS_BARS = [38, 62, 46, 74, 58, 88, 66, 92, 72, 60, 84, 70];
+const OPS_LINE = [44, 58, 50, 72, 64, 82, 70, 90, 78, 94];
+
+const OpsBarChart = () => {
+  const width = 320;
+  const height = 120;
+  const max = 100;
+  const padding = 8;
+  const gap = 4;
+  const barWidth = (width - padding * 2) / OPS_BARS.length - gap;
+
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio="none"
+      className="h-full w-full"
+      aria-hidden="true"
+    >
+      <g stroke="hsl(var(--border))" strokeWidth="1" strokeDasharray="3 4">
+        {[0.25, 0.5, 0.75].map((ratio) => (
+          <line
+            key={ratio}
+            x1={padding}
+            x2={width - padding}
+            y1={height - ratio * height}
+            y2={height - ratio * height}
+          />
         ))}
-      </div>
+      </g>
+      {OPS_BARS.map((value, index) => {
+        const barHeight = (value / max) * (height - 12);
+        const x = padding + index * (barWidth + gap);
+        return (
+          <rect
+            key={`${value}-${index}`}
+            x={x}
+            y={height - barHeight}
+            width={barWidth}
+            height={barHeight}
+            rx={1.5}
+            className="fill-primary"
+          />
+        );
+      })}
+    </svg>
+  );
+};
+
+const OpsLineChart = () => {
+  const width = 320;
+  const height = 120;
+  const padding = 10;
+  const max = 100;
+  const points = OPS_LINE.map((value, index) => {
+    const x = padding + (index / (OPS_LINE.length - 1)) * (width - padding * 2);
+    const y = height - padding - (value / max) * (height - padding * 2);
+    return { x, y };
+  });
+  const path = points
+    .map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`)
+    .join(" ");
+
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio="none"
+      className="h-full w-full"
+      aria-hidden="true"
+    >
+      <g stroke="hsl(var(--border))" strokeWidth="1" strokeDasharray="3 4">
+        {[0.25, 0.5, 0.75].map((ratio) => (
+          <line
+            key={ratio}
+            x1={padding}
+            x2={width - padding}
+            y1={height - ratio * height}
+            y2={height - ratio * height}
+          />
+        ))}
+      </g>
+      <path
+        d={path}
+        fill="none"
+        strokeWidth={1.75}
+        vectorEffect="non-scaling-stroke"
+        className="stroke-primary"
+      />
+      {points.map((point, index) => (
+        <circle
+          key={index}
+          cx={point.x}
+          cy={point.y}
+          r={1.75}
+          vectorEffect="non-scaling-stroke"
+          className="fill-primary"
+        />
+      ))}
+    </svg>
+  );
+};
+
+const OpsStat = ({
+  label,
+  value,
+  sub,
+}: {
+  label: string;
+  value: string;
+  sub?: string;
+}) => (
+  <div className="min-w-0 rounded-lg border border-border/70 bg-card/40 px-2.5 py-2">
+    <div className="truncate text-[8px] uppercase tracking-[0.14em] text-muted-foreground">
+      {label}
+    </div>
+    <div className="mt-0.5 flex items-baseline gap-1.5">
+      <span className="font-mono text-sm font-semibold text-foreground">{value}</span>
+      {sub ? (
+        <span className="truncate text-[8px] text-muted-foreground">{sub}</span>
+      ) : null}
     </div>
   </div>
 );
 
-const BackendPreview = ({ service, labels }: PreviewProps) => {
-  const dataStores = service.stack.filter((technology) =>
-    /postgres|redis|sql|database/i.test(technology)
-  );
-
-  return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-white/45">
-        <Network aria-hidden="true" className="h-3.5 w-3.5 text-sky-300" />
-        {labels.apiTopology}
-      </div>
-
-      <div className="grid items-stretch gap-2 md:grid-cols-[1fr_auto_1.6fr_auto_1fr] md:items-center">
-        <div className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-center">
-          <Code2 aria-hidden="true" className="h-4 w-4 text-sky-300" />
-          <span className="text-[10px] uppercase tracking-wider text-white/65">
-            {labels.clientApi}
-          </span>
-        </div>
-        <ArrowRight aria-hidden="true" className="mx-auto hidden h-4 w-4 text-sky-300/60 md:block" />
-
-        <div className="grid gap-2">
-          {service.highlights.map((highlight, index) => (
-            <div
-              key={highlight}
-              className="flex min-h-14 items-center gap-2 rounded-lg border border-sky-300/15 bg-sky-300/[0.04] px-3 py-2"
-            >
-              <Server aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-sky-300/80" />
-              <span className="min-w-0 text-xs leading-relaxed text-white/75">
-                {highlight}
-              </span>
-              <span className="ml-auto font-mono text-[9px] text-white/30">
-                0{index + 1}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <ArrowRight aria-hidden="true" className="mx-auto hidden h-4 w-4 text-sky-300/60 md:block" />
-        <div className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-center">
-          <Database aria-hidden="true" className="h-4 w-4 text-sky-300" />
-          <span className="text-[10px] uppercase tracking-wider text-white/65">
-            {labels.dataLayer}
-          </span>
-          <span className="text-[10px] text-white/40">
-            {dataStores.join(" · ") || service.stack.slice(-2).join(" · ")}
-          </span>
-        </div>
-      </div>
-
-      <StackChips technologies={service.stack} />
+const OpsChartCard = ({
+  title,
+  value,
+  delta,
+  legend,
+  note,
+  children,
+}: {
+  title: string;
+  value: string;
+  delta: string;
+  legend: string;
+  note: string;
+  children: React.ReactNode;
+}) => (
+  <div
+    className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-border/70 bg-card/40 p-2.5"
+    title={note}
+  >
+    <div className="flex shrink-0 items-center justify-between gap-2">
+      <span className="text-[8px] uppercase tracking-[0.16em] text-muted-foreground">
+        {title}
+      </span>
+      <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-muted-foreground">
+        {legend}
+      </span>
     </div>
-  );
-};
+    <div className="mt-0.5 flex shrink-0 items-baseline gap-2">
+      <span className="font-mono text-sm font-semibold text-foreground">
+        {value}
+      </span>
+      <span className="font-mono text-[8px] text-primary">{delta}</span>
+    </div>
+    <div className="mt-1.5 min-h-0 flex-1">{children}</div>
+  </div>
+);
 
 const OperationsPreview = ({
   service,
-  chartNote,
   labels,
+  chartNote,
 }: PreviewProps & { chartNote: string }) => (
-  <div className="space-y-3">
-    <div className="flex items-center gap-3">
-      <div className="rounded-lg border border-emerald-300/20 bg-emerald-300/10 p-2 text-emerald-300">
-        <Cloud aria-hidden="true" className="h-4 w-4" />
-      </div>
-      <div>
-        <div className="text-[10px] uppercase tracking-[0.18em] text-white/40">
-          {labels.deliveryPipeline}
-        </div>
-      </div>
-    </div>
+  <div className="flex h-full min-h-0 flex-col">
+    <PanelHeader service={service} icon={Monitor} badge={labels.operational} />
 
-    <div className="grid gap-3 md:grid-cols-[minmax(0,1.3fr)_minmax(9rem,0.9fr)]">
-      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 md:p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <div className="text-xs font-medium text-white/80">
-              {labels.pipelineActivity}
-            </div>
-            <p className="mt-1 text-[10px] text-white/40">{chartNote}</p>
-          </div>
-          <GitBranch aria-hidden="true" className="h-4 w-4 text-emerald-300/70" />
-        </div>
+    <div className="mt-3 flex min-h-0 flex-1 flex-col gap-2.5">
+      <div className="grid shrink-0 grid-cols-2 gap-2 md:grid-cols-4">
+        <OpsStat label={labels.checks} value="100%" sub={labels.quiet} />
+        <OpsStat label={labels.alerts} value="0" sub={labels.quiet} />
+        <OpsStat label={labels.slos} value="2 / 2" />
+        <OpsStat label={labels.issues} value="7" sub={labels.open} />
+      </div>
 
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 640 190"
-          preserveAspectRatio="none"
-          className="mt-3 h-24 w-full overflow-visible"
+      <div className="grid min-h-0 flex-1 gap-2.5 md:grid-cols-2">
+        <OpsChartCard
+          title={labels.requests}
+          value="16,323"
+          delta="-16%"
+          legend="1/2/3xx"
+          note={chartNote}
         >
-          <path
-            d="M0 30H640M0 75H640M0 120H640M0 165H640"
-            stroke="rgba(255,255,255,0.08)"
-            strokeDasharray="3 7"
-          />
-          <path
-            d="M0 142C45 138 58 100 102 105S158 151 202 118 258 72 300 92 356 142 402 105 452 58 500 79 560 130 640 45"
-            fill="none"
-            stroke="#6ee7b7"
-            strokeWidth="3"
-            vectorEffect="non-scaling-stroke"
-          />
-          <path
-            d="M0 160C60 154 70 132 118 140S176 160 222 134 270 120 310 126 365 150 410 130 472 112 520 126 588 140 640 104"
-            fill="none"
-            stroke="#fb7185"
-            strokeOpacity="0.7"
-            strokeWidth="2"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
+          <OpsBarChart />
+        </OpsChartCard>
 
-        <div className="mt-2 flex justify-between font-mono text-[9px] uppercase tracking-wider text-white/35">
-          <span>{labels.build}</span>
-          <span>{labels.test}</span>
-          <span>{labels.release}</span>
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        {service.highlights.map((highlight, index) => (
-          <div
-            key={highlight}
-            className="flex min-h-14 items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2"
-          >
-            <span className="font-mono text-[10px] text-emerald-300/70">
-              0{index + 1}
-            </span>
-            <span className="text-xs leading-relaxed text-white/75">
-              {highlight}
-            </span>
-          </div>
-        ))}
+        <OpsChartCard
+          title={labels.duration}
+          value="259 ms"
+          delta="-6%"
+          legend="avg"
+          note={chartNote}
+        >
+          <OpsLineChart />
+        </OpsChartCard>
       </div>
     </div>
 

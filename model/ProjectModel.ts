@@ -197,7 +197,7 @@ export let ProjectModelFrReversed: Array<Model> = [
     img: "/assets/image/hydroid.png",
     link: "https://github.com/Herman-Riah19/hydroid-ai",
     description:
-      "ThreatLens est une plateforme d'intelligence et d'analyse de la sécurité web. Construite en monorepo Turborepo avec un backend Ts.ED, un frontend Next.js et un scanner de vulnérabilités auto-hébergé avec le support de LM Studio.",
+      "Hydroid AI / ThreatLens est une plateforme d'intelligence et d'analyse de la sécurité web. Construite en monorepo Turborepo avec un backend Ts.ED, un frontend Next.js et un scanner de vulnérabilités auto-hébergé avec le support de LM Studio.",
     longDescription:
       "Hydroid AI / ThreatLens est une solution d'intelligence et d'analyse de la sécurité web de pointe. Basée sur une architecture monorepo Turborepo, elle combine un backend puissant en Ts.ED (Node.js/TypeScript) et un frontend réactif en Next.js. Elle embarque un scanner automatisé de vulnérabilités web auto-hébergé couplé à des modèles d'IA locaux via LM Studio et Ollama. L'application permet d'auditer en temps réel les sites web, de détecter les failles XSS, injections SQL et mauvaises configurations, puis d'obtenir des conseils de remédiation automatisés.",
     date: "Avril 2026 - Juillet 2026",
