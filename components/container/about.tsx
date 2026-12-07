@@ -6,10 +6,13 @@ import { useLocale, useTranslations } from "next-intl";
 import Markdown from "react-markdown";
 import { useSafeMotion } from "@/hooks/useSafeMotion";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { BrainCircuit, Code2, Network } from "lucide-react";
+import { ArrowRight, BrainCircuit, Code2, Network } from "lucide-react";
 import { SectionHeading } from "@/components/container/section-heading";
+import { SkillCard } from "@/components/card/skill-card";
+import { homeSkillHighlights } from "@/lib/skills";
 
 export const About = () => {
   const t = useTranslations("Welcome");
@@ -105,6 +108,37 @@ export const About = () => {
               </span>
             ))}
           </div>
+
+          {isHomePage ? (
+            <BlurFade
+              delay={BLUR_FADE_DELAY * 8}
+              visibleByDefault={safeMotion}
+              className="pt-2"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                    Core stack {"//"} levels
+                  </p>
+                  <Link
+                    href={`/${local}/about#skill`}
+                    className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-primary transition-colors hover:text-foreground"
+                  >
+                    Full matrix
+                    <ArrowRight aria-hidden="true" className="h-3 w-3" />
+                  </Link>
+                </div>
+
+                <ul className="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
+                  {homeSkillHighlights.map((skill) => (
+                    <li key={skill.name} className="min-w-0">
+                      <SkillCard skill={skill} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </BlurFade>
+          ) : null}
         </div>
       </div>
     </section>

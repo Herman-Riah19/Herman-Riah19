@@ -1,111 +1,192 @@
-# 👋 Hi, I'm Hermann Riah
+<div align="center">
+  <img src="public/assets/image/readme-hero.webp" alt="Hermann Christian Razafindranaivo — full-stack engineer, AI and agentic coding" width="100%" />
+</div>
 
-![GitDash Preview](/public/assets/image/home_page.PNG)
+<div align="center">
+  <img alt="Open to missions" src="https://img.shields.io/badge/OPEN_TO_MISSIONS-14B8A6?style=for-the-badge&labelColor=0D0F12&color=14B8A6" />
+  <img alt="Profile views" src="https://komarev.com/ghpvc/?username=Herman-Riah19&label=PROFILE+VIEWS&color=14B8A6&style=for-the-badge&labelColor=0D0F12" />
+</div>
 
-## 💻 Full Stack Developer | TypeScript & JavaScript Enthusiast
+<div align="center">
+  <a href="mailto:hermanrazafinbdranaivo@gmail.com"><img alt="Email" src="https://img.shields.io/badge/EMAIL-14B8A6?style=for-the-badge&labelColor=0D0F12&logo=gmail&logoColor=14B8A6" /></a>
+  <a href="https://herman-riah19.vercel.app"><img alt="Portfolio" src="https://img.shields.io/badge/PORTFOLIO-14B8A6?style=for-the-badge&labelColor=0D0F12&logo=vercel&logoColor=14B8A6" /></a>
+  <a href="https://www.linkedin.com/in/hermann-razafindranaivo/"><img alt="LinkedIn" src="https://img.shields.io/badge/LINKEDIN-14B8A6?style=for-the-badge&labelColor=0D0F12&logo=linkedin&logoColor=14B8A6" /></a>
+  <a href="https://github.com/Herman-Riah19"><img alt="GitHub" src="https://img.shields.io/badge/GITHUB-14B8A6?style=for-the-badge&labelColor=0D0F12&logo=github&logoColor=14B8A6" /></a>
+</div>
 
-I'm Hermann Riah, a passionate Full Stack Developer with a strong foundation in both frontend and backend technologies. I specialize in building scalable and efficient web applications using modern frameworks and tools.
+<br />
 
-With a deep passion for TypeScript and JavaScript, I have honed my skills as a Full Stack Developer by working extensively with these technologies. My expertise spans across modern frameworks and libraries, ensuring efficient and high-quality development. Whether it's building scalable applications with **Next.js**, crafting dynamic user interfaces with **ReactJS**, or developing robust backend solutions with **AdonisJS**, I bring a wealth of experience to every project. Additionally, my proficiency in **Angular** allows me to deliver seamless and responsive front-end experiences.
+<img src="public/assets/readme/section-identity.svg" alt="01 — Identity: whoami" width="100%" />
 
-I'm committed to bringing your vision to life with a perfect blend of technical proficiency and creativity. Let's start your project and turn your ideas into reality.
+I'm **Hermann Christian Razafindranaivo**, a full-stack engineer based in Antananarivo, Madagascar. I build products end to end: typed APIs, data models, interfaces, and the agent workflows that connect them.
 
----
+My default mode is **backend first**. TypeScript and NestJS on one side, Python and FastAPI on the other, PostgreSQL underneath, with boundaries that still make sense six months later. On the front, I work with **Next.js** and **Angular**, keeping the interface close to the domain instead of decorating it after the fact.
 
-## 📂 Notable Projects
+I also work on the **AI side of engineering**, not just demos: RAG pipelines over private corpora, embeddings, local model runtimes, evaluation, and agentic coding with **OpenCode + Qwen 4**. I care about the unglamorous parts — reproducibility, review, tests, and observability.
 
-Here are some of my favorite projects that I've worked on:
+| | |
+| :-- | :-- |
+| **Based in** | Antananarivo, Madagascar · UTC+3 |
+| **Focus** | Full-stack engineering · agentic AI · platform architecture |
+| **Core stack** | TypeScript · Python · Rust · NestJS · Next.js · PostgreSQL |
+| **Currently** | OpenCode + Qwen 4 · NestJS 12 + Angular 22 · Laravel Rust |
+| **Open to** | Missions, freelance, and long-term product teams |
+| **Languages** | French · English · Malagasy |
 
-- [**Hydroid**](https://github.com/Herman-Riah19/hydroid-ai): Web security intelligence and analysis platform. Turborepo monorepo with Ts.ED backend, Next.js frontend, and self-hosted vulnerability scanner with LM Studio support.
-- [**Boiler Plate Riah**](https://github.com/Herman-Riah19/boiler-plate-riah): This boiler plate is a modern Bun-based monorepo built with a microservices-oriented architecture and orchestrated using Turborepo. It is designed to manage multiple applications and shared packages within a single repository, enabling parallel development, code reuse, and high scalability..
-- [**TryInc**](https://github.com/Herman-Riah19/TryInc): A social media platform built with AdonisJS and React, designed to connect users through engaging and interactive features.
-- [**Python2048**](https://github.com/Herman-Riah19/python2048): A Python implementation of the classic 2048 game, showcasing algorithmic problem-solving and game development skills.
-- [**Angular-is-to-teny**](https://github.com/Herman-Riah19/angular-is-to-teny): A number-to-text translator in Malagasy, built with Angular to help users convert numerical values into their textual equivalents in the Malagasy language.
-- [**Riah Market**](https://github.com/Herman-Riah19/riah-market): An NFT marketplace offering a seamless user experience and secure transactions, built with Next.js.
-- [**StudyManager**](https://github.com/Herman-Riah19/StudyManager): A C# application designed to help students organize and manage their study schedules effectively.
-- [**JeuPuzzle**](https://github.com/Herman-Riah19/JeuPuzzle): A puzzle game built with C++, showcasing interactive gameplay and problem-solving mechanics.
+<img src="public/assets/readme/section-practice.svg" alt="02 — Practice: what I do" width="100%" />
 
-*Explore more projects on my [GitHub repositories](https://github.com/Herman-Riah19?tab=repositories).*
+### AI & agentic systems
 
----
+RAG over private knowledge, embeddings, local LLM runtimes (Ollama, LM Studio), MCP tooling, and coding agents that can read a repository, make a change, and verify it.
 
-## 🛠️ Technologies & Tools
+### Backend & APIs
 
-### 🧑‍🎨 Front-End
-![React](https://img.shields.io/badge/ReactJS-61DAFB?logo=react&logoColor=white&style=for-the-badge)
-![Next.js](https://img.shields.io/badge/Next.JS-000000?logo=next.js&logoColor=white&style=for-the-badge)
-![Angular](https://img.shields.io/badge/Angular-DD0031?logo=angular&logoColor=white&style=for-the-badge)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=white&style=for-the-badge)
-![SCSS](https://img.shields.io/badge/SCSS-CC6699?logo=sass&logoColor=white&style=for-the-badge)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?logo=framer&logoColor=white&style=for-the-badge)
+Typed REST, GraphQL and tRPC APIs, authentication, queues, caching, PostgreSQL modelling, and Dockerised services built to be observed and maintained.
 
-### 🧩 Back-End
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white&style=for-the-badge)
-![Node.js](https://img.shields.io/badge/Node.JS-339933?logo=node.js&logoColor=white&style=for-the-badge)
-![Express.js](https://img.shields.io/badge/Express.JS-000000?logo=express&logoColor=white&style=for-the-badge)
-![AdonisJS](https://img.shields.io/badge/AdonisJS-220052?logo=adonisjs&logoColor=white&style=for-the-badge)
-![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white&style=for-the-badge)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?logo=laravel&logoColor=white&style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=for-the-badge)
-![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white&style=for-the-badge)
-![Django](https://img.shields.io/badge/Django-092E20?logo=django&logoColor=white&style=for-the-badge)
+### Frontend & product
 
-### 🛢️ Database
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?logo=postgresql&logoColor=white&style=for-the-badge)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white&style=for-the-badge)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white&style=for-the-badge)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white&style=for-the-badge)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black&style=for-the-badge)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white&style=for-the-badge)
+Next.js/React and Angular interfaces, design systems, accessible states, motion, and 3D or map-based experiences when the product actually needs them.
 
-### 🌐 DevOps & Hosting
-![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black&style=for-the-badge)
-![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white&style=for-the-badge)
-![AWS](https://img.shields.io/badge/AWS-232F3E?logo=amazon-aws&logoColor=white&style=for-the-badge)
+### Architecture & delivery
 
----
+Turborepo and Nx monorepos, microservices, event-driven boundaries, CI/CD, technical documentation, and reviews that raise the whole codebase.
 
-## 📊 GitHub Stats
+#### Currently on my desk
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Herman-Riah19&layout=compact&theme=radical" height="170" />
-  <img src="https://github-readme-stats.vercel.app/api?username=Herman-Riah19&show_icons=true&theme=radical" height="170" />
+- **OpenCode + Qwen 4** — teaching an agent to navigate real repositories: context selection, tool calling, and verification loops.
+- **NestJS 12 + Angular 22** — typed contracts end to end, schema validation at the edge, and signals in the view layer.
+- **Laravel Rust** — following the beta closely: Laravel's ergonomics on Axum and Tokio, typed validation, queues, and durable workflows.
+
+<img src="public/assets/readme/section-stack.svg" alt="03 — Arsenal: stack and levels" width="100%" />
+
+Levels come from the same matrix as the About page of my portfolio. `5/5` means I can lead with it and debug it in production; `3/5` means I use it with documentation nearby.
+
+<p>
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=typescript&logoColor=0D0F12" />
+  <img alt="Python" src="https://img.shields.io/badge/Python-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=python&logoColor=0D0F12" />
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=rust&logoColor=0D0F12" />
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=nodedotjs&logoColor=0D0F12" />
+  <img alt="NestJS" src="https://img.shields.io/badge/NestJS-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=nestjs&logoColor=0D0F12" />
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=nextdotjs&logoColor=0D0F12" />
+  <img alt="Angular" src="https://img.shields.io/badge/Angular-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=angular&logoColor=0D0F12" />
+  <img alt="React" src="https://img.shields.io/badge/React-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=react&logoColor=0D0F12" />
 </p>
 
----
-
-## 💼 Services Offered
-
-- **Custom Web Application Development**: Full-stack solutions tailored to your business needs.
-- **API Development & Integration**: RESTful APIs using Express.js, Flask, or AdonisJS.
-- **Responsive UI/UX Design**: Modern and responsive interfaces with React.js and Tailwind CSS.
-- **Database Design & Management**: Efficient and scalable database solutions with PostgreSQL, MySQL, or MongoDB.
-- **Deployment & DevOps**: Seamless deployment strategies using Vercel, AWS, and Docker.
----
-
-## 🏆 GitHub Trophies
-
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=Herman-Riah19&theme=radical&no-frame=true&column=7" />
+<p>
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=fastapi&logoColor=0D0F12" />
+  <img alt="Flask" src="https://img.shields.io/badge/Flask-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=flask&logoColor=0D0F12" />
+  <img alt="Django" src="https://img.shields.io/badge/Django-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=django&logoColor=0D0F12" />
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=postgresql&logoColor=0D0F12" />
+  <img alt="Prisma" src="https://img.shields.io/badge/Prisma-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=prisma&logoColor=0D0F12" />
+  <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=mongodb&logoColor=0D0F12" />
+  <img alt="Redis" src="https://img.shields.io/badge/Redis-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=redis&logoColor=0D0F12" />
+  <img alt="GraphQL" src="https://img.shields.io/badge/GraphQL-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=graphql&logoColor=0D0F12" />
 </p>
 
----
-
-## 📈 Contribution Graph
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Herman-Riah19&theme=react-dark" />
+<p>
+  <img alt="OpenCode" src="https://img.shields.io/badge/OpenCode-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=opencode&logoColor=0D0F12" />
+  <img alt="Claude" src="https://img.shields.io/badge/Claude-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=claude&logoColor=0D0F12" />
+  <img alt="LangChain" src="https://img.shields.io/badge/LangChain-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=langchain&logoColor=0D0F12" />
+  <img alt="Ollama" src="https://img.shields.io/badge/Ollama-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=ollama&logoColor=0D0F12" />
+  <img alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=huggingface&logoColor=0D0F12" />
+  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=pytorch&logoColor=0D0F12" />
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=scikitlearn&logoColor=0D0F12" />
+  <img alt="Pandas" src="https://img.shields.io/badge/Pandas-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=pandas&logoColor=0D0F12" />
 </p>
 
----
+<p>
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=tailwindcss&logoColor=0D0F12" />
+  <img alt="shadcn/ui" src="https://img.shields.io/badge/shadcn%2Fui-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=shadcnui&logoColor=0D0F12" />
+  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=threedotjs&logoColor=0D0F12" />
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=docker&logoColor=0D0F12" />
+  <img alt="Turborepo" src="https://img.shields.io/badge/Turborepo-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=turborepo&logoColor=0D0F12" />
+  <img alt="pnpm" src="https://img.shields.io/badge/pnpm-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=pnpm&logoColor=0D0F12" />
+  <img alt="Linux" src="https://img.shields.io/badge/Linux-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=linux&logoColor=0D0F12" />
+  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=vercel&logoColor=0D0F12" />
+</p>
 
-## 📬 Let's Connect
+<img src="public/assets/readme/section-projects.svg" alt="04 — Selected work: projects" width="100%" />
 
-- 📧 Email: [hermanrazafinbdranaivo@gmail.com](mailto:hermanrazafinbdranaivo@gmail.com)
-- 🌐 Portfolio: [herman-riah19.vercel.app](https://herman-riah19.vercel.app)
-- 💼 LinkedIn: [Hermann Razafindranaivo](https://www.linkedin.com/in/hermann-razafindranaivo)
-- 🐙 GitHub: [Herman-Riah19](https://github.com/Herman-Riah19)
+### Featured builds
 
----
+#### Hydroid AI / ThreatLens
+Web security intelligence platform that audits sites in real time, detects XSS, SQL injection and misconfigurations, then turns findings into remediation guidance with local models.
+`Turborepo` `Ts.ED` `Next.js` `PostgreSQL` `LM Studio` `Docker` — [repository](https://github.com/Herman-Riah19/hydroid-ai)
 
-Feel free to reach out for collaborations, freelance opportunities, or just to connect!
+#### Riah Code
+Experimental LLM platform: corpus collection and cleaning, BPE tokenizer and Transformer training, then chat inference through an OpenAI-compatible API with a React operations console.
+`Python` `PyTorch` `Flask` `React 19` `SQLite` `Prometheus` `Grafana` — [repository](https://github.com/Herman-Riah19/riah_code)
+
+#### Artifex APP
+Smart-contract lifecycle platform for Web3 teams: write, test, simulate gas, audit and deploy across Ethereum, Polygon and Arbitrum, with live on-chain monitoring.
+`Next.js` `Ts.ED` `Prisma` `PostgreSQL` `Web3` `Microservices` — [repository](https://github.com/Herman-Riah19/Artifex-app)
+
+#### OpenMyst
+Interactive 3D exploration of the historical and archaeological context of Jesus, built around a custom Mapbox scene, a reconstructed Jerusalem, and a 3D family tree.
+`Next.js` `Mapbox` `Firebase` `Three.js` — [live](https://open-myst-web-app.vercel.app/)
+
+#### Riah Market
+AI-powered NFT marketplace: generate artwork through Stable Diffusion, mint it, list it, and browse the collection. Blockchain interactions run through Alchemy and Hardhat.
+`Next.js` `PostgreSQL` `Solidity` `Hardhat` `Alchemy` — [live](https://riah-market.vercel.app/fr)
+
+#### Aetheris DNA
+B2B showcase and content platform for an ERP and Odoo integration agency, connected to Odoo CRM so services and references stay in sync.
+`Next.js` `React` `Odoo` `Tailwind CSS` — [live](https://www.aetheris-dna.com/)
+
+#### ATS CV Generator
+Privacy-first resume optimiser. Local LLMs analyse a job description against a CV, surface semantic gaps and keywords, and generate an ATS-ready version without sending data to a third party.
+`Next.js` `Prisma` `PostgreSQL` `Ollama` `LM Studio` — [live](https://cv-generator-sable-two.vercel.app/)
+
+<details>
+<summary><strong>More projects</strong></summary>
+
+<br />
+
+- **Digital Studio** — landing page and portfolio for a filmmaking studio. `Next.js` `Tailwind CSS` — [live](https://digitalstudio-mada.com/)
+- **Didache** — multi-user AI chat over the Church Fathers, councils and Christian history, powered by a RAG pipeline and a historical timeline. `Next.js` `Firebase` `RAG`
+- **TryInk** — social network and portfolio for digital artists. `AdonisJS` `React` `SQLite` — [repository](https://github.com/Herman-Riah19/TryInc)
+- **Image Upscaler** — AI image generation and editing interface. `Flask` `React` `Prisma` `PostgreSQL`
+- **Jupiter** — Mobile Money payments and transfers automated through a USSD pipeline. `Flask` `React` `Firebase`
+- **Webmaster** — company landing page focused on service discovery and lead generation. `Next.js` `Tailwind CSS`
+
+</details>
+
+<img src="public/assets/readme/section-github.svg" alt="05 — Signal: GitHub" width="100%" />
+
+<div align="center">
+  <img alt="Hermann's GitHub streak" src="https://streak-stats.demolab.com?user=Herman-Riah19&hide_border=true&background=0D0F12&border=2D333A&stroke=2D333A&ring=14B8A6&fire=5EEAD4&currStreakLabel=14B8A6&sideLabels=94A3B8&dates=6B7280&currStreakNum=E2E8F0&sideNums=E2E8F0" />
+</div>
+
+<br />
+
+<div align="center">
+  <img alt="Hermann's contribution activity" src="https://github-readme-activity-graph.vercel.app/graph?username=Herman-Riah19&bg_color=0D0F12&color=14B8A6&line=14B8A6&point=5EEAD4&area=true&area_color=14B8A6&hide_border=true&custom_title=Contribution%20activity" width="100%" />
+</div>
+
+<div align="center">
+  <img alt="Hermann's GitHub trophies" src="https://github-profile-trophy.vercel.app/?username=Herman-Riah19&theme=darkhub&no-frame=true&no-bg=true&column=7&margin-w=8&margin-h=8" />
+</div>
+
+<img src="public/assets/readme/section-contact.svg" alt="06 — Contact: work together" width="100%" />
+
+I'm available for missions, freelance work and long-term product teams. If you're building something where **AI has to survive contact with production**, or where the backend needs to stay clean while the product moves fast, let's talk.
+
+<div align="center">
+  <a href="mailto:hermanrazafinbdranaivo@gmail.com"><img alt="Send an email" src="https://img.shields.io/badge/SEND_AN_EMAIL-14B8A6?style=for-the-badge&labelColor=0D0F12&logo=gmail&logoColor=0D0F12" /></a>
+  <a href="https://github.com/Herman-Riah19"><img alt="GitHub profile" src="https://img.shields.io/badge/GITHUB-14B8A6?style=for-the-badge&labelColor=0D0F12&logo=github&logoColor=14B8A6" /></a>
+</div>
+
+<br />
+
+<div align="center">
+  <a href="public/assets/EN_CV_Hermann_Christian_-_dev_fullstack.pdf"><img alt="English CV" src="https://img.shields.io/badge/CV_EN-14B8A6?style=flat-square&labelColor=0D0F12" /></a>
+  <a href="public/assets/CV_RAZAFINDRANAIVO_Hermann_Christian.pdf"><img alt="French CV" src="https://img.shields.io/badge/CV_FR-14B8A6?style=flat-square&labelColor=0D0F12" /></a>
+  <a href="https://herman-riah19.vercel.app"><img alt="Portfolio" src="https://img.shields.io/badge/PORTFOLIO-14B8A6?style=flat-square&labelColor=0D0F12&logo=vercel&logoColor=14B8A6" /></a>
+  <a href="https://www.linkedin.com/in/hermann-razafindranaivo/"><img alt="LinkedIn" src="https://img.shields.io/badge/LINKEDIN-14B8A6?style=flat-square&labelColor=0D0F12&logo=linkedin&logoColor=14B8A6" /></a>
+</div>
+
+<br />
+
+<div align="center">
+  <sub>Built with intent. Shipped with tests. — Antananarivo, Madagascar</sub>
+</div>

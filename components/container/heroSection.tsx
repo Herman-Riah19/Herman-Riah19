@@ -76,6 +76,9 @@ export const HeroSection = () => {
                   eyebrow={
                     <>
                       <span>00 // SYSTEM DOSSIER</span>
+                      <span aria-hidden="true" className="mx-1 text-primary/40">
+                        //
+                      </span>
                       <span
                         data-testid="home-hello"
                         className="font-semibold lowercase tracking-wider text-foreground"
