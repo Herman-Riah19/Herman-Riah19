@@ -3,12 +3,17 @@ import {
   Bot,
   Code2,
   Database,
+  FolderKanban,
   Globe,
+  LayoutDashboard,
   Monitor,
   Server,
+  Settings,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import { FlowDiagram } from "@/components/mdx/flow-diagram";
+import { cn } from "@/lib/utils";
 
 export type ServicePreviewId = "agentic" | "web" | "backend" | "operations";
 
@@ -51,6 +56,11 @@ export interface ServicePreviewLabels {
   uptime: string;
   throughput: string;
   recentRequests: string;
+  recentProjects: string;
+  activity: string;
+  overview: string;
+  workspaceLabel: string;
+  newProject: string;
 }
 
 interface PreviewProps {
@@ -123,7 +133,7 @@ const HighlightTiles = ({
     {highlights.map((highlight, index) => (
       <div
         key={highlight}
-        className="flex flex-col justify-between rounded-lg border border-border/70 bg-card/40 p-2.5"
+        className="flex flex-col justify-center gap-1 rounded-lg border border-border/70 bg-card/40 p-2.5"
       >
         <div className="flex items-center justify-between gap-2">
           <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-primary/80">
@@ -179,7 +189,7 @@ const AgenticPreview = ({ service, labels }: PreviewProps) => (
             {labels.agentOrchestration}
           </span>
           <span className="font-mono text-[9px] text-primary">
-            5 {labels.agent}s
+            {service.highlights.length} {labels.agent}s
           </span>
         </div>
 
@@ -228,7 +238,7 @@ const AgenticPreview = ({ service, labels }: PreviewProps) => (
 /*  2. Web — browser / product preview                              */
 /* ---------------------------------------------------------------- */
 
-const WEB_BARS = [36, 58, 44, 72, 52, 66, 46, 78, 60, 88, 68, 82];
+const WEB_PROJECTS = ["Design system", "Analytics", "API console"];
 
 const WebPreview = ({ service, labels }: PreviewProps) => (
   <div className="flex h-full min-h-0 flex-col">
@@ -248,17 +258,52 @@ const WebPreview = ({ service, labels }: PreviewProps) => (
           <Globe aria-hidden="true" className="h-3 w-3 text-muted-foreground" />
         </div>
 
-        <div className="flex min-h-0 flex-1 flex-col gap-2.5 p-3">
-          <div className="flex shrink-0 items-start justify-between gap-3">
-            <div className="min-w-0 flex-1 space-y-1.5">
-              <div className="h-2 w-28 max-w-full rounded-sm bg-foreground/75" />
-              <div className="h-1.5 w-40 max-w-full rounded-sm bg-muted-foreground/30" />
-              <div className="h-1.5 w-32 max-w-full rounded-sm bg-muted-foreground/20" />
-            </div>
-            <span className="shrink-0 rounded-md bg-primary px-2.5 py-1 text-[8px] font-medium text-white">
-              Get started
+        <div className="flex min-h-0 flex-1">
+          <aside className="hidden w-14 shrink-0 flex-col gap-2 border-r border-border/60 bg-card/30 p-2 md:flex">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-primary text-[9px] font-semibold text-white">
+              H
             </span>
-          </div>
+            <div className="mt-1 flex flex-col gap-1.5">
+              {[
+                { icon: LayoutDashboard, active: true },
+                { icon: FolderKanban, active: false },
+                { icon: Users, active: false },
+                { icon: Settings, active: false },
+              ].map(({ icon: Icon, active }, index) => (
+                <span
+                  key={index}
+                  className={cn(
+                    "flex h-6 w-6 items-center justify-center rounded-md border",
+                    active
+                      ? "border-primary/30 bg-primary/10 text-primary"
+                      : "border-border/60 bg-background/40 text-muted-foreground",
+                  )}
+                >
+                  <Icon aria-hidden="true" className="h-3 w-3" />
+                </span>
+              ))}
+            </div>
+          </aside>
+
+          <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-3">
+            <div className="flex shrink-0 items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[10px] font-medium text-foreground">
+                  {labels.overview}
+                </div>
+                <div className="text-[8px] text-muted-foreground">
+                  {labels.workspaceLabel}
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <span className="hidden rounded-md bg-primary px-2 py-1 text-[8px] font-medium text-white sm:inline">
+                  {labels.newProject}
+                </span>
+                <span className="flex h-5 w-5 items-center justify-center rounded-full border border-border/70 bg-card text-[7px] text-foreground/70">
+                  HR
+                </span>
+              </div>
+            </div>
 
           <div className="grid shrink-0 grid-cols-3 gap-2">
             {[
@@ -280,19 +325,83 @@ const WebPreview = ({ service, labels }: PreviewProps) => (
             ))}
           </div>
 
-          <div className="flex min-h-0 flex-1 items-end gap-1.5 rounded-md border border-border/60 bg-card/30 p-2">
-            {WEB_BARS.map((height, index) => (
-              <span
-                key={`${height}-${index}`}
-                className="flex-1 rounded-sm bg-primary/70"
-                style={{ height: `${height}%` }}
-              />
-            ))}
+          <div className="grid min-h-[8rem] flex-1 gap-2 md:min-h-0 md:grid-cols-[1.25fr_1fr]">
+            <div className="flex min-h-0 flex-col rounded-md border border-border/60 bg-card/30 p-2">
+              <div className="flex shrink-0 items-center justify-between gap-2">
+                <span className="text-[8px] uppercase tracking-[0.14em] text-muted-foreground">
+                  {labels.recentProjects}
+                </span>
+                <span className="rounded border border-primary/25 bg-primary/10 px-1.5 py-0.5 font-mono text-[8px] leading-none text-primary">
+                  +
+                </span>
+              </div>
+              <div className="mt-1.5 grid gap-1">
+                {WEB_PROJECTS.map((project, index) => (
+                  <div
+                    key={project}
+                    className="flex items-center gap-2 rounded border border-border/50 bg-background/40 px-2 py-1.5"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={
+                        index === 0
+                          ? "h-1.5 w-1.5 rounded-full bg-primary"
+                          : index === 1
+                            ? "h-1.5 w-1.5 rounded-full bg-primary/60"
+                            : "h-1.5 w-1.5 rounded-full bg-muted-foreground/40"
+                      }
+                    />
+                    <span className="min-w-0 flex-1 truncate text-[9px] text-foreground/80">
+                      {project}
+                    </span>
+                    <span className="font-mono text-[8px] text-muted-foreground">
+                      0{index + 1}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex min-h-0 flex-col rounded-md border border-border/60 bg-card/30 p-2">
+              <span className="text-[8px] uppercase tracking-[0.14em] text-muted-foreground">
+                {labels.activity}
+              </span>
+              <div className="mt-1.5 grid gap-1">
+                {[labels.build, labels.test, labels.release].map(
+                  (item, index) => (
+                    <div key={item} className="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="h-1 w-1 rounded-full bg-primary"
+                      />
+                      <span className="min-w-0 flex-1 truncate text-[9px] text-foreground/75">
+                        {item}
+                      </span>
+                      <span className="font-mono text-[8px] text-muted-foreground">
+                        {["2m", "12m", "1h"][index]}
+                      </span>
+                    </div>
+                  ),
+                )}
+              </div>
+              <div className="mt-auto flex items-center gap-1 border-t border-border/50 pt-1.5">
+                {["A", "M", "K"].map((initial) => (
+                  <span
+                    key={initial}
+                    className="flex h-4 w-4 items-center justify-center rounded-full border border-border/70 bg-card text-[7px] text-foreground/70"
+                  >
+                    {initial}
+                  </span>
+                ))}
+                <span className="text-[8px] text-muted-foreground">+3</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+      </div>
 
-      <HighlightTiles highlights={service.highlights} label="0" />
+      <HighlightTiles highlights={service.highlights} label="UI" />
     </div>
 
     <StackChips technologies={service.stack} />

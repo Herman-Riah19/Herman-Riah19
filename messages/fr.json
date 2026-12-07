@@ -52,7 +52,12 @@
         "latency": "Latence",
         "uptime": "Disponibilité",
         "throughput": "Débit",
-        "recentRequests": "Requêtes récentes"
+        "recentRequests": "Requêtes récentes",
+        "recentProjects": "Projets récents",
+        "activity": "Activité",
+        "overview": "Vue d'ensemble",
+        "workspaceLabel": "Espace de travail · production",
+        "newProject": "Nouveau projet"
       },
       "feature1": {
         "title": "Agentic Coding & IA Autonome",

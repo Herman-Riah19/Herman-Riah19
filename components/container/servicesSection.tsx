@@ -252,6 +252,11 @@ export const ServicesSection = () => {
     uptime: t("preview.uptime"),
     throughput: t("preview.throughput"),
     recentRequests: t("preview.recentRequests"),
+    recentProjects: t("preview.recentProjects"),
+    activity: t("preview.activity"),
+    overview: t("preview.overview"),
+    workspaceLabel: t("preview.workspaceLabel"),
+    newProject: t("preview.newProject"),
   };
 
   return (

@@ -335,7 +335,12 @@ export function FlowDiagram({
             { x: dir > 0 ? to.left : to.right, y: to.cy },
           ];
         } else if (to.cy > from.cy) {
-          const drop = from.bottom + 20;
+          // Route through the middle of the vertical gap so the elbow never
+          // overshoots the target and doubles back on itself.
+          const drop =
+            to.top > from.bottom
+              ? from.bottom + (to.top - from.bottom) / 2
+              : from.bottom + 20;
           points = [
             { x: from.cx, y: from.bottom },
             { x: from.cx, y: drop },
