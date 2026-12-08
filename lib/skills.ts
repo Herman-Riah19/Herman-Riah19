@@ -35,6 +35,7 @@ export const skillCategories: Record<SkillCategoryId, SkillLevelItem[]> = {
     { name: "Python", slug: "python", level: 5 },
     { name: "Rust", slug: "rust", level: 3 },
     { name: "JavaScript", slug: "javascript", level: 4 },
+    { name: "PHP", slug: "php", level: 4 },
     {
       name: "C++",
       slug: "cplusplus",

@@ -28,7 +28,7 @@ I also work on the **AI side of engineering**, not just demos: RAG pipelines ove
 | :-- | :-- |
 | **Based in** | Antananarivo, Madagascar · UTC+3 |
 | **Focus** | Full-stack engineering · agentic AI · platform architecture |
-| **Core stack** | TypeScript · Python · Rust · NestJS · Next.js · PostgreSQL |
+| **Core stack** | TypeScript · PHP · Python · Rust · NestJS · Next.js · PostgreSQL |
 | **Currently** | OpenCode + Qwen 4 · NestJS 12 + Angular 22 · Laravel Rust |
 | **Open to** | Missions, freelance, and long-term product teams |
 | **Languages** | French · English · Malagasy |
@@ -59,51 +59,11 @@ Turborepo and Nx monorepos, microservices, event-driven boundaries, CI/CD, techn
 
 <img src="public/assets/readme/section-stack.svg" alt="03 — Arsenal: stack and levels" width="100%" />
 
-Levels come from the same matrix as the About page of my portfolio. `5/5` means I can lead with it and debug it in production; `3/5` means I use it with documentation nearby.
+Levels come from the same matrix as the About page of my portfolio: `5/5` Expert means I can lead with it and debug it in production; `3/5` Intermediate means I build with it, documentation nearby.
 
-<p>
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=typescript&logoColor=0D0F12" />
-  <img alt="Python" src="https://img.shields.io/badge/Python-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=python&logoColor=0D0F12" />
-  <img alt="Rust" src="https://img.shields.io/badge/Rust-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=rust&logoColor=0D0F12" />
-  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=nodedotjs&logoColor=0D0F12" />
-  <img alt="NestJS" src="https://img.shields.io/badge/NestJS-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=nestjs&logoColor=0D0F12" />
-  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=nextdotjs&logoColor=0D0F12" />
-  <img alt="Angular" src="https://img.shields.io/badge/Angular-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=angular&logoColor=0D0F12" />
-  <img alt="React" src="https://img.shields.io/badge/React-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=react&logoColor=0D0F12" />
-</p>
+<img src="public/assets/readme/stack-levels.png" alt="Skill matrix — languages (TypeScript, Python, JavaScript, PHP, Rust, C++), agentic AI, frameworks, practices, architecture and services, with a level out of 5" width="100%" />
 
-<p>
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=fastapi&logoColor=0D0F12" />
-  <img alt="Flask" src="https://img.shields.io/badge/Flask-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=flask&logoColor=0D0F12" />
-  <img alt="Django" src="https://img.shields.io/badge/Django-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=django&logoColor=0D0F12" />
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=postgresql&logoColor=0D0F12" />
-  <img alt="Prisma" src="https://img.shields.io/badge/Prisma-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=prisma&logoColor=0D0F12" />
-  <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=mongodb&logoColor=0D0F12" />
-  <img alt="Redis" src="https://img.shields.io/badge/Redis-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=redis&logoColor=0D0F12" />
-  <img alt="GraphQL" src="https://img.shields.io/badge/GraphQL-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=graphql&logoColor=0D0F12" />
-</p>
-
-<p>
-  <img alt="OpenCode" src="https://img.shields.io/badge/OpenCode-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=opencode&logoColor=0D0F12" />
-  <img alt="Claude" src="https://img.shields.io/badge/Claude-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=claude&logoColor=0D0F12" />
-  <img alt="LangChain" src="https://img.shields.io/badge/LangChain-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=langchain&logoColor=0D0F12" />
-  <img alt="Ollama" src="https://img.shields.io/badge/Ollama-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=ollama&logoColor=0D0F12" />
-  <img alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=huggingface&logoColor=0D0F12" />
-  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=pytorch&logoColor=0D0F12" />
-  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=scikitlearn&logoColor=0D0F12" />
-  <img alt="Pandas" src="https://img.shields.io/badge/Pandas-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=pandas&logoColor=0D0F12" />
-</p>
-
-<p>
-  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=tailwindcss&logoColor=0D0F12" />
-  <img alt="shadcn/ui" src="https://img.shields.io/badge/shadcn%2Fui-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=shadcnui&logoColor=0D0F12" />
-  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=threedotjs&logoColor=0D0F12" />
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=docker&logoColor=0D0F12" />
-  <img alt="Turborepo" src="https://img.shields.io/badge/Turborepo-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=turborepo&logoColor=0D0F12" />
-  <img alt="pnpm" src="https://img.shields.io/badge/pnpm-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=pnpm&logoColor=0D0F12" />
-  <img alt="Linux" src="https://img.shields.io/badge/Linux-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=linux&logoColor=0D0F12" />
-  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6&logo=vercel&logoColor=0D0F12" />
-</p>
+<sub>Interactive version: [About page → skills](https://herman-riah19.vercel.app/en/about)</sub>
 
 <img src="public/assets/readme/section-projects.svg" alt="04 — Selected work: projects" width="100%" />
 
