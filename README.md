@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/assets/image/readme-hero.webp" alt="Hermann Christian Razafindranaivo — full-stack engineer, AI and agentic coding" width="100%" />
+  <img src="public/assets/image/linkedin-banner.png" alt="Hermann Christian Razafindranaivo — full-stack engineer, AI and agentic coding" width="100%" />
 </div>
 
 <div align="center">
@@ -107,47 +107,29 @@ Levels come from the same matrix as the About page of my portfolio. `5/5` means 
 
 <img src="public/assets/readme/section-projects.svg" alt="04 — Selected work: projects" width="100%" />
 
-### Featured builds
+### I'm currently building
 
-#### Hydroid AI / ThreatLens
-Web security intelligence platform that audits sites in real time, detects XSS, SQL injection and misconfigurations, then turns findings into remediation guidance with local models.
-`Turborepo` `Ts.ED` `Next.js` `PostgreSQL` `LM Studio` `Docker` — [repository](https://github.com/Herman-Riah19/hydroid-ai)
+What I'm shipping, breaking, and learning from right now — each entry points to the code or the live product.
 
-#### Riah Code
-Experimental LLM platform: corpus collection and cleaning, BPE tokenizer and Transformer training, then chat inference through an OpenAI-compatible API with a React operations console.
-`Python` `PyTorch` `Flask` `React 19` `SQLite` `Prometheus` `Grafana` — [repository](https://github.com/Herman-Riah19/riah_code)
-
-#### Artifex APP
-Smart-contract lifecycle platform for Web3 teams: write, test, simulate gas, audit and deploy across Ethereum, Polygon and Arbitrum, with live on-chain monitoring.
-`Next.js` `Ts.ED` `Prisma` `PostgreSQL` `Web3` `Microservices` — [repository](https://github.com/Herman-Riah19/Artifex-app)
-
-#### OpenMyst
-Interactive 3D exploration of the historical and archaeological context of Jesus, built around a custom Mapbox scene, a reconstructed Jerusalem, and a 3D family tree.
-`Next.js` `Mapbox` `Firebase` `Three.js` — [live](https://open-myst-web-app.vercel.app/)
-
-#### Riah Market
-AI-powered NFT marketplace: generate artwork through Stable Diffusion, mint it, list it, and browse the collection. Blockchain interactions run through Alchemy and Hardhat.
-`Next.js` `PostgreSQL` `Solidity` `Hardhat` `Alchemy` — [live](https://riah-market.vercel.app/fr)
-
-#### Aetheris DNA
-B2B showcase and content platform for an ERP and Odoo integration agency, connected to Odoo CRM so services and references stay in sync.
-`Next.js` `React` `Odoo` `Tailwind CSS` — [live](https://www.aetheris-dna.com/)
-
-#### ATS CV Generator
-Privacy-first resume optimiser. Local LLMs analyse a job description against a CV, surface semantic gaps and keywords, and generate an ATS-ready version without sending data to a third party.
-`Next.js` `Prisma` `PostgreSQL` `Ollama` `LM Studio` — [live](https://cv-generator-sable-two.vercel.app/)
+- **[Hydroid AI / ThreatLens](https://github.com/Herman-Riah19/hydroid-ai)** [![Open source](https://img.shields.io/badge/OPEN_SOURCE-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6)](https://github.com/Herman-Riah19/hydroid-ai) | Web security intelligence platform that audits sites in real time, detects XSS, SQL injection and misconfigurations, then turns findings into remediation guidance with local models. <sub>Next.js · Ts.ED · PostgreSQL · LM Studio · Docker</sub>
+- **[Riah Code](https://github.com/Herman-Riah19/riah_code)** [![Open source](https://img.shields.io/badge/OPEN_SOURCE-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6)](https://github.com/Herman-Riah19/riah_code) | Experimental LLM platform: corpus cleaning, a BPE tokenizer, Transformer training, then chat inference through an OpenAI-compatible API and a React operations console. <sub>Python · PyTorch · Flask · React 19 · Prometheus</sub>
+- **[Artifex APP](https://github.com/Herman-Riah19/Artifex-app)** [![Stars](https://img.shields.io/github/stars/Herman-Riah19/Artifex-app?style=flat-square&label=stars&labelColor=0D0F12&color=14B8A6&logo=github&logoColor=14B8A6)](https://github.com/Herman-Riah19/Artifex-app) | Smart-contract lifecycle platform for Web3 teams: write, test, simulate gas, audit and deploy across Ethereum, Polygon and Arbitrum, with live on-chain monitoring. <sub>Next.js · Ts.ED · Prisma · PostgreSQL · Web3</sub>
+- **[ATS CV Generator](https://github.com/Herman-Riah19/cv-generator)** [![Live](https://img.shields.io/badge/LIVE-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6)](https://cv-generator-sable-two.vercel.app/) | Privacy-first resume optimiser: local LLMs compare a job description against a CV, surface semantic gaps and keywords, then generate an ATS-ready version without sending data to a third party. <sub>Next.js · Prisma · PostgreSQL · Ollama</sub>
+- **[Riah Market](https://github.com/Herman-Riah19/riah-market)** [![Live](https://img.shields.io/badge/LIVE-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6)](https://riah-market.vercel.app/fr) | AI-powered NFT marketplace: generate artwork through Stable Diffusion, mint it, list it, and browse the collection. Blockchain interactions run through Alchemy and Hardhat. <sub>Next.js · PostgreSQL · Solidity · Hardhat</sub>
+- **[OpenMyst](https://open-myst-web-app.vercel.app/)** [![Live](https://img.shields.io/badge/LIVE-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6)](https://open-myst-web-app.vercel.app/) | Interactive 3D exploration of the historical and archaeological context of Jesus, built around a custom Mapbox scene, a reconstructed Jerusalem, and a 3D family tree. <sub>Next.js · Mapbox · Firebase · Three.js</sub>
+- **[Aetheris DNA](https://www.aetheris-dna.com/)** [![Live](https://img.shields.io/badge/LIVE-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6)](https://www.aetheris-dna.com/) | B2B showcase and content platform for an ERP and Odoo integration agency, connected to Odoo CRM so services and references stay in sync. <sub>Next.js · React · Odoo · Tailwind CSS</sub>
 
 <details>
 <summary><strong>More projects</strong></summary>
 
 <br />
 
-- **Digital Studio** — landing page and portfolio for a filmmaking studio. `Next.js` `Tailwind CSS` — [live](https://digitalstudio-mada.com/)
-- **Didache** — multi-user AI chat over the Church Fathers, councils and Christian history, powered by a RAG pipeline and a historical timeline. `Next.js` `Firebase` `RAG`
-- **TryInk** — social network and portfolio for digital artists. `AdonisJS` `React` `SQLite` — [repository](https://github.com/Herman-Riah19/TryInc)
-- **Image Upscaler** — AI image generation and editing interface. `Flask` `React` `Prisma` `PostgreSQL`
-- **Jupiter** — Mobile Money payments and transfers automated through a USSD pipeline. `Flask` `React` `Firebase`
-- **Webmaster** — company landing page focused on service discovery and lead generation. `Next.js` `Tailwind CSS`
+- **[Digital Studio](https://digitalstudio-mada.com/)** [![Live](https://img.shields.io/badge/LIVE-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6)](https://digitalstudio-mada.com/) | Landing page and portfolio for a filmmaking studio. <sub>Next.js · Tailwind CSS</sub>
+- **Didache** | Multi-user AI chat over the Church Fathers, councils and Christian history, powered by a RAG pipeline and a historical timeline. <sub>Next.js · Firebase · RAG</sub>
+- **[TryInk](https://github.com/Herman-Riah19/TryInc)** [![Stars](https://img.shields.io/github/stars/Herman-Riah19/TryInc?style=flat-square&label=stars&labelColor=0D0F12&color=14B8A6&logo=github&logoColor=14B8A6)](https://github.com/Herman-Riah19/TryInc) | Social network and portfolio for digital artists. <sub>AdonisJS · React · SQLite</sub>
+- **Image Upscaler** | AI image generation and editing interface. <sub>Flask · React · Prisma · PostgreSQL</sub>
+- **Jupiter** | Mobile Money payments and transfers automated through a USSD pipeline. <sub>Flask · React · Firebase</sub>
+- **[Webmaster](https://github.com/Herman-Riah19/webmaster-landingpage)** [![Open source](https://img.shields.io/badge/OPEN_SOURCE-14B8A6?style=flat-square&labelColor=0D0F12&color=14B8A6)](https://github.com/Herman-Riah19/webmaster-landingpage) | Company landing page focused on service discovery and lead generation. <sub>Next.js · Tailwind CSS</sub>
 
 </details>
 
@@ -156,6 +138,13 @@ Privacy-first resume optimiser. Local LLMs analyse a job description against a C
 <div align="center">
   <img alt="Hermann's GitHub streak" src="https://streak-stats.demolab.com?user=Herman-Riah19&hide_border=true&background=0D0F12&border=2D333A&stroke=2D333A&ring=14B8A6&fire=5EEAD4&currStreakLabel=14B8A6&sideLabels=94A3B8&dates=6B7280&currStreakNum=E2E8F0&sideNums=E2E8F0" />
 </div>
+
+#### Coding rhythm
+
+<p align="center">
+  <img width="49%" alt="Commits per hour of the day (UTC+3)" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Herman-Riah19&theme=dark&bg_color=0D0F12&title_color=14B8A6&text_color=E2E8F0&icon_color=14B8A6&utcOffset=3" />
+  <img width="49%" alt="Top languages by commit" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Herman-Riah19&theme=dark&bg_color=0D0F12&title_color=14B8A6&text_color=E2E8F0&icon_color=14B8A6" />
+</p>
 
 <br />
 
